@@ -17,7 +17,10 @@ export function Footer() {
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault()
     const v = email.trim()
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return setErr(v ? 'Please enter a valid email address.' : 'Please enter your email address.')
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
+      ;(e.currentTarget as HTMLFormElement).querySelector('input')?.focus() // match the other forms: focus the invalid field
+      return setErr(v ? 'Please enter a valid email address.' : 'Please enter your email address.')
+    }
     setErr(undefined)
     setBusy(true)
     try {
@@ -84,7 +87,7 @@ export function Footer() {
                 Subscribe
               </Button>
             </div>
-            {err && <p id="newsletter-error" className="mt-2 text-sm text-[#ffd59a]">{err}</p>}
+            {err && <p id="newsletter-error" role="alert" className="mt-2 text-sm text-[#ffd59a]">{err}</p>}
           </form>
         </div>
       </div>

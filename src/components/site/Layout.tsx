@@ -8,11 +8,25 @@ import { Header } from './Header'
 function ScrollManager() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
-    if (hash) {
-      const el = document.getElementById(decodeURIComponent(hash.slice(1)))
-      if (el) return el.scrollIntoView()
+    const id = decodeURIComponent(hash.slice(1))
+    if (!id || !document.getElementById(id)) window.scrollTo(0, 0)
+    if (!id) return
+    // The target may be in a lazy-loaded page, and content-visibility sections above it change height
+    // as they render, so keep re-aligning for ~1s (60 frames) unless the visitor starts scrolling.
+    let raf = 0
+    let frames = 0
+    const tick = () => {
+      document.getElementById(id)?.scrollIntoView()
+      if (++frames < 60) raf = requestAnimationFrame(tick)
     }
-    window.scrollTo(0, 0)
+    const stop = () => cancelAnimationFrame(raf)
+    const events = ['wheel', 'touchstart', 'keydown'] as const
+    events.forEach((e) => addEventListener(e, stop, { once: true, passive: true }))
+    tick()
+    return () => {
+      stop()
+      events.forEach((e) => removeEventListener(e, stop))
+    }
   }, [pathname, hash])
   return null
 }
