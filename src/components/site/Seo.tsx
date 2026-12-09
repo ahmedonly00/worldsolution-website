@@ -1,0 +1,23 @@
+import { site } from '@/content/site'
+
+type Props = { title: string; description: string; path: string; image?: string }
+
+/** React 19 hoists these tags into <head>. */
+export function Seo({ title, description, path, image = '/images/youth-mechanics-1600.webp' }: Props) {
+  const fullTitle = path === '/' ? title : `${title} | WorldSolution`
+  const url = site.url + path
+  return (
+    <>
+      <title>{fullTitle}</title>
+      <meta name="description" content={description} />
+      <link rel="canonical" href={url} />
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="WorldSolution" />
+      <meta property="og:title" content={fullTitle} />
+      <meta property="og:description" content={description} />
+      <meta property="og:url" content={url} />
+      <meta property="og:image" content={image.startsWith('http') ? image : site.url + image} />
+      <meta name="twitter:card" content="summary_large_image" />
+    </>
+  )
+}

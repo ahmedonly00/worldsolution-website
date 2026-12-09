@@ -1,0 +1,37 @@
+import { useEffect, useRef, useState } from 'react'
+
+/** Counts up to `value` when scrolled into view. `null` = not yet reported, shown as the "[00]" placeholder. */
+export function Counter({ value, label, suffix = '' }: { value: number | null; label: string; suffix?: string }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [shown, setShown] = useState(value ?? 0)
+
+  useEffect(() => {
+    if (value === null) return
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return setShown(value)
+    let raf = 0
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return
+      io.disconnect()
+      const start = performance.now()
+      const tick = (now: number) => {
+        const t = Math.min((now - start) / 1600, 1)
+        setShown(Math.round(value * (1 - (1 - t) ** 3))) // ease-out cubic
+        if (t < 1) raf = requestAnimationFrame(tick)
+      }
+      setShown(0)
+      raf = requestAnimationFrame(tick)
+    })
+    io.observe(ref.current!)
+    return () => (io.disconnect(), cancelAnimationFrame(raf))
+  }, [value])
+
+  return (
+    <div ref={ref} className="border-t border-white/20 pt-6">
+      <p className="font-serif text-5xl font-semibold tracking-tight md:text-6xl" aria-hidden={value !== null}>
+        {value === null ? <span className="text-white/80">[00]</span> : shown.toLocaleString() + suffix}
+      </p>
+      {value !== null && <span className="sr-only">{value.toLocaleString() + suffix}</span>}
+      <p className="mt-3 text-base text-white">{label}</p>
+    </div>
+  )
+}
