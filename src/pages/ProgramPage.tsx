@@ -48,9 +48,9 @@ export default function ProgramPage() {
       </section>
 
       {/* 3. What we do */}
-      <section className="section bg-[#f4efe5]" aria-labelledby="whatwedo-title">
+      <section className="section bg-secondary" aria-labelledby="whatwedo-title">
         <div className="container-page">
-          <SectionHeading id="whatwedo-title" eyebrow="What we do" title={p.whatWeDoTitle} />
+          <SectionHeading id="whatwedo-title" title={p.whatWeDoTitle} />
           <ul className={cn('mt-12 grid gap-5 sm:grid-cols-2 sm:max-lg:[&>li:last-child:nth-child(odd)]:col-span-2 lg:grid-cols-6 lg:[&>li]:col-span-2', p.activities.length === 5 && 'lg:[&>li:nth-child(n+4)]:col-span-3')}>
             {p.activities.map((a, i) => (
               <li key={a.title}>
@@ -71,8 +71,7 @@ export default function ProgramPage() {
       <section className="section" aria-labelledby="why-title">
         <div className="container-page grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <Reveal>
-            <p className="eyebrow text-primary">Why it matters</p>
-            <h2 id="why-title" className="mt-4">{p.whyTitle}</h2>
+            <h2 id="why-title">{p.whyTitle}</h2>
             <p className="mt-6 text-lg text-muted-foreground">{p.whyItMatters}</p>
           </Reveal>
           <Reveal delay={0.1}>
@@ -90,7 +89,7 @@ export default function ProgramPage() {
       {/* 6. Gallery */}
       <section className="section" aria-labelledby="gallery-title">
         <div className="container-page">
-          <SectionHeading id="gallery-title" eyebrow="Gallery" title="Moments from the field." />
+          <SectionHeading id="gallery-title" title="Moments from the field." />
           <div className="mt-12 grid gap-5 md:grid-cols-2 md:grid-rows-2">
             {p.gallery.map((img, i) => (
               <Reveal key={i} delay={i * 0.08} className={cn(i === 0 && 'md:row-span-2')}>
@@ -106,11 +105,11 @@ export default function ProgramPage() {
       </section>
 
       {/* 7. Other programs */}
-      <section className="section bg-[#f4efe5]" aria-labelledby="others-title">
+      <section className="section bg-secondary" aria-labelledby="others-title">
         <div className="container-page">
           <Carousel opts={{ align: 'start' }} aria-label="Other programs">
             <div className="flex items-end justify-between gap-6">
-              <SectionHeading id="others-title" eyebrow="Keep exploring" title="Explore other programs." />
+              <SectionHeading id="others-title" title="Explore other programs." />
               <div className="hidden gap-2 md:flex">
                 <CarouselPrevious className="static size-12 translate-y-0 rounded-full" />
                 <CarouselNext className="static size-12 translate-y-0 rounded-full" />

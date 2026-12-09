@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { toast } from 'sonner'
@@ -44,8 +45,8 @@ export default function GetInvolved() {
         img={images.relief}
         height="short"
         eyebrow="Get involved"
-        title="Be part of lasting change."
-        subtitle="Give, volunteer or partner — every contribution helps a community move from immediate need toward independence."
+        title="Give, volunteer or partner with us."
+        subtitle="However you help, it goes toward getting families through a crisis and back on their feet."
       />
 
       <nav aria-label="On this page" className="sticky top-[4.5rem] z-30 border-b border-line bg-background/95 backdrop-blur lg:top-20">
@@ -67,10 +68,9 @@ export default function GetInvolved() {
       <section id="donate" className="section scroll-mt-36" aria-labelledby="donate-title">
         <div className="container-page grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
           <Reveal>
-            <p className="eyebrow text-primary">Donate</p>
-            <h2 id="donate-title" className="mt-4">Your gift builds independence.</h2>
+            <h2 id="donate-title">Make a donation</h2>
             <p className="mt-6 text-lg text-muted-foreground">
-              Monthly gifts let us plan ahead — responding quickly in emergencies while investing in skills, farming, health and education that last.
+              Monthly gifts let us plan ahead. We can respond quickly in an emergency and keep training, farming, health and school programs running in between.
             </p>
             <ul className="mt-8 space-y-4">
               {['Seeds and tools for a family farm', 'A month of vocational training for a young person', 'A community health education session'].map((t) => (
@@ -87,11 +87,10 @@ export default function GetInvolved() {
         </div>
       </section>
 
-      <section id="volunteer" className="section scroll-mt-36 bg-[#f4efe5]" aria-labelledby="volunteer-title">
+      <section id="volunteer" className="section scroll-mt-36 bg-secondary" aria-labelledby="volunteer-title">
         <div className="container-page grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
           <Reveal>
-            <p className="eyebrow text-primary">Volunteer</p>
-            <h2 id="volunteer-title" className="mt-4">Share your time and skills.</h2>
+            <h2 id="volunteer-title">Volunteer with us</h2>
             <p className="mt-6 text-lg text-muted-foreground">
               From teaching and mentoring to logistics and communications, volunteers strengthen every program. Tell us a little about yourself and we’ll be in touch.
             </p>
@@ -105,8 +104,7 @@ export default function GetInvolved() {
       <section id="partner" className="section scroll-mt-36" aria-labelledby="partner-title">
         <div className="container-page grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
           <Reveal>
-            <p className="eyebrow text-primary">Partner with us</p>
-            <h2 id="partner-title" className="mt-4">Let’s build solutions together.</h2>
+            <h2 id="partner-title">Partner with us</h2>
             <p className="mt-6 text-lg text-muted-foreground">
               We work with foundations, institutions, businesses and local organizations through funding, technical expertise, in-kind support and joint implementation.
             </p>
@@ -124,10 +122,13 @@ export default function GetInvolved() {
 
 function DonatePanel() {
   const [done, setDone] = useState<null | { name: string; monthly: boolean }>(null)
+  // ?fund=<program slug>&frequency=one-time come from the homepage action bar; unknown values fall back to defaults
+  const [params] = useSearchParams()
+  const fund = params.get('fund')
   const form = useForm<DonationValues>({
     resolver: zodResolver(donationSchema),
-    defaultValues: { frequency: 'monthly', preset: 1, // middle tier preselected
-      custom: '', designation: 'most-needed', name: '', email: '' },
+    defaultValues: { frequency: params.get('frequency') === 'one-time' ? 'one-time' : 'monthly', preset: 1, // middle tier preselected
+      custom: '', designation: designations.some((d) => d.value === fund) ? fund! : 'most-needed', name: '', email: '' },
   })
   const { errors, isSubmitting } = form.formState
   const preset = form.watch('preset')
@@ -143,7 +144,7 @@ function DonatePanel() {
         email: v.email,
       })
       setDone({ name: v.name.split(' ')[0], monthly: v.frequency === 'monthly' })
-      toast.success('Thank you — your gift details have been received.')
+      toast.success('Thank you. We’ve received your gift details.')
     } catch {
       toast.error(failMsg)
     }

@@ -60,7 +60,7 @@ export function Footer() {
 
         <div className="space-y-8 md:col-span-2 lg:col-span-3">
           <FooterCol title="Contact">
-            <li className="flex gap-3"><Mail className="mt-1 size-4 shrink-0 text-accent" aria-hidden /> {site.email}</li>
+            <li className="flex gap-3 [overflow-wrap:anywhere]"><Mail className="mt-1 size-4 shrink-0 text-accent" aria-hidden /> {site.email}</li>
             <li className="flex gap-3"><Phone className="mt-1 size-4 shrink-0 text-accent" aria-hidden /> {site.phone}</li>
             <li className="flex gap-3"><MapPin className="mt-1 size-4 shrink-0 text-accent" aria-hidden /> {site.address}</li>
           </FooterCol>

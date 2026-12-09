@@ -47,6 +47,8 @@ export type Program = {
   whyItMatters: string
   belief: string
   impact: string[]
+  /** badge icon on program cards */
+  symbol: LucideIcon
   image: Img
   gallery: [Img, Img, Img]
   /** Static Tailwind classes — kept literal so Tailwind can detect them. */
@@ -56,6 +58,7 @@ export type Program = {
 export const programs: Program[] = [
   {
     slug: 'humanitarian-relief',
+    symbol: HandHeart,
     tagLabel: 'Relief',
     whatWeDoTitle: 'Help that arrives on time, and with respect.',
     whyTitle: 'Relief that opens a path forward.',
@@ -82,6 +85,7 @@ export const programs: Program[] = [
   },
   {
     slug: 'youth-empowerment',
+    symbol: Wrench,
     tagLabel: 'Youth',
     whatWeDoTitle: 'Skills that lead to real work.',
     whyTitle: 'Young people are ready to lead.',
@@ -109,6 +113,7 @@ export const programs: Program[] = [
   },
   {
     slug: 'agriculture-fisheries',
+    symbol: Sprout,
     tagLabel: 'Livelihoods',
     whatWeDoTitle: 'Farms and fisheries that feed families and futures.',
     whyTitle: 'More than food on the table.',
@@ -138,6 +143,7 @@ export const programs: Program[] = [
   },
   {
     slug: 'health-community-care',
+    symbol: HeartPulse,
     tagLabel: 'Health',
     whatWeDoTitle: 'Care that starts in the community.',
     whyTitle: 'Healthy families, stronger communities.',
@@ -167,6 +173,7 @@ export const programs: Program[] = [
   },
   {
     slug: 'education-literacy',
+    symbol: GraduationCap,
     tagLabel: 'Education',
     whatWeDoTitle: 'Learning that opens every other door.',
     whyTitle: 'Literacy changes everything.',

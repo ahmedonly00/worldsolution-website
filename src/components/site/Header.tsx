@@ -50,6 +50,7 @@ export function Header() {
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex xl:gap-1">
+          <NavLink to="/" end className={navLink}>Home</NavLink>
           <NavLink to="/about" className={navLink}>About</NavLink>
           <DropdownMenu modal={false}>
             <DropdownMenuTrigger

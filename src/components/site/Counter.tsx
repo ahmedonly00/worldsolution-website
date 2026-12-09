@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
+import type { LucideIcon } from 'lucide-react'
 
 /** Counts up to `value` when scrolled into view. `null` = not yet reported, shown as the "[00]" placeholder. */
-export function Counter({ value, label, suffix = '' }: { value: number | null; label: string; suffix?: string }) {
+export function Counter({ value, label, suffix = '', icon: Icon }: { value: number | null; label: string; suffix?: string; icon?: LucideIcon }) {
   const ref = useRef<HTMLDivElement>(null)
   const [shown, setShown] = useState(value ?? 0)
 
@@ -27,6 +28,11 @@ export function Counter({ value, label, suffix = '' }: { value: number | null; l
 
   return (
     <div ref={ref} className="border-t border-white/20 pt-6">
+      {Icon && (
+        <span className="mb-5 inline-flex size-12 items-center justify-center rounded-full bg-white/10 text-accent-soft">
+          <Icon className="size-6" aria-hidden />
+        </span>
+      )}
       <p className="font-serif text-5xl font-semibold tracking-tight md:text-6xl" aria-hidden={value !== null}>
         {value === null ? <span className="text-white/80">[00]</span> : shown.toLocaleString() + suffix}
       </p>

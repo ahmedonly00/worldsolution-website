@@ -95,7 +95,7 @@ export default function GetSupport() {
         </div>
       </section>
 
-      <section className="section bg-[#f4efe5]" aria-labelledby="steps-title">
+      <section className="section bg-secondary" aria-labelledby="steps-title">
         <div className="container-page">
           <SectionHeading id="steps-title" title="Asking for help is simple" />
           <ol className="mt-10 grid gap-5 md:grid-cols-3">
@@ -160,7 +160,7 @@ export default function GetSupport() {
             </form>
           </Reveal>
           <Reveal delay={0.1}>
-            <h2 className="text-3xl">Other ways to reach us</h2>
+            <h2 className="text-3xl md:text-4xl">Other ways to reach us</h2>
             <ul className="mt-8 space-y-6">
               <ContactLine icon={Phone} label="Call" value={site.phone} />
               <ContactLine icon={Mail} label="Email" value={site.email} />

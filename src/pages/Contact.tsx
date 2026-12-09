@@ -38,7 +38,7 @@ export default function Contact() {
   return (
     <>
       <Seo path="/contact" title="Contact us" description="Get in touch with WorldSolution — questions, partnerships, media or volunteering. We’d love to hear from you." image={images.community.src} />
-      <PageHero img={images.landscape} height="short" eyebrow="Contact" title="Let’s talk." subtitle="Questions, ideas or partnerships — we’d love to hear from you." />
+      <PageHero img={images.landscape} height="short" eyebrow="Contact" title="Let’s talk." subtitle="Questions, partnership ideas, media requests: write to us and a real person will reply." />
 
       <section className="section" aria-label="Contact details and form">
         <div className="container-page grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
@@ -53,7 +53,7 @@ export default function Contact() {
                 </li>
               ))}
             </ul>
-            <h3 className="mt-10 font-sans text-base font-semibold">Follow us</h3>
+            <h3 className="mt-10 font-sans text-sm font-semibold tracking-wide text-muted-foreground uppercase">Follow us</h3>
             <SocialLinks tone="light" className="mt-3" />
           </Reveal>
 
@@ -84,7 +84,7 @@ export default function Contact() {
       <section className="pb-20 md:pb-28" aria-label="Map">
         <div className="container-page">
           {/* TODO: replace with an embedded map of the office location */}
-          <div className="flex aspect-[16/9] items-center justify-center rounded-[1.5rem] border border-dashed border-[#cfc6b5] bg-[#efebe3] text-center text-muted-foreground md:aspect-[21/7]">
+          <div className="flex aspect-[16/9] items-center justify-center rounded-[1.5rem] border border-dashed border-[#cfc6b5] bg-secondary text-center text-muted-foreground md:aspect-[21/7]">
             <div>
               <MapPin className="mx-auto size-10" aria-hidden />
               <p className="mt-3">[Map placeholder]</p>

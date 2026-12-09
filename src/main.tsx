@@ -23,7 +23,7 @@ document.querySelectorAll('head [data-ssr]').forEach((el) => el.remove())
 // Only hydrate when the HTML was rendered for this URL; hosts with an "all routes -> index.html" fallback
 // would otherwise hand us the homepage markup for /about, causing a hydration mismatch. (404.html renders fresh.)
 const path = location.pathname.replace(/(.)\/$/, '$1') // "/about/" -> "/about"
-if (root.dataset.path === path) hydrateRoot(root, app)
+if (root.dataset.path === path && !location.search) hydrateRoot(root, app)
 else {
   root.replaceChildren()
   createRoot(root).render(app)

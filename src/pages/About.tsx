@@ -10,7 +10,7 @@ import { Seo } from '@/components/site/Seo'
 import { CtaBand, PageHero, Principles, WhoWeServe } from '@/components/site/sections'
 
 const steps = [
-  { title: 'Respond', text: 'Timely, dignified relief — food, water, shelter and health support — when crisis strikes.', icon: LifeBuoy },
+  { title: 'Respond', text: 'Food, water, shelter and health care when a crisis hits, delivered with respect.', icon: LifeBuoy },
   { title: 'Recover', text: 'Restoring stability: rebuilding households, health and access to essential services.', icon: Sprout },
   { title: 'Thrive', text: 'Skills, livelihoods and education that let communities shape their own futures.', icon: TrendingUp },
 ]
@@ -58,11 +58,10 @@ export default function About() {
       </section>
 
       {/* Approach timeline */}
-      <section className="section bg-[#f4efe5]" aria-labelledby="approach-title">
+      <section className="section bg-secondary" aria-labelledby="approach-title">
         <div className="container-page">
           <SectionHeading
             id="approach-title"
-            eyebrow="Our approach"
             title="From relief to resilience."
             intro="We believe humanitarian relief and sustainable development should complement one another. We respond to immediate needs while creating pathways toward long-term recovery, resilience and independence."
           />
@@ -71,7 +70,7 @@ export default function About() {
             {steps.map((s, i) => (
               <li key={s.title} className="relative">
                 <Reveal delay={i * 0.1}>
-                  <span className="relative inline-flex size-14 items-center justify-center rounded-full border-4 border-[#f4efe5] bg-primary text-white">
+                  <span className="relative inline-flex size-14 items-center justify-center rounded-full border-4 border-secondary bg-primary text-white">
                     <s.icon className="size-6" aria-hidden />
                   </span>
                   <p className="eyebrow mt-5 text-muted-foreground">Step {i + 1}</p>
@@ -94,8 +93,7 @@ export default function About() {
             <Photo img={images.farm} className="aspect-[4/3] rounded-[1.5rem]" />
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="eyebrow text-primary">Our commitment</p>
-            <h2 id="commit-title" className="mt-4">Beyond temporary assistance.</h2>
+            <h2 id="commit-title">Beyond temporary assistance.</h2>
             <p className="mt-6 text-lg text-muted-foreground">
               We are committed to moving beyond temporary assistance toward lasting transformation. Meaningful development happens when
               communities are not only supported during difficult times, but also empowered to shape their own futures.
@@ -106,9 +104,9 @@ export default function About() {
       </section>
 
       {/* Team */}
-      <section className="section bg-[#f4efe5]" aria-labelledby="team-title">
+      <section className="section bg-secondary" aria-labelledby="team-title">
         <div className="container-page">
-          <SectionHeading id="team-title" eyebrow="Our team" title="The people behind the work." />
+          <SectionHeading id="team-title" title="The people behind the work." />
           <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {/* TODO: replace with real team members (photo, name, role) */}
             {Array.from({ length: 6 }, (_, i) => (
@@ -131,7 +129,6 @@ export default function About() {
         <div className="container-page">
           <SectionHeading
             id="acc-title"
-            eyebrow="Accountability & transparency"
             title="Open about how we work."
             intro="We promote transparency, responsibility and measurable impact. Our reports and policies are available to everyone."
           />
@@ -151,7 +148,7 @@ export default function About() {
         </div>
       </section>
 
-      <CtaBand title="Walk with us from crisis to independence." text="Give, volunteer or partner — every contribution builds lasting change.">
+      <CtaBand title="Walk with us from crisis to independence." text="Give, volunteer or partner with us.">
         <Button asChild size="lg">
           <Link to="/get-involved">Get involved</Link>
         </Button>

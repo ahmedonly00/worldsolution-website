@@ -13,7 +13,7 @@ export default function NotFound() {
         img={images.landscape}
         height="full"
         eyebrow="404 · Page not found"
-        title="This path doesn’t lead anywhere — yet."
+        title="We couldn’t find that page."
         subtitle="The page you’re looking for may have moved. Let’s get you back on the road."
       >
         <Button asChild size="lg" variant="accent">

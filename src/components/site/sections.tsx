@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import type { LucideIcon } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ChevronRight, Quote } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -22,6 +23,7 @@ export function PageHero({
   height = 'tall',
   breadcrumb,
   tag,
+  overlap,
 }: {
   img: Img
   title: ReactNode
@@ -31,6 +33,8 @@ export function PageHero({
   height?: 'full' | 'tall' | 'short'
   breadcrumb?: { label: string; to?: string }[]
   tag?: { label: string; className: string }
+  /** extra bottom space for a card that overlaps the hero's bottom edge */
+  overlap?: boolean
 }) {
   return (
     <section
@@ -45,7 +49,7 @@ export function PageHero({
       {/* Layered gradient keeps white text above 4.5:1 on any photo region */}
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/50 to-black/35" aria-hidden />
       <div className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-black/50 to-transparent" aria-hidden />
-      <div className="container-page pt-32 pb-16 md:pb-20">
+      <div className={cn('container-page pt-32', overlap ? 'pb-44 md:pb-48' : 'pb-16 md:pb-20')}>
         {breadcrumb && (
           <nav aria-label="Breadcrumb" className="mb-6">
             <ol className="flex flex-wrap items-center gap-1 text-sm text-white/85">
@@ -80,7 +84,7 @@ export function Principles({ className }: { className?: string }) {
   return (
     <section className={cn('section', className)} aria-labelledby="principles-title">
       <div className="container-page">
-        <SectionHeading id="principles-title" eyebrow="Our principles" title="How we work, everywhere we work." />
+        <SectionHeading id="principles-title" title="Our principles" />
         <ol className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
           {principles.map((p, i) => (
             <li key={p.title}>
@@ -89,7 +93,7 @@ export function Principles({ className }: { className?: string }) {
                   <span className="font-serif text-2xl font-medium text-primary/75" aria-hidden>{String(i + 1).padStart(2, '0')}</span>
                   <p.icon className="size-6 text-primary" aria-hidden />
                 </div>
-                <h3 className="mt-5 text-2xl">{p.title}</h3>
+                <h3 className="mt-5 text-2xl lg:max-xl:text-xl">{p.title}</h3>
                 <p className="mt-2 text-base text-muted-foreground">{p.text}</p>
               </Reveal>
             </li>
@@ -108,9 +112,8 @@ export function WhoWeServe({ className }: { className?: string }) {
       <div className="container-page grid items-center gap-10 lg:grid-cols-[1fr_1.4fr]">
         <SectionHeading
           id="serve-title"
-          eyebrow="Who we serve"
-          title="People at the heart of every program."
-          intro="We prioritize vulnerable individuals, families and underserved communities — working alongside them as partners in their own progress."
+          title="Who we serve"
+          intro="Our programs are for the people with the fewest options. We work with them as partners, not as recipients."
         />
         <Reveal>
           <ul className="flex flex-wrap gap-3">
@@ -141,15 +144,15 @@ export function ProgramCard({ program, large, fill, headingLevel = 3 }: { progra
         sizes={large ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 768px) 33vw, 100vw'}
         className={cn('aspect-[16/10]', (large || fill) && 'lg:aspect-auto lg:min-h-48 lg:flex-1')}
       />
-      <div className="flex flex-col p-6 md:p-7">
-        <span className={cn('self-start rounded-full px-3 py-1 text-xs font-semibold tracking-wide uppercase', program.theme.tag)}>
-          {program.tagLabel}
+      <div className="relative flex flex-1 flex-col p-6 pt-10 md:p-7 md:pt-11">
+        <span className={cn('absolute -top-7 left-6 inline-flex size-14 items-center justify-center rounded-full ring-4 ring-surface md:left-7', program.theme.tag)}>
+          <program.symbol className="size-6" aria-hidden />
         </span>
-        <H className={cn('mt-4', large ? 'text-[clamp(1.6rem,1.3rem+1vw,2.1rem)]' : 'text-[1.45rem]')}>{program.shortName}</H>
+        <H className={cn(large ? 'text-[clamp(1.6rem,1.3rem+1vw,2.1rem)]' : 'text-2xl')}>{program.shortName}</H>
         <p className="mt-2 text-muted-foreground">{program.cardLine}</p>
         <Link
           to={`/work/${program.slug}`}
-          className="mt-5 inline-flex items-center gap-1.5 self-start font-semibold text-primary after:absolute after:inset-0 after:content-[''] hover:underline"
+          className="mt-auto inline-flex items-center gap-1.5 self-start pt-5 font-semibold text-primary after:absolute after:inset-0 after:content-[''] hover:underline"
         >
           Learn more <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
           <span className="sr-only">about {program.name}</span>
@@ -167,8 +170,11 @@ export function ImpactBand({
   title = 'Our impact',
   id = 'impact-title',
   intro,
+  icons,
 }: {
   labels: string[]
+  /** optional icon per label, same order */
+  icons?: LucideIcon[]
   /** background class; must be dark enough for white text */
   className?: string
   title?: string
@@ -179,14 +185,13 @@ export function ImpactBand({
     <section className={cn('py-20 text-white md:py-24', className)} aria-labelledby={id}>
       <div className="container-page">
         <Reveal className="max-w-2xl">
-          <p className="eyebrow text-white/90">Impact</p>
-          <h2 id={id} className="mt-3 text-white">{title}</h2>
+          <h2 id={id} className="text-white">{title}</h2>
           {intro && <p className="mt-4 text-lg text-white/85">{intro}</p>}
         </Reveal>
         <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* TODO: replace null with real figures to enable the animated count */}
-          {labels.map((l) => (
-            <Counter key={l} value={null} label={l} />
+          {labels.map((l, i) => (
+            <Counter key={l} value={null} label={l} icon={icons?.[i]} />
           ))}
         </div>
         <p className="mt-12 text-sm text-white">Figures for [year], updated annually.</p>
@@ -257,7 +262,7 @@ export function Partners() {
   return (
     <section className="section pt-0" aria-labelledby="partners-title">
       <div className="container-page">
-        <SectionHeading id="partners-title" align="center" eyebrow="Partners" title="Working together for lasting change." />
+        <SectionHeading id="partners-title" title="Our partners" />
         <ul className="mt-12 grid grid-cols-3 gap-3 sm:gap-4 lg:grid-cols-6">
           {/* TODO: replace with real partner logos (with permission) */}
           {Array.from({ length: 6 }, (_, i) => (
@@ -275,7 +280,12 @@ export function CtaButtons({ donateVariant = 'accent', secondary }: { donateVari
   return (
     <>
       <Button asChild size="lg" variant={donateVariant}>
-        <Link to="/get-involved#donate">Donate</Link>
+        <Link to="/get-involved#donate" className="pr-2">
+          Donate
+          <span className="inline-flex size-8 items-center justify-center rounded-full bg-ink/90 text-accent-soft" aria-hidden>
+            <ArrowRight className="size-4" />
+          </span>
+        </Link>
       </Button>
       <Button asChild size="lg" variant={secondary.variant ?? 'outline'}>
         <Link to={secondary.to}>{secondary.label}</Link>
