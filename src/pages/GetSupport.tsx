@@ -57,9 +57,11 @@ export default function GetSupport() {
         <Button asChild size="lg" className="bg-white text-primary hover:bg-white/90">
           <a href="#request">Ask for help</a>
         </Button>
-        <Button asChild size="lg" variant="light">
-          <a href={`tel:${dialNumber}`}><Phone aria-hidden /> Call us</a>
-        </Button>
+        {dialNumber && (
+          <Button asChild size="lg" variant="light">
+            <a href={`tel:${dialNumber}`}><Phone aria-hidden /> Call us</a>
+          </Button>
+        )}
       </PageHero>
 
       <p className="border-b border-line bg-[#fbf0dc] py-4 text-center text-base">
