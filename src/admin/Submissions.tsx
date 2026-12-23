@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { toast } from 'sonner'
-import { AlertCircle, Download, Inbox, RefreshCw, Search, Trash2 } from 'lucide-react'
+import { AlertCircle, CheckCheck, Download, Inbox, Mail, RefreshCw, Search, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { getSupabase } from '@/lib/supabase'
+import { cn } from '@/lib/utils'
 import { askConfirm } from './confirm'
 import { timeAgo } from './publish'
 
@@ -16,19 +18,25 @@ export const submissionTables = [
 ] as const
 export type SubmissionTable = (typeof submissionTables)[number]['table']
 
-type Row = Record<string, unknown> & { id: string; created_at: string }
+type Row = Record<string, unknown> & { id: string; created_at: string; read_at: string | null }
 const PAGE = 200
-const WEEK = 7 * 24 * 3600 * 1000
 
 const cell = (v: unknown) => (v === null || v === undefined ? '' : Array.isArray(v) ? v.join(', ') : String(v))
+const who = (r: Row) => cell(r.name ?? r.organization ?? r.email) || 'this entry'
+// Visitors type the address, and the database allows ?, & and # in it: encode them so it can't add cc/bcc/body.
+const mailto = (addr: string) => `mailto:${addr.replace(/[%?&#]/g, (ch) => encodeURIComponent(ch))}`
+const replyHref = (r: Row) =>
+  `${mailto(cell(r.email))}?subject=${encodeURIComponent(r.subject ? `Re: ${cell(r.subject)}` : 'Your message to WorldSolution')}`
 const heading = (c: string) => (c === 'designation' ? 'Program' : c.replace(/_/g, ' ').replace(/^./, (x) => x.toUpperCase()))
 
-export function Submissions({ table }: { table: SubmissionTable }) {
+/** onRead: called after entries are marked read, so the sidebar's unread badges can refresh. */
+export function Submissions({ table, onRead }: { table: SubmissionTable; onRead?: () => void }) {
   const cfg = submissionTables.find((t) => t.table === table)!
   const [rows, setRows] = useState<Row[]>()
   const [total, setTotal] = useState(0)
   const [failed, setFailed] = useState('')
   const [query, setQuery] = useState('')
+  const [open, setOpen] = useState<Row>()
 
   const load = useCallback(async () => {
     setRows(undefined)
@@ -46,6 +54,24 @@ export function Submissions({ table }: { table: SubmissionTable }) {
     const q = query.trim().toLowerCase()
     return !q || !rows ? rows : rows.filter((r) => cfg.columns.some((c) => cell(r[c]).toLowerCase().includes(q)))
   }, [rows, query, cfg])
+
+  const markRead = async (ids?: string[]) => {
+    const sb = await getSupabase()
+    const now = new Date().toISOString()
+    let q = sb.from(table).update({ read_at: now }).is('read_at', null)
+    // "All" means everything up to the newest entry on screen, so one that arrived since isn't marked unseen.
+    q = ids ? q.in('id', ids) : q.lte('created_at', rows![0].created_at)
+    const { error } = await q
+    if (error) return toast.error(`Couldn’t mark as read: ${error.message}`)
+    setRows((rs) => rs?.map((x) => (!x.read_at && (!ids || ids.includes(x.id)) ? { ...x, read_at: now } : x)))
+    onRead?.()
+  }
+
+  const openEntry = (r: Row) => {
+    setOpen(r)
+    if (!r.read_at) void markRead([r.id])
+  }
+  const unread = rows?.filter((r) => !r.read_at).length ?? 0
 
   const exportCsv = async () => {
     const sb = await getSupabase()
@@ -70,13 +96,14 @@ export function Submissions({ table }: { table: SubmissionTable }) {
   }
 
   const remove = async (r: Row) => {
-    const who = cell(r.name ?? r.organization ?? r.email) || 'this entry'
-    if (!(await askConfirm({ title: 'Delete this submission?', body: <>The entry from <strong className="text-ink">{who}</strong> will be removed permanently. Export a CSV first if you need a copy.</>, confirm: 'Delete', danger: true }))) return
+    if (!(await askConfirm({ title: 'Delete this submission?', body: <>The entry from <strong className="text-ink">{who(r)}</strong> will be removed permanently. Export a CSV first if you need a copy.</>, confirm: 'Delete', danger: true }))) return
     const sb = await getSupabase()
     const { error } = await sb.from(table).delete().eq('id', r.id)
     if (error) return toast.error(error.message)
     setRows((rs) => rs?.filter((x) => x.id !== r.id))
     setTotal((t) => t - 1)
+    setOpen(undefined)
+    if (!rows?.find((x) => x.id === r.id)?.read_at) onRead?.() // the open panel's copy of r can be out of date
     toast.success('Deleted.')
   }
 
@@ -105,6 +132,7 @@ export function Submissions({ table }: { table: SubmissionTable }) {
           />
         </div>
         <Button variant="outline" size="sm" onClick={load} aria-label="Refresh"><RefreshCw aria-hidden /> <span className="hidden sm:inline">Refresh</span></Button>
+        {unread > 0 && <Button variant="outline" size="sm" onClick={() => markRead()}><CheckCheck aria-hidden /> Mark all as read</Button>}
         <Button variant="outline" size="sm" onClick={exportCsv} disabled={!total}><Download aria-hidden /> Export CSV</Button>
       </div>
       <p className="mt-4 text-sm text-muted-foreground" role="status">
@@ -112,7 +140,7 @@ export function Submissions({ table }: { table: SubmissionTable }) {
           ? 'Loading…'
           : query.trim()
             ? `${shown!.length} of ${rows.length} match “${query.trim()}”${total > rows.length ? ` (searching the latest ${rows.length}; export the CSV to search everything)` : ''}`
-            : `${total} ${total === 1 ? 'entry' : 'entries'}${total > PAGE ? ` · showing the latest ${PAGE}; export for all` : ''}`}
+            : `${total} ${total === 1 ? 'entry' : 'entries'}${unread ? ` · ${unread} unread` : ''}${total > PAGE ? ` · showing the latest ${PAGE}; export for all` : ''}`}
       </p>
 
       {!rows ? (
@@ -137,19 +165,20 @@ export function Submissions({ table }: { table: SubmissionTable }) {
             </thead>
             <tbody>
               {shown!.map((r) => {
-                const fresh = Date.now() - new Date(r.created_at).getTime() < WEEK
+                const fresh = !r.read_at
                 return (
-                  <tr key={r.id} className="border-t border-line align-top first:border-t-0 hover:bg-secondary/30">
+                  <tr key={r.id} onClick={() => openEntry(r)} className={cn('cursor-pointer border-t border-line align-top first:border-t-0 hover:bg-secondary/30', fresh && 'bg-accent/5 font-semibold')}>
                     <td className="px-4 py-3 whitespace-nowrap">
                       <time dateTime={r.created_at} title={new Date(r.created_at).toLocaleString()} className="text-muted-foreground">{timeAgo(r.created_at)}</time>
                       {fresh && <span className="ml-2 rounded-full bg-accent/25 px-1.5 py-0.5 text-[0.68rem] font-bold tracking-wide text-[#7a4f0c] uppercase">New</span>}
                     </td>
                     {cfg.columns.map((c) => (
-                      <td key={c} className="max-w-md px-4 py-3 whitespace-pre-line [overflow-wrap:anywhere]">
-                        {c === 'email' && r[c] ? <a className="text-primary underline underline-offset-2" href={`mailto:${cell(r[c])}`}>{cell(r[c])}</a> : cell(r[c]) || <span className="text-muted-foreground/60">—</span>}
+                      <td key={c} className="max-w-md px-4 py-3 [overflow-wrap:anywhere]">
+                        <span className="line-clamp-2">{cell(r[c]) || <span className="text-muted-foreground/60">—</span>}</span>
                       </td>
                     ))}
-                    <td className="px-2 py-2">
+                    <td className="px-2 py-2 whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
+                      <Button variant="outline" size="sm" onClick={() => openEntry(r)} aria-label={`Open the entry from ${who(r)}${fresh ? ' (unread)' : ''}`}>Open</Button>
                       <button type="button" onClick={() => remove(r)} aria-label="Delete this submission" title="Delete" className="inline-flex size-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-destructive/10 hover:text-destructive">
                         <Trash2 className="size-4" aria-hidden />
                       </button>
@@ -162,6 +191,35 @@ export function Submissions({ table }: { table: SubmissionTable }) {
           {shown!.length === 0 && <p className="p-8 text-center text-muted-foreground">No entries match your search.</p>}
         </div>
       )}
+
+      <Sheet open={!!open} onOpenChange={(o) => !o && setOpen(undefined)}>
+        <SheetContent className="w-full overflow-y-auto sm:max-w-lg">
+          {open && (
+            <>
+              <SheetHeader className="border-b border-line">
+                <SheetTitle className="pr-8 font-serif text-2xl">{who(open)}</SheetTitle>
+                <SheetDescription>
+                  {cfg.label} · received {new Date(open.created_at).toLocaleString(undefined, { dateStyle: 'long', timeStyle: 'short' })}
+                </SheetDescription>
+              </SheetHeader>
+              <dl className="space-y-5 px-4">
+                {cfg.columns.map((c) => (
+                  <div key={c}>
+                    <dt className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{heading(c)}</dt>
+                    <dd className="mt-1 whitespace-pre-line [overflow-wrap:anywhere]">
+                      {c === 'email' && open[c] ? <a className="text-primary underline underline-offset-2" href={mailto(cell(open[c]))}>{cell(open[c])}</a> : cell(open[c]) || <span className="text-muted-foreground/60">—</span>}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <SheetFooter className="mt-auto border-t border-line sm:flex-row sm:justify-between">
+                {open.email ? <Button asChild><a href={replyHref(open)}><Mail aria-hidden /> Reply by email</a></Button> : <span />}
+                <Button variant="outline" className="text-destructive hover:bg-destructive/10 hover:text-destructive" onClick={() => remove(open)}><Trash2 aria-hidden /> Delete</Button>
+              </SheetFooter>
+            </>
+          )}
+        </SheetContent>
+      </Sheet>
     </div>
   )
 }
