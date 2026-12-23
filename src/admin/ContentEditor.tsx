@@ -27,6 +27,8 @@ const HELP: Record<string, string> = {
   seoDescription: 'Shown under the title in Google results. Aim for about 150 characters.',
   heroTitleHighlight: 'Shown in amber right after the hero title. Leave empty for a single-colour title.',
   mapLocation: 'Address or place name for the map on the Contact page, e.g. "KG 7 Ave, Kigali, Rwanda". Leave empty to show a placeholder.',
+  email: 'For more than one address, separate them with " / ". Each becomes a tappable link.',
+  phone: 'For more than one number, separate them with " / ". Each becomes a tappable link; "Call us" dials the first.',
   slug: 'The page address: /work/<this>. Lowercase letters, numbers and dashes only. Changing it changes the link.',
   color: 'Colour used for this program’s badge, tag and bands.',
   value: 'The number to count up to. Leave empty to show [00] until the figure is confirmed.',

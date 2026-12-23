@@ -17,8 +17,8 @@ import { contactSchema, type ContactValues } from '@/lib/schemas'
 import { submitForm } from '@/lib/submit'
 
 const info = [
-  { label: 'Email', value: <ContactValue kind="email" value={site.email} />, icon: Mail },
-  { label: 'Phone', value: <ContactValue kind="phone" value={site.phone} />, icon: Phone },
+  { label: 'Email', value: <ContactValue kind="email" value={site.email} />, icon: Mail, wide: true },
+  { label: 'Phone', value: <ContactValue kind="phone" value={site.phone} />, icon: Phone, wide: true },
   { label: 'Address', value: site.address, icon: MapPin },
   { label: 'Office hours', value: site.hours, icon: Clock },
 ]
@@ -49,7 +49,7 @@ export default function Contact() {
             <h2 className="text-3xl md:text-4xl">{c.detailsTitle}</h2>
             <ul className="mt-8 grid gap-4 sm:grid-cols-2">
               {info.map((i) => (
-                <li key={i.label} className="card p-6">
+                <li key={i.label} className={`card p-6 ${'wide' in i ? 'sm:col-span-2' : ''}`}>
                   <i.icon className="size-6 text-primary" aria-hidden />
                   <h3 className="mt-4 font-sans text-sm font-semibold tracking-wide text-muted-foreground uppercase">{i.label}</h3>
                   <p className="mt-1 break-words">{i.value}</p>

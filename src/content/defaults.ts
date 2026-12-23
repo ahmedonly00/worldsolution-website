@@ -18,10 +18,10 @@ export const defaults = {
     taglineLong: 'Responding to Needs. Building Solutions. Transforming Communities.',
     mission: 'To transform lives and strengthen communities through humanitarian assistance, sustainable development and community empowerment.',
     vision: 'A world where every community has the opportunity, resources and capacity to thrive independently and sustainably.',
-    email: 'abdiraghe@worldsolution.org',
+    email: 'info@worldsolution.org / abdiraghe@worldsolution.org',
     phone: '+252 61 223 7572 / +1 317 793 8730',
     address: 'Office: Marka, Somalia',
-    hours: '[Mon–Fri, 00:00–00:00]',
+    hours: 'Mon–Fri, 9:00 am – 5:00 pm',
     mapLocation: 'Marka, Somalia',
     social: [
       { label: 'Facebook', href: '' },
