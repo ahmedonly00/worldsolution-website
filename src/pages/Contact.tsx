@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { content } from '@/content'
 import { site } from '@/content/site'
+import { ContactValue } from '@/components/site/ContactValue'
 import { Field, inputClass } from '@/components/site/Field'
 import { Reveal } from '@/components/site/Reveal'
 import { Seo } from '@/components/site/Seo'
@@ -16,8 +17,8 @@ import { contactSchema, type ContactValues } from '@/lib/schemas'
 import { submitForm } from '@/lib/submit'
 
 const info = [
-  { label: 'Email', value: site.email, icon: Mail },
-  { label: 'Phone', value: site.phone, icon: Phone },
+  { label: 'Email', value: <ContactValue kind="email" value={site.email} />, icon: Mail },
+  { label: 'Phone', value: <ContactValue kind="phone" value={site.phone} />, icon: Phone },
   { label: 'Address', value: site.address, icon: MapPin },
   { label: 'Office hours', value: site.hours, icon: Clock },
 ]

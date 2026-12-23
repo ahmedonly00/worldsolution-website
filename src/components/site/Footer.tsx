@@ -8,6 +8,7 @@ import { safeHref } from '@/content'
 import { site } from '@/content/site'
 import { submitForm } from '@/lib/submit'
 import { Wordmark } from './Logo'
+import { ContactValue } from './ContactValue'
 import { SocialLinks } from './SocialLinks'
 
 export function Footer() {
@@ -64,8 +65,8 @@ export function Footer() {
 
         <div className="space-y-8 md:col-span-2 lg:col-span-3">
           <FooterCol title="Contact">
-            <li className="flex gap-3 [overflow-wrap:anywhere]"><Mail className="mt-1 size-4 shrink-0 text-accent" aria-hidden /> {site.email}</li>
-            <li className="flex gap-3"><Phone className="mt-1 size-4 shrink-0 text-accent" aria-hidden /> {site.phone}</li>
+            <li className="flex gap-3 [overflow-wrap:anywhere]"><Mail className="mt-1 size-4 shrink-0 text-accent" aria-hidden /> <span><ContactValue kind="email" value={site.email} /></span></li>
+            <li className="flex gap-3"><Phone className="mt-1 size-4 shrink-0 text-accent" aria-hidden /> <span><ContactValue kind="phone" value={site.phone} /></span></li>
             <li className="flex gap-3"><MapPin className="mt-1 size-4 shrink-0 text-accent" aria-hidden /> {site.address}</li>
           </FooterCol>
           <form onSubmit={onSubmit} noValidate aria-labelledby="newsletter-title">

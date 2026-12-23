@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -9,6 +10,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { content, safeHref } from '@/content'
 import { icon } from '@/content/icons'
 import { site } from '@/content/site'
+import { ContactValue, phoneNumbers, telHref } from '@/components/site/ContactValue'
 import { Field, inputClass, SelectWrap } from '@/components/site/Field'
 import { Reveal } from '@/components/site/Reveal'
 import { SectionHeading } from '@/components/site/Section'
@@ -19,8 +21,8 @@ import { submitForm } from '@/lib/submit'
 
 const c = content.getSupport
 
-// The phone field can list several numbers separated by "/"; the Call button dials the first.
-const dialNumber = site.phone.split('/')[0].replace(/[^\d+]/g, '')
+// The Call button dials the first number.
+const firstNumber = phoneNumbers(site.phone)[0]
 
 export default function GetSupport() {
   const form = useForm<SupportValues>({
@@ -57,9 +59,9 @@ export default function GetSupport() {
         <Button asChild size="lg" className="bg-white text-primary hover:bg-white/90">
           <a href="#request">Ask for help</a>
         </Button>
-        {dialNumber && (
+        {firstNumber && (
           <Button asChild size="lg" variant="light">
-            <a href={`tel:${dialNumber}`}><Phone aria-hidden /> Call us</a>
+            <a href={telHref(firstNumber)}><Phone aria-hidden /> Call us</a>
           </Button>
         )}
       </PageHero>
@@ -159,8 +161,8 @@ export default function GetSupport() {
           <Reveal delay={0.1}>
             <h2 className="text-3xl md:text-4xl">{c.otherWaysTitle}</h2>
             <ul className="mt-8 space-y-6">
-              <ContactLine icon={Phone} label="Call" value={site.phone} />
-              <ContactLine icon={Mail} label="Email" value={site.email} />
+              <ContactLine icon={Phone} label="Call" value={<ContactValue kind="phone" value={site.phone} />} />
+              <ContactLine icon={Mail} label="Email" value={<ContactValue kind="email" value={site.email} />} />
               <ContactLine icon={MapPin} label="Visit" value={site.address} />
               <ContactLine icon={Clock} label="Opening hours" value={site.hours} />
             </ul>
@@ -171,7 +173,7 @@ export default function GetSupport() {
   )
 }
 
-function ContactLine({ icon: Icon, label, value }: { icon: typeof Phone; label: string; value: string }) {
+function ContactLine({ icon: Icon, label, value }: { icon: typeof Phone; label: string; value: ReactNode }) {
   return (
     <li className="flex gap-4">
       <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-[#fbf0dc] text-[#8a5a10]">
