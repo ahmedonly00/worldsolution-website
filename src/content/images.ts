@@ -36,18 +36,6 @@ export const images = {
     703,
   ),
 
-  healthWorkshop: local(
-    'health-workshop',
-    'Four workshop participants, two men and two women in hijabs, stand in front of a training banner inside a corrugated-iron hall.',
-    1080,
-    720,
-  ),
-  friendshipExchange: local(
-    'friendship-exchange',
-    'Black-and-white photo of four smiling volunteers from the Global Friendship Exchange standing together in an office.',
-    1440,
-    921,
-  ),
 
   // TODO: replace with WorldSolution photo (temporary Unsplash photo by Michael Ali)
   relief: { ...unsplash('photo-1694286080811-e5e416f4fdb1', 'A smiling group of women in aprons and headscarves, one holding a toddler, stand together against an orange wall.'), position: 'center 30%' },
