@@ -9,9 +9,8 @@ import { sections, submissionIcons } from './sections'
 import { submissionTables, type SubmissionTable } from './Submissions'
 
 type Recent = { table: SubmissionTable; id: string; created_at: string; who: string; what: string }
-type Counts = Record<string, { total: number; week: number }>
+type Counts = Record<string, { total: number; unread: number }>
 
-const WEEK = 7 * 24 * 3600 * 1000
 
 /** A one-line summary of a submission for the activity feed. */
 function summarize(table: SubmissionTable, r: Record<string, unknown>): Pick<Recent, 'who' | 'what'> {
@@ -32,23 +31,22 @@ export function useInbox() {
   const [error, setError] = useState('')
   const reload = useCallback(async () => {
       const sb = await getSupabase()
-      const since = new Date(Date.now() - WEEK).toISOString()
       const res = await Promise.all(
         submissionTables.map(async ({ table }) => {
-          const [latest, week] = await Promise.all([
+          const [latest, unread] = await Promise.all([
             sb.from(table).select('*', { count: 'exact' }).order('created_at', { ascending: false }).limit(5),
-            sb.from(table).select('id', { count: 'exact', head: true }).gte('created_at', since),
+            sb.from(table).select('id', { count: 'exact', head: true }).is('read_at', null),
           ])
-          return { table, latest, week }
+          return { table, latest, unread }
         }),
       )
-      const failed = res.find((x) => x.latest.error || x.week.error)
-      if (failed) return setError((failed.latest.error ?? failed.week.error)!.message)
+      const failed = res.find((x) => x.latest.error || x.unread.error)
+      if (failed) return setError((failed.latest.error ?? failed.unread.error)!.message)
       setError('')
       const c: Counts = {}
       const r: Recent[] = []
-      for (const { table, latest, week } of res) {
-        c[table] = { total: latest.count ?? 0, week: week.count ?? 0 }
+      for (const { table, latest, unread } of res) {
+        c[table] = { total: latest.count ?? 0, unread: unread.count ?? 0 }
         for (const row of (latest.data ?? []) as Record<string, unknown>[]) r.push({ table, id: String(row.id), created_at: String(row.created_at), ...summarize(table, row) })
       }
       setCounts(c)
@@ -68,7 +66,7 @@ export function Overview({ email, status, inbox, openContent, openTable }: {
   const n = countChanges(status.changed)
   const hour = new Date().getHours()
   const greet = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening'
-  const newThisWeek = inbox.counts ? Object.values(inbox.counts).reduce((s, c) => s + c.week, 0) : 0
+  const unread = inbox.counts ? Object.values(inbox.counts).reduce((s, c) => s + c.unread, 0) : 0
 
   return (
     <div className="space-y-8 pb-12">
@@ -106,7 +104,7 @@ export function Overview({ email, status, inbox, openContent, openTable }: {
       <section aria-labelledby="inbox-title">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
           <h2 id="inbox-title" className="font-serif text-2xl">Form submissions</h2>
-          {inbox.counts && <p className="text-sm text-muted-foreground">{newThisWeek} new in the last 7 days</p>}
+          {inbox.counts && <p className="text-sm text-muted-foreground">{unread} unread</p>}
         </div>
         {inbox.error && (
           <p role="alert" className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-destructive/20 bg-destructive/5 p-4 text-sm text-destructive">
@@ -128,7 +126,7 @@ export function Overview({ email, status, inbox, openContent, openTable }: {
                       {c ? <><span className="font-semibold text-ink tabular-nums">{c.total}</span> total</> : '…'}
                     </span>
                   </span>
-                  {!!c?.week && <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-ink">+{c.week} new</span>}
+                  {!!c?.unread && <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-ink">{c.unread} unread</span>}
                   <ArrowRight className="size-4 shrink-0 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-primary" aria-hidden />
                 </button>
               </li>

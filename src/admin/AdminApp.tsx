@@ -165,13 +165,13 @@ function Dashboard({ email, onSignOut }: { email: string; onSignOut: () => void 
           {submissionTables.map((t) => {
             const active = view.kind === 'submissions' && view.table === t.table
             const Icon = submissionIcons[t.table]
-            const fresh = inbox.counts?.[t.table]?.week ?? 0
+            const fresh = inbox.counts?.[t.table]?.unread ?? 0
             return (
               <li key={t.table}>
                 <button type="button" className={navItem(active)} aria-current={active ? 'page' : undefined} onClick={() => go({ kind: 'submissions', table: t.table })}>
                   <Icon className="size-4 shrink-0 opacity-80" aria-hidden />
                   <span className="min-w-0 flex-1 truncate">{t.label}</span>
-                  {fresh > 0 && <span className="rounded-full bg-accent px-1.5 text-[0.7rem] leading-5 font-bold text-ink tabular-nums" aria-label={`${fresh} new this week`}>{fresh}</span>}
+                  {fresh > 0 && <span className="rounded-full bg-accent px-1.5 text-[0.7rem] leading-5 font-bold text-ink tabular-nums" aria-label={`${fresh} unread`}>{fresh}</span>}
                 </button>
               </li>
             )
@@ -242,7 +242,7 @@ function Dashboard({ email, onSignOut }: { email: string; onSignOut: () => void 
                 ) : view.kind === 'content' ? (
                   <SectionEditor key={view.key} sectionKey={view.key} onDirtyChange={onDirtyChange} onSaved={onSaved} />
                 ) : (
-                  <Submissions key={view.table} table={view.table} />
+                  <Submissions key={view.table} table={view.table} onRead={inbox.reload} />
                 )}
               </div>
             </div>
