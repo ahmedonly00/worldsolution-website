@@ -1,3 +1,4 @@
+import { safeHref } from '@/content'
 import { site } from '@/content/site'
 import { cn } from '@/lib/utils'
 
@@ -25,13 +26,19 @@ const glyphs: Record<string, React.ReactNode> = {
   ),
 }
 
+/** Profiles with a link set in the admin; the icons hide until at least one is filled in. */
+export const socialProfiles = site.social.map((s) => ({ ...s, href: safeHref(s.href) })).filter((s) => s.href && s.label in glyphs)
+
 export function SocialLinks({ className, tone = 'dark' }: { className?: string; tone?: 'dark' | 'light' }) {
+  if (!socialProfiles.length) return null
   return (
     <ul className={cn('flex flex-wrap gap-2', className)}>
-      {site.social.map((s) => (
+      {socialProfiles.map((s) => (
         <li key={s.label}>
           <a
             href={s.href}
+            target="_blank"
+            rel="noopener noreferrer"
             aria-label={`WorldSolution on ${s.label}`}
             className={cn(
               'inline-flex size-11 items-center justify-center rounded-full border transition-colors',

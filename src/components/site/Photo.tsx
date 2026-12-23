@@ -13,6 +13,7 @@ type Props = {
 }
 
 export function Photo({ img, className, imgClassName, sizes = '(min-width: 1024px) 50vw, 100vw', priority, zoom, decorative }: Props) {
+  if (!img.src) return <div className={cn('overflow-hidden bg-secondary', className)} aria-hidden /> // photo slot not filled in yet
   return (
     <div className={cn('overflow-hidden bg-secondary', className)}>
       <img

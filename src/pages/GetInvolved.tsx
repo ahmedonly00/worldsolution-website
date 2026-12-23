@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import { images } from '@/content/images'
+import { content, money } from '@/content'
 import { programs } from '@/content/programs'
 import { ChoiceChips, Field, FieldError, inputClass, SelectWrap } from '@/components/site/Field'
 import { Reveal } from '@/components/site/Reveal'
@@ -25,8 +25,10 @@ import {
 import { submitForm } from '@/lib/submit'
 import { cn } from '@/lib/utils'
 
-// TODO: set real suggested amounts (e.g. [25, 50, 100, 250]); null renders the "[$__]" placeholder.
-const presetAmounts: (number | null)[] = [null, null, null, null]
+const c = content.getInvolved
+// At most 4 buttons: the donations table only accepts preset_tier 0–3. null renders the "[$__]" placeholder.
+const presetAmounts = content.donations.presetAmounts.slice(0, 4)
+const defaultPreset = presetAmounts.length > 1 ? 1 : presetAmounts.length === 1 ? 0 : null // middle tier when there is one
 const designations = [{ value: 'most-needed', label: 'Where most needed' }, ...programs.map((p) => ({ value: p.slug, label: p.shortName }))]
 const skills = ['Teaching & mentoring', 'Health & care', 'Agriculture', 'Trades & technical', 'Fundraising', 'Communications & media', 'IT & data', 'Logistics', 'Languages & translation']
 const availability = ['Weekdays', 'Weekends', 'Evenings', 'Flexible', 'Remote only']
@@ -37,16 +39,16 @@ export default function GetInvolved() {
     <>
       <Seo
         path="/get-involved"
-        title="Get involved — donate, volunteer or partner"
-        description="Give monthly or once, volunteer your skills, or partner with WorldSolution to help communities move from crisis to independence."
-        image={images.relief.src}
+        title={c.seoTitle}
+        description={c.seoDescription}
+        image={c.heroImage.src}
       />
       <PageHero
-        img={images.relief}
+        img={c.heroImage}
         height="short"
-        eyebrow="Get involved"
-        title="Give, volunteer or partner with us."
-        subtitle="However you help, it goes toward getting families through a crisis and back on their feet."
+        eyebrow={c.heroEyebrow}
+        title={c.heroTitle}
+        subtitle={c.heroSubtitle}
       />
 
       <nav aria-label="On this page" className="sticky top-[4.5rem] z-30 border-b border-line bg-background/95 backdrop-blur lg:top-20">
@@ -68,15 +70,13 @@ export default function GetInvolved() {
       <section id="donate" className="section scroll-mt-36" aria-labelledby="donate-title">
         <div className="container-page grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
           <Reveal>
-            <h2 id="donate-title">Make a donation</h2>
-            <p className="mt-6 text-lg text-muted-foreground">
-              Monthly gifts let us plan ahead. We can respond quickly in an emergency and keep training, farming, health and school programs running in between.
-            </p>
+            <h2 id="donate-title">{c.donateTitle}</h2>
+            <p className="mt-6 text-lg text-muted-foreground">{c.donateText}</p>
             <ul className="mt-8 space-y-4">
-              {['Seeds and tools for a family farm', 'A month of vocational training for a young person', 'A community health education session'].map((t) => (
-                <li key={t} className="flex items-start gap-3">
-                  <span className="font-serif text-xl font-semibold text-primary">[$__]</span>
-                  <span className="pt-0.5">{t}</span>
+              {content.donations.gifts.map((g, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <span className="font-serif text-xl font-semibold text-primary">{money(g.amount)}</span>
+                  <span className="pt-0.5">{g.text}</span>
                 </li>
               ))}
             </ul>
@@ -90,10 +90,8 @@ export default function GetInvolved() {
       <section id="volunteer" className="section scroll-mt-36 bg-secondary" aria-labelledby="volunteer-title">
         <div className="container-page grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
           <Reveal>
-            <h2 id="volunteer-title">Volunteer with us</h2>
-            <p className="mt-6 text-lg text-muted-foreground">
-              From teaching and mentoring to logistics and communications, volunteers strengthen every program. Tell us a little about yourself and we’ll be in touch.
-            </p>
+            <h2 id="volunteer-title">{c.volunteerTitle}</h2>
+            <p className="mt-6 text-lg text-muted-foreground">{c.volunteerText}</p>
           </Reveal>
           <Reveal delay={0.1}>
             <VolunteerForm />
@@ -104,10 +102,8 @@ export default function GetInvolved() {
       <section id="partner" className="section scroll-mt-36" aria-labelledby="partner-title">
         <div className="container-page grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
           <Reveal>
-            <h2 id="partner-title">Partner with us</h2>
-            <p className="mt-6 text-lg text-muted-foreground">
-              We work with foundations, institutions, businesses and local organizations through funding, technical expertise, in-kind support and joint implementation.
-            </p>
+            <h2 id="partner-title">{c.partnerTitle}</h2>
+            <p className="mt-6 text-lg text-muted-foreground">{c.partnerText}</p>
           </Reveal>
           <Reveal delay={0.1}>
             <PartnerForm />
@@ -127,7 +123,7 @@ function DonatePanel() {
   const fund = params.get('fund')
   const form = useForm<DonationValues>({
     resolver: zodResolver(donationSchema),
-    defaultValues: { frequency: params.get('frequency') === 'one-time' ? 'one-time' : 'monthly', preset: 1, // middle tier preselected
+    defaultValues: { frequency: params.get('frequency') === 'one-time' ? 'one-time' : 'monthly', preset: defaultPreset,
       custom: '', designation: designations.some((d) => d.value === fund) ? fund! : 'most-needed', name: '', email: '' },
   })
   const { errors, isSubmitting } = form.formState
@@ -202,7 +198,7 @@ function DonatePanel() {
           layout="grid"
           name="amount-preset"
           type="radio"
-          options={presetAmounts.map((a, i) => ({ value: String(i), label: a === null ? '[$__]' : `$${a}` }))}
+          options={presetAmounts.map((a, i) => ({ value: String(i), label: money(a) }))}
           isChecked={(v) => preset === Number(v)}
           onToggle={(v) => {
             form.setValue('preset', Number(v))
@@ -260,7 +256,7 @@ function DonatePanel() {
 /** "Give $50 monthly" once an amount is known; "Give now" while amounts are placeholders. */
 function giveLabel(amount: number | null, frequency: DonationValues['frequency']) {
   if (!amount) return 'Give now'
-  return `Give ${amount.toLocaleString()}${frequency === 'monthly' ? ' monthly' : ''}`
+  return `Give ${money(amount)}${frequency === 'monthly' ? ' monthly' : ''}`
 }
 
 /* ---------------- Volunteer ---------------- */

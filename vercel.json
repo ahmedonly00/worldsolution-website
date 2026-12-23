@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ],
+  "redirects": [
+    { "source": "/public/about", "destination": "/about", "permanent": true },
+    { "source": "/public/board", "destination": "/about", "permanent": true },
+    { "source": "/public/programs", "destination": "/work/health-community-care", "permanent": true },
+    { "source": "/public/impact", "destination": "/#impact-title", "permanent": true },
+    { "source": "/public/contact", "destination": "/get-involved", "permanent": true },
+    { "source": "/public/admin", "destination": "/admin", "permanent": true },
+    { "source": "/public", "destination": "/", "permanent": true },
+    { "source": "/public/:path*", "destination": "/", "permanent": true }
+  ]
+}

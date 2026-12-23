@@ -4,6 +4,7 @@ import { toast } from 'sonner'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { programs } from '@/content/programs'
+import { safeHref } from '@/content'
 import { site } from '@/content/site'
 import { submitForm } from '@/lib/submit'
 import { Wordmark } from './Logo'
@@ -68,8 +69,8 @@ export function Footer() {
             <li className="flex gap-3"><MapPin className="mt-1 size-4 shrink-0 text-accent" aria-hidden /> {site.address}</li>
           </FooterCol>
           <form onSubmit={onSubmit} noValidate aria-labelledby="newsletter-title">
-            <h2 id="newsletter-title" className="font-sans text-base font-semibold text-white">Stay close to our work</h2>
-            <p className="mt-1 text-sm text-white/75">Occasional updates. Unsubscribe anytime.</p>
+            <h2 id="newsletter-title" className="font-sans text-base font-semibold text-white">{site.footerNewsletterTitle}</h2>
+            <p className="mt-1 text-sm text-white/75">{site.footerNewsletterText}</p>
             <div className="mt-3 flex flex-col gap-2 sm:flex-row lg:flex-col xl:flex-row">
               <label htmlFor="newsletter-email" className="sr-only">Email address</label>
               <input
@@ -94,12 +95,13 @@ export function Footer() {
 
       <div className="border-t border-white/15">
         <div className="container-page flex flex-col gap-4 py-6 text-sm text-white/80 md:flex-row md:items-center md:justify-between">
-          <p>© 2026 WorldSolution</p>
+          <p>{site.copyright}</p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            {/* TODO: link to the real documents once published */}
             <li><Link className="inline-block py-2 hover:text-white hover:underline" to="/about#accountability">Annual Reports &amp; Financials</Link></li>
             <li><Link className="inline-block py-2 hover:text-white hover:underline" to="/about#accountability">Safeguarding Policy</Link></li>
-            <li><a className="inline-block py-2 hover:text-white hover:underline" href="#">Privacy Policy</a></li>
+            {safeHref(site.privacyPolicyUrl) && (
+              <li><a className="inline-block py-2 hover:text-white hover:underline" href={safeHref(site.privacyPolicyUrl)}>Privacy Policy</a></li>
+            )}
           </ul>
         </div>
       </div>
