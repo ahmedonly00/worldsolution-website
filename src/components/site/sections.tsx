@@ -86,7 +86,7 @@ export function Principles({ className }: { className?: string }) {
     <section className={cn('section', className)} aria-labelledby="principles-title">
       <div className="container-page">
         <SectionHeading id="principles-title" title={content.shared.principlesTitle} />
-        <ol className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
+        <ol className="mt-10 grid md:mt-12 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
           {principles.map((p, i) => (
             <li key={p.title}>
               <Reveal delay={i * 0.06} className="h-full border-t-2 border-primary/15 pt-6">
@@ -187,9 +187,9 @@ export function ImpactBand({
       <div className="container-page">
         <Reveal className="max-w-2xl">
           <h2 id={id} className="text-white">{title}</h2>
-          {intro && <p className="mt-4 text-lg text-white/85">{intro}</p>}
+          {intro && <p className="mt-5 text-lg text-white/85">{intro}</p>}
         </Reveal>
-        <div className={cn('mt-14 grid gap-10 sm:grid-cols-2', items.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4')}>
+        <div className={cn('mt-10 grid md:mt-12 gap-10 sm:grid-cols-2', items.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4')}>
           {items.map((it, i) => (
             <Counter key={i} value={it.value} label={it.label} suffix={it.suffix} icon={icons?.[i]} />
           ))}
@@ -221,7 +221,7 @@ export function CtaBand({
       <Reveal className="container-page flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between">
         <div className="max-w-2xl">
           <h2 className={light ? 'text-white' : 'text-ink'}>{title}</h2>
-          {text && <p className={cn('mt-4 text-lg', light ? 'text-white' : 'text-ink/85')}>{text}</p>}
+          {text && <p className={cn('mt-5 text-lg', light ? 'text-white' : 'text-ink/85')}>{text}</p>}
         </div>
         <div className="flex flex-wrap gap-3">{children}</div>
       </Reveal>
@@ -263,7 +263,7 @@ export function Partners() {
     <section className="section pt-0" aria-labelledby="partners-title">
       <div className="container-page">
         <SectionHeading id="partners-title" title={content.shared.partnersTitle} />
-        <ul className="mt-12 grid grid-cols-3 gap-3 sm:gap-4 lg:grid-cols-6">
+        <ul className="mt-10 grid md:mt-12 grid-cols-3 gap-3 sm:gap-4 lg:grid-cols-6">
           {content.shared.partners.map((p, i) => {
             const logo = p.logo?.src ? <img src={p.logo.src} alt={p.name || p.logo.alt} loading="lazy" className="max-h-full max-w-full object-contain" /> : <span>{p.name || '[Partner logo]'}</span>
             const href = safeHref(p.url)

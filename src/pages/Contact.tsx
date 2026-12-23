@@ -46,7 +46,7 @@ export default function Contact() {
       <section className="section" aria-label="Contact details and form">
         <div className="container-page grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
           <Reveal>
-            <h2 className="text-3xl md:text-4xl">{c.detailsTitle}</h2>
+            <h2>{c.detailsTitle}</h2>
             <ul className="mt-8 grid gap-4 sm:grid-cols-2">
               {info.map((i) => (
                 <li key={i.label} className={`card p-6 ${'wide' in i ? 'sm:col-span-2' : ''}`}>

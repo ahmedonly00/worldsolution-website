@@ -39,11 +39,11 @@ export default function ProgramPage() {
         <div className="container-page grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
           <Reveal>
             <h2 id="vision-title" className="eyebrow font-sans text-primary">{p.vision ? t.visionLabel : t.focusLabel}</h2>
-            <blockquote className="mt-5 border-l-4 border-accent pl-6 font-serif text-[clamp(1.75rem,1.3rem+1.8vw,2.85rem)] leading-tight font-medium text-ink">
+            <blockquote className="mt-5 border-l-4 border-accent pl-6 font-serif text-[clamp(1.6rem,1.25rem+1.5vw,2.5rem)] leading-tight font-medium text-ink">
               {p.vision ?? p.subtitle}
             </blockquote>
           </Reveal>
-          <Reveal delay={0.1} className="lg:pt-10">
+          <Reveal delay={0.1}>
             <h3 className="eyebrow font-sans text-primary">{t.missionLabel}</h3>
             <p className="mt-5 text-lg">{p.mission}</p>
           </Reveal>
@@ -54,7 +54,7 @@ export default function ProgramPage() {
       <section className="section bg-secondary" aria-labelledby="whatwedo-title">
         <div className="container-page">
           <SectionHeading id="whatwedo-title" title={p.whatWeDoTitle} />
-          <ul className={cn('mt-12 grid gap-5 sm:grid-cols-2 sm:max-lg:[&>li:last-child:nth-child(odd)]:col-span-2 lg:grid-cols-6 lg:[&>li]:col-span-2', p.activities.length === 5 && 'lg:[&>li:nth-child(n+4)]:col-span-3')}>
+          <ul className={cn('mt-10 grid md:mt-12 gap-5 sm:grid-cols-2 sm:max-lg:[&>li:last-child:nth-child(odd)]:col-span-2 lg:grid-cols-6 lg:[&>li]:col-span-2', p.activities.length === 5 && 'lg:[&>li:nth-child(n+4)]:col-span-3')}>
             {p.activities.map((a, i) => (
               <li key={a.title}>
                 <Reveal delay={i * 0.05} className="card h-full p-7">
@@ -75,7 +75,7 @@ export default function ProgramPage() {
         <div className="container-page grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <Reveal>
             <h2 id="why-title">{p.whyTitle}</h2>
-            <p className="mt-6 text-lg text-muted-foreground">{p.whyItMatters}</p>
+            <p className="mt-5 text-lg text-muted-foreground">{p.whyItMatters}</p>
           </Reveal>
           <Reveal delay={0.1}>
             <div className={cn('rounded-[1.5rem] p-8 md:p-12', p.theme.tint)}>
@@ -94,7 +94,7 @@ export default function ProgramPage() {
       <section className="section" aria-labelledby="gallery-title">
         <div className="container-page">
           <SectionHeading id="gallery-title" title={t.galleryTitle} />
-          <div className="mt-12 grid gap-5 md:grid-cols-2 md:grid-rows-2">
+          <div className="mt-10 grid md:mt-12 gap-5 md:grid-cols-2 md:grid-rows-2">
             {p.gallery.filter((g) => g.src).slice(0, 3).map((img, i) => (
               <Reveal key={i} delay={i * 0.08} className={cn(i === 0 && 'md:row-span-2')}>
                 <Photo

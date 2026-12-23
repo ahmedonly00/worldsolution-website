@@ -18,7 +18,7 @@ export function SectionHeading({
   return (
     <Reveal className={cn('max-w-3xl', align === 'center' && 'mx-auto text-center', className)}>
       <h2 id={id}>{title}</h2>
-      {intro && <p className="mt-5 text-lg text-muted-foreground">{intro}</p>}
+      {intro && <p className="mt-5 max-w-2xl text-lg text-muted-foreground">{intro}</p>}
     </Reveal>
   )
 }

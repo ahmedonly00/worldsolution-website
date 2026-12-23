@@ -71,7 +71,7 @@ export default function GetInvolved() {
         <div className="container-page grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
           <Reveal>
             <h2 id="donate-title">{c.donateTitle}</h2>
-            <p className="mt-6 text-lg text-muted-foreground">{c.donateText}</p>
+            <p className="mt-5 text-lg text-muted-foreground">{c.donateText}</p>
             <ul className="mt-8 space-y-4">
               {content.donations.gifts.map((g, i) => (
                 <li key={i} className="flex items-start gap-3">
@@ -91,7 +91,7 @@ export default function GetInvolved() {
         <div className="container-page grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
           <Reveal>
             <h2 id="volunteer-title">{c.volunteerTitle}</h2>
-            <p className="mt-6 text-lg text-muted-foreground">{c.volunteerText}</p>
+            <p className="mt-5 text-lg text-muted-foreground">{c.volunteerText}</p>
           </Reveal>
           <Reveal delay={0.1}>
             <VolunteerForm />
@@ -100,10 +100,10 @@ export default function GetInvolved() {
       </section>
 
       <section id="partner" className="section scroll-mt-36" aria-labelledby="partner-title">
-        <div className="container-page grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+        <div className="container-page grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
           <Reveal>
             <h2 id="partner-title">{c.partnerTitle}</h2>
-            <p className="mt-6 text-lg text-muted-foreground">{c.partnerText}</p>
+            <p className="mt-5 text-lg text-muted-foreground">{c.partnerText}</p>
           </Reveal>
           <Reveal delay={0.1}>
             <PartnerForm />
