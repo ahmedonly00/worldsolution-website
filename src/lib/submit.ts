@@ -1,3 +1,4 @@
+import { trackSubmission } from './analytics'
 import { getSupabase, supabaseConfigured } from './supabase'
 
 export type FormTable =
@@ -21,4 +22,5 @@ export async function submitForm(table: FormTable, row: Record<string, unknown>)
   const { error } = await (await getSupabase()).from(table).insert(row)
   // 23505 = unique violation: an existing newsletter subscriber signing up again is fine.
   if (error && error.code !== '23505') throw new Error(error.message)
+  trackSubmission(table)
 }

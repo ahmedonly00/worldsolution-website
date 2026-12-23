@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { toast } from 'sonner'
-import { ArrowDown, ArrowUp, FileUp, ImageUp, Plus, RotateCcw, Trash2 } from 'lucide-react'
+import { AlertCircle, ArrowDown, ArrowUp, ChevronRight, CircleCheck, FileUp, ImageUp, Plus, RefreshCw, RotateCcw, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { defaults, type ContentKey } from '@/content/defaults'
 import { icons } from '@/content/icons'
@@ -8,25 +8,19 @@ import { isImg, merge } from '@/content/merge'
 import { safeHref } from '@/content'
 import { getSupabase } from '@/lib/supabase'
 import { cn } from '@/lib/utils'
+import { askConfirm } from './confirm'
+import { humanize, isObj, itemTitle, type J, type Obj } from './labels'
 import { formatSize, uploadFile, uploadImage } from './media'
-
-type J = unknown
-type Obj = Record<string, J>
 
 const ICON_KEYS = new Set(['icon', 'symbol'])
 const IMAGE_KEYS = new Set(['photo', 'logo'])
 const LONG = /text|intro|subtitle|mission|vision|quote|whyItMatters|belief|description|lead/i
 
-const LABELS: Record<string, string> = {
-  seoTitle: 'Google title', seoDescription: 'Google description', href: 'Link', url: 'Link', fileUrl: 'PDF file', cardLine: 'Card text',
-  shortName: 'Short name', taglineShort: 'Short tagline', taglineLong: 'Long tagline', heroTitleHighlight: 'Hero title (amber part)',
-  presetAmounts: 'Suggested amounts', mapLocation: 'Map location', symbol: 'Icon', whyItMatters: 'Why it matters',
-}
 const HELP: Record<string, string> = {
   seoTitle: 'Shown in Google results and on the browser tab.',
   seoDescription: 'Shown under the title in Google results. Aim for about 150 characters.',
   heroTitleHighlight: 'Shown in amber right after the hero title. Leave empty for a single-colour title.',
-  mapLocation: 'Address or place name for the map on the Contact page, e.g. "KG 7 Ave, Kigali, Rwanda". Leave empty to show a placeholder.',
+  mapLocation: 'Address or place name for the map on the Contact page, e.g. "Marka, Somalia". Leave empty to show a placeholder.',
   email: 'For more than one address, separate them with " / ". Each becomes a tappable link.',
   phone: 'For more than one number, separate them with " / ". Each becomes a tappable link; "Call us" dials the first.',
   slug: 'The page address: /work/<this>. Lowercase letters, numbers and dashes only. Changing it changes the link.',
@@ -49,8 +43,8 @@ const HELP: Record<string, string> = {
 const COLORS = ['charcoal', 'amber', 'green', 'sky', 'terracotta']
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
-const humanize = (k: string) => LABELS[k] ?? k.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, (c) => c.toUpperCase()).replace(/\bseo\b/i, 'SEO')
-const isObj = (v: J): v is Obj => !!v && typeof v === 'object' && !Array.isArray(v)
+// Google shows roughly this many characters before cutting text off.
+const LIMITS: Record<string, number> = { seoTitle: 60, seoDescription: 160 }
 
 type Kind = 'icon' | 'color' | 'file' | 'image' | 'number' | 'boolean' | 'long' | 'text' | 'list' | 'group'
 function kindOf(name: string, tpl: J): Kind {
@@ -77,17 +71,19 @@ function blank(tpl: J, name = ''): J {
   return tpl
 }
 
-const inputCls = 'w-full rounded-lg border border-input bg-surface px-3 py-2 text-base outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20'
+const inputCls = 'w-full rounded-xl border border-input bg-surface px-3.5 py-2.5 text-base outline-none transition focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/10'
 
 /* ------------------------------------------------------------------ section editor */
 
-export function SectionEditor({ sectionKey, onDirtyChange }: { sectionKey: ContentKey; onDirtyChange: (dirty: boolean) => void }) {
+export function SectionEditor({ sectionKey, onDirtyChange, onSaved }: { sectionKey: ContentKey; onDirtyChange: (dirty: boolean) => void; onSaved?: () => void }) {
   const def = defaults[sectionKey] as J
   const [saved, setSaved] = useState<J>()
   const [value, setValue] = useState<J>()
   const [busy, setBusy] = useState(false)
   const [hasRow, setHasRow] = useState(false)
   const [version, setVersion] = useState<string | null>(null) // updated_at when loaded: detects another admin's save
+  const [failed, setFailed] = useState('')
+  const [attempt, setAttempt] = useState(0)
   const dirty = value !== undefined && JSON.stringify(value) !== JSON.stringify(saved)
 
   useEffect(() => onDirtyChange(dirty), [dirty, onDirtyChange])
@@ -95,11 +91,12 @@ export function SectionEditor({ sectionKey, onDirtyChange }: { sectionKey: Conte
   useEffect(() => {
     let live = true
     setValue(undefined)
+    setFailed('')
     ;(async () => {
       const sb = await getSupabase()
       const { data, error } = await sb.from('site_content').select('value, updated_at').eq('key', sectionKey).maybeSingle()
       if (!live) return
-      if (error) return toast.error(`Could not load this section: ${error.message}`)
+      if (error) return setFailed(error.message)
       const v = merge(def, data?.value)
       setHasRow(!!data)
       setVersion(data?.updated_at ?? null)
@@ -109,7 +106,7 @@ export function SectionEditor({ sectionKey, onDirtyChange }: { sectionKey: Conte
     return () => {
       live = false
     }
-  }, [sectionKey, def])
+  }, [sectionKey, def, attempt])
 
   const problem = sectionKey === 'programs' ? checkPrograms(value) : null
 
@@ -118,7 +115,10 @@ export function SectionEditor({ sectionKey, onDirtyChange }: { sectionKey: Conte
     setBusy(true)
     const sb = await getSupabase()
     const current = await sb.from('site_content').select('updated_at').eq('key', sectionKey).maybeSingle()
-    if ((current.data?.updated_at ?? null) !== version && !confirm('Someone else saved this section after you opened it. Save anyway and replace their changes?')) {
+    if (
+      (current.data?.updated_at ?? null) !== version &&
+      !(await askConfirm({ title: 'Someone else saved this section', body: 'Another admin saved changes here after you opened it. Saving now will replace their changes with yours.', confirm: 'Replace their changes', cancel: 'Cancel', danger: true }))
+    ) {
       setBusy(false)
       return
     }
@@ -128,11 +128,12 @@ export function SectionEditor({ sectionKey, onDirtyChange }: { sectionKey: Conte
     setVersion(data.updated_at)
     setSaved(value)
     setHasRow(true)
+    onSaved?.()
     toast.success('Saved. Click “Publish” when you’re ready to put your changes on the live site.')
   }
 
   const restore = async () => {
-    if (!confirm('Restore the original content for this whole section? Your saved edits for it will be removed.')) return
+    if (!(await askConfirm({ title: 'Restore the original content?', body: 'Every saved edit in this section will be removed and the original text and photos come back. Publish afterwards to update the live site.', confirm: 'Restore original', danger: true }))) return
     setBusy(true)
     const sb = await getSupabase()
     const { error } = await sb.from('site_content').delete().eq('key', sectionKey)
@@ -142,14 +143,41 @@ export function SectionEditor({ sectionKey, onDirtyChange }: { sectionKey: Conte
     setValue(def)
     setHasRow(false)
     setVersion(null)
+    onSaved?.()
     toast.success('Original content restored. Publish to apply it to the live site.')
   }
 
-  if (value === undefined) return <p className="text-muted-foreground">Loading…</p>
+  // Ctrl/Cmd+S saves, like a document.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+        e.preventDefault()
+        if (dirty && !busy) void save()
+      }
+    }
+    addEventListener('keydown', onKey)
+    return () => removeEventListener('keydown', onKey)
+  })
+
+  if (failed) {
+    return (
+      <div className="flex flex-col items-start gap-4 rounded-2xl border border-destructive/20 bg-destructive/5 p-6">
+        <p className="flex gap-2.5 text-destructive"><AlertCircle className="mt-0.5 size-5 shrink-0" aria-hidden /> Couldn’t load this section: {failed}</p>
+        <Button variant="outline" onClick={() => setAttempt((a) => a + 1)}><RefreshCw aria-hidden /> Try again</Button>
+      </div>
+    )
+  }
+  if (value === undefined) {
+    return (
+      <div className="space-y-4 rounded-2xl border border-line bg-surface p-6" aria-busy="true" aria-label="Loading">
+        {[0, 1, 2, 3].map((i) => <div key={i} className="space-y-2"><div className="h-4 w-32 animate-pulse rounded bg-secondary" /><div className="h-11 animate-pulse rounded-xl bg-secondary" /></div>)}
+      </div>
+    )
+  }
 
   return (
     <div>
-      <div className="space-y-6">
+      <div className="space-y-7 rounded-2xl border border-line bg-surface p-5 shadow-[0_1px_2px_rgb(28_37_38/0.04)] md:p-8">
         {isObj(def) ? (
           Object.keys(def).map((k) => (
             <FieldEditor key={k} name={k} tpl={def[k]} value={(value as Obj)[k]} onChange={(v) => setValue({ ...(value as Obj), [k]: v })} />
@@ -159,15 +187,26 @@ export function SectionEditor({ sectionKey, onDirtyChange }: { sectionKey: Conte
         )}
       </div>
       {/* Sticky save bar */}
-      <div className="sticky bottom-0 z-10 -mx-4 mt-8 flex flex-wrap items-center gap-3 border-t border-line bg-background/95 px-4 py-4 backdrop-blur md:-mx-8 md:px-8">
-        <Button onClick={save} disabled={!dirty || busy}>{busy ? 'Saving…' : 'Save changes'}</Button>
-        <Button variant="outline" onClick={() => setValue(saved)} disabled={!dirty || busy}>Discard changes</Button>
-        <span className="text-sm text-muted-foreground" role="status">{problem ?? (dirty ? 'You have unsaved changes.' : 'All changes saved.')}</span>
-        {hasRow && (
-          <Button variant="ghost" className="ml-auto" onClick={restore} disabled={busy}>
-            <RotateCcw aria-hidden /> Restore original
-          </Button>
-        )}
+      <div className="sticky bottom-0 z-10 -mx-4 mt-6 px-4 pb-4 md:-mx-8 md:px-8">
+        <div
+          className={cn(
+            'flex flex-wrap items-center gap-3 rounded-2xl border px-4 py-3 shadow-lg backdrop-blur transition-colors',
+            problem ? 'border-destructive/30 bg-surface/95' : dirty ? 'border-accent/60 bg-[#fff8ea]/95' : 'border-line bg-surface/95',
+          )}
+        >
+          <span className={cn('flex min-w-0 flex-1 items-center gap-2 text-sm', problem ? 'text-destructive' : dirty ? 'font-medium text-ink' : 'text-muted-foreground')} role="status">
+            {problem ? <AlertCircle className="size-4 shrink-0" aria-hidden /> : dirty ? <span className="size-2 shrink-0 rounded-full bg-accent" aria-hidden /> : <CircleCheck className="size-4 shrink-0 text-primary" aria-hidden />}
+            <span>{problem ?? (dirty ? 'Unsaved changes' : 'All changes saved')}</span>
+            {dirty && !problem && <kbd className="hidden rounded border border-line bg-surface px-1.5 text-xs text-muted-foreground lg:inline">Ctrl S</kbd>}
+          </span>
+          {hasRow && !dirty && (
+            <Button variant="ghost" size="sm" onClick={restore} disabled={busy}>
+              <RotateCcw aria-hidden /> Restore original
+            </Button>
+          )}
+          {dirty && <Button variant="ghost" size="sm" onClick={() => setValue(saved)} disabled={busy}>Discard</Button>}
+          <Button size="sm" onClick={save} disabled={!dirty || busy || !!problem}>{busy ? 'Saving…' : 'Save changes'}</Button>
+        </div>
       </div>
     </div>
   )
@@ -202,7 +241,10 @@ function FieldEditor({ name, tpl, value, onChange, onFileSize }: { name: string;
           <input type="checkbox" checked={!!value} onChange={(e) => onChange(e.target.checked)} className="size-5 accent-[var(--color-primary)]" /> {label}
         </label>
       ) : (
-        <label htmlFor={id} className="block font-medium">{label}</label>
+        <div className="flex items-baseline justify-between gap-3">
+          <label htmlFor={id} className="block font-medium">{label}</label>
+          {LIMITS[name] && <Counter n={String(value ?? '').length} max={LIMITS[name]} />}
+        </div>
       )}
       {help && <p className="text-sm text-muted-foreground">{help}</p>}
       {kind === 'text' && <input id={id} className={inputCls} value={String(value ?? '')} onChange={(e) => onChange(e.target.value)} />}
@@ -231,6 +273,10 @@ function FieldEditor({ name, tpl, value, onChange, onFileSize }: { name: string;
   )
 }
 
+function Counter({ n, max }: { n: number; max: number }) {
+  return <span className={cn('text-xs tabular-nums', n > max ? 'font-semibold text-[#8a5a10]' : 'text-muted-foreground')}>{n} / {max}{n > max ? ' · may be cut off' : ''}</span>
+}
+
 let seq = 0
 function useStableId() {
   const [id] = useState(() => ++seq)
@@ -240,7 +286,7 @@ function useStableId() {
 function GroupField({ name, tpl, value, onChange }: { name: string; tpl: Obj; value: Obj; onChange: (v: J) => void }) {
   const set = (k: string, v: J) => onChange({ ...value, [k]: v })
   return (
-    <fieldset className="space-y-5 rounded-xl border border-line bg-surface p-4 md:p-5">
+    <fieldset className="space-y-5 rounded-xl border border-line bg-background/60 p-4 md:p-5">
       <legend className="px-1 font-semibold">{humanize(name)}</legend>
       <GroupFields tpl={tpl} value={value} set={set} />
     </fieldset>
@@ -273,10 +319,7 @@ function ListField({ name, tpl, value, onChange }: { name: string; tpl: J[]; val
     ;[next[i], next[i + d]] = [next[i + d], next[i]]
     onChange(next)
   }
-  const title = (v: J, i: number) => {
-    if (isObj(v)) for (const k of ['shortName', 'title', 'name', 'label', 'text']) if (typeof v[k] === 'string' && v[k]) return String(v[k]).slice(0, 60)
-    return `Item ${i + 1}`
-  }
+  const title = itemTitle
   return (
     <fieldset className="space-y-3">
       <legend className="font-semibold">{humanize(name)}</legend>
@@ -286,25 +329,29 @@ function ListField({ name, tpl, value, onChange }: { name: string; tpl: J[]; val
           <div className="flex shrink-0 gap-1">
             <IconButton label="Move up" disabled={i === 0} onClick={() => move(i, -1)}><ArrowUp /></IconButton>
             <IconButton label="Move down" disabled={i === list.length - 1} onClick={() => move(i, 1)}><ArrowDown /></IconButton>
-            <IconButton label="Remove" onClick={() => confirm('Remove this item?') && onChange(list.filter((_, j) => j !== i))}><Trash2 /></IconButton>
+            <IconButton label="Remove" onClick={async () => (await askConfirm({ title: `Remove “${title(item, i)}”?`, body: 'It disappears from the list when you save. Until then you can still discard your changes.', confirm: 'Remove', danger: true })) && onChange(list.filter((_, j) => j !== i))}><Trash2 /></IconButton>
           </div>
         )
         const t = tpl[i] ?? itemTpl
         if (isObj(itemTpl) && !isImg(itemTpl)) {
           return (
-            <details key={i} className="group rounded-xl border border-line bg-surface" open={list.length <= 3}>
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-3 pl-4 font-medium">
-                <span className="truncate">{i + 1}. {title(item, i)}</span>
-                {controls}
-              </summary>
-              <div className="space-y-5 border-t border-line p-4 md:p-5">
-                <GroupFields tpl={t as Obj} value={item as Obj} set={(k, v) => onChange(list.map((x, j) => (j === i ? { ...(x as Obj), [k]: v } : x)))} />
-              </div>
-            </details>
+            // Controls sit beside the summary, not inside it: buttons inside a <summary> confuse screen readers.
+            <div key={i} className="relative">
+              <details className="group rounded-xl border border-line bg-background/60 open:bg-surface open:shadow-sm" open={list.length <= 3}>
+                <summary className="flex min-h-[3.75rem] cursor-pointer list-none items-center gap-2.5 rounded-xl py-3 pr-36 pl-4 font-medium hover:bg-secondary/40 [&::-webkit-details-marker]:hidden">
+                  <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-90" aria-hidden />
+                  <span className="truncate">{i + 1}. {title(item, i)}</span>
+                </summary>
+                <div className="space-y-5 border-t border-line p-4 md:p-5">
+                  <GroupFields tpl={t as Obj} value={item as Obj} set={(k, v) => onChange(list.map((x, j) => (j === i ? { ...(x as Obj), [k]: v } : x)))} />
+                </div>
+              </details>
+              <div className="absolute top-3 right-3">{controls}</div>
+            </div>
           )
         }
         return (
-          <div key={i} className="flex items-start gap-2 rounded-xl border border-line bg-surface p-3">
+          <div key={i} className="flex items-start gap-2 rounded-xl border border-line bg-background/60 p-3">
             <div className="min-w-0 flex-1">
               <FieldEditor name={isImg(itemTpl) ? `${humanize(name)} ${i + 1}` : name === 'presetAmounts' ? 'amount' : 'item'} tpl={t} value={item} onChange={(v) => onChange(list.map((x, j) => (j === i ? v : x)))} />
             </div>
@@ -319,7 +366,7 @@ function ListField({ name, tpl, value, onChange }: { name: string; tpl: J[]; val
   )
 }
 
-function IconButton({ label, children, ...rest }: { label: string; children: ReactNode; disabled?: boolean; onClick: () => void }) {
+function IconButton({ label, children, ...rest }: { label: string; children: ReactNode; disabled?: boolean; onClick: () => unknown }) {
   return (
     <button
       type="button"
@@ -363,7 +410,7 @@ function ImageField({ label, value, nullable, onChange }: { label: string; value
     }
   }
   return (
-    <fieldset className="rounded-xl border border-line bg-surface p-4">
+    <fieldset className="rounded-xl border border-line bg-background/60 p-4">
       <legend className="px-1 font-semibold">{label}</legend>
       <div className="flex flex-col gap-4 sm:flex-row">
         <div className="aspect-[3/2] w-full shrink-0 overflow-hidden rounded-lg bg-secondary sm:w-48">

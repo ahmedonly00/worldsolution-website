@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { Toaster } from '@/components/ui/sonner'
+import { trackPageView } from '@/lib/analytics'
 import { Footer } from './Footer'
 import { Header } from './Header'
 
@@ -31,6 +32,13 @@ function ScrollManager() {
   return null
 }
 
+/** One anonymous page view per route change (see src/lib/analytics.ts); hash changes on the same page don't count. */
+function PageViewTracker() {
+  const { pathname } = useLocation()
+  useEffect(() => trackPageView(pathname), [pathname])
+  return null
+}
+
 export function Layout() {
   return (
     <>
@@ -41,6 +49,7 @@ export function Layout() {
         Skip to content
       </a>
       <ScrollManager />
+      <PageViewTracker />
       <Header />
       <main id="main" tabIndex={-1} className="outline-none">
         <Outlet />
