@@ -60,7 +60,7 @@ export default function Home() {
             intro={c.programsIntro}
           />
           {/* 2 / 3+2 / 5 columns; a lone last card spans the row on tablets */}
-          <ul className="mt-14 grid gap-x-5 gap-y-8 sm:grid-cols-2 sm:max-lg:[&>li:last-child]:col-span-2 lg:grid-cols-6 lg:[&>li]:col-span-2 lg:[&>li:nth-child(n+4)]:col-span-3 xl:grid-cols-5 xl:[&>li]:col-span-1 xl:[&>li:nth-child(n+4)]:col-span-1">
+          <ul className="mt-10 grid md:mt-12 gap-x-5 gap-y-8 sm:grid-cols-2 sm:max-lg:[&>li:last-child]:col-span-2 lg:grid-cols-6 lg:[&>li]:col-span-2 lg:[&>li:nth-child(n+4)]:col-span-3 xl:grid-cols-5 xl:[&>li]:col-span-1 xl:[&>li:nth-child(n+4)]:col-span-1">
             {programs.map((p, i) => (
               <li key={p.slug}>
                 <Reveal delay={i * 0.06} className="h-full">
@@ -80,7 +80,7 @@ export default function Home() {
             title={c.approachesTitle}
             intro={c.approachesIntro}
           />
-          <div className="mt-14 grid lg:grid-cols-[1fr_8.5rem_1fr]">
+          <div className="mt-10 grid md:mt-12 lg:grid-cols-[1fr_8.5rem_1fr]">
             <Reveal>
               <ApproachCard index={0} />
             </Reveal>
@@ -117,7 +117,7 @@ export default function Home() {
       <section className="section bg-surface" aria-labelledby="gift-title">
         <div className="container-page">
           <SectionHeading id="gift-title" title={c.giftsTitle} />
-          <ul className="mt-12 grid gap-5 md:grid-cols-3">
+          <ul className="mt-10 grid md:mt-12 gap-5 md:grid-cols-3">
             {content.donations.gifts.map((g, i) => {
               const GiftIcon = icon(g.icon)
               return (

@@ -51,10 +51,13 @@ export default function About() {
       {/* Story */}
       {c.story.length > 0 && (
         <section className="section pt-0" aria-labelledby="story-title">
-          <Reveal className="container-page max-w-3xl">
-            <h2 id="story-title">{c.storyTitle}</h2>
-            {c.story.map((p, i) => <p key={i} className="mt-6 text-lg text-muted-foreground">{p}</p>)}
-          </Reveal>
+          <div className="container-page">
+            {/* Left-aligned with every other section; the narrower column keeps lines readable. */}
+            <Reveal className="max-w-3xl">
+              <h2 id="story-title">{c.storyTitle}</h2>
+              {c.story.map((p, i) => <p key={i} className="mt-5 text-lg text-muted-foreground">{p}</p>)}
+            </Reveal>
+          </div>
         </section>
       )}
 
@@ -66,7 +69,7 @@ export default function About() {
             title={c.approachTitle}
             intro={c.approachIntro}
           />
-          <ol className="relative mt-14 grid gap-10 md:grid-cols-3 md:gap-6">
+          <ol className="relative mt-10 grid md:mt-12 gap-10 md:grid-cols-3 md:gap-6">
             <span aria-hidden className="absolute top-7 left-7 hidden h-0.5 w-[calc(100%-3.5rem)] bg-gradient-to-r from-charcoal/40 via-accent to-primary md:block" />
             {c.steps.map((s, i) => {
               const StepIcon = icon(s.icon)
@@ -98,7 +101,7 @@ export default function About() {
           </Reveal>
           <Reveal delay={0.1}>
             <h2 id="commit-title">{c.commitmentTitle}</h2>
-            <p className="mt-6 text-lg text-muted-foreground">{c.commitmentText}</p>
+            <p className="mt-5 text-lg text-muted-foreground">{c.commitmentText}</p>
             <p className="mt-6 font-serif text-xl text-primary">{site.taglineLong}</p>
           </Reveal>
         </div>
@@ -108,7 +111,7 @@ export default function About() {
       <section className="section bg-secondary" aria-labelledby="team-title">
         <div className="container-page">
           <SectionHeading id="team-title" title={c.teamTitle} />
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-10 grid md:mt-12 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {c.team.map((m, i) => (
               <li key={i} className="card flex items-center gap-5 p-6">
                 {m.photo?.src ? (
@@ -136,7 +139,7 @@ export default function About() {
             title={c.accountabilityTitle}
             intro={c.accountabilityIntro}
           />
-          <ul className="mt-12 grid gap-5 md:grid-cols-3">
+          <ul className="mt-10 grid md:mt-12 gap-5 md:grid-cols-3">
             {c.documents.map((d, i) => {
               const DocIcon = icon(d.icon)
               const href = safeHref(d.fileUrl)

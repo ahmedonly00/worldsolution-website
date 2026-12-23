@@ -159,7 +159,7 @@ export default function GetSupport() {
             </form>
           </Reveal>
           <Reveal delay={0.1}>
-            <h2 className="text-3xl md:text-4xl">{c.otherWaysTitle}</h2>
+            <h2>{c.otherWaysTitle}</h2>
             <ul className="mt-8 space-y-6">
               <ContactLine icon={Phone} label="Call" value={<ContactValue kind="phone" value={site.phone} />} />
               <ContactLine icon={Mail} label="Email" value={<ContactValue kind="email" value={site.email} />} />

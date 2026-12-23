@@ -14,9 +14,9 @@ export function LogoMark({ className }: { className?: string }) {
 
 export function Wordmark({ className }: { className?: string }) {
   return (
-    <span className={cn('inline-flex items-center gap-2.5', className)}>
-      <LogoMark className="size-7 sm:size-8" />
-      <span className="font-serif text-[1.2rem] font-semibold sm:text-[1.45rem] tracking-tight">WorldSolution</span>
+    <span className={cn('inline-flex items-center gap-2 sm:gap-2.5', className)}>
+      <LogoMark className="size-6 min-[360px]:size-7 sm:size-8" />
+      <span className="font-serif text-[1.05rem] font-semibold min-[360px]:text-[1.2rem] sm:text-[1.45rem] tracking-tight">WorldSolution</span>
     </span>
   )
 }

@@ -44,7 +44,7 @@ export function Header() {
         solid ? 'border-b border-line bg-background/90 shadow-[var(--shadow-soft)] backdrop-blur-md' : 'bg-transparent',
       )}
     >
-      <div className="container-page flex h-[4.5rem] items-center justify-between gap-4 lg:h-20">
+      <div className="container-page flex h-[4.5rem] items-center justify-between gap-2 sm:gap-4 lg:h-20">
         <Link to="/" className={cn('rounded-lg', solid ? 'text-primary' : 'text-white')} aria-label="WorldSolution home">
           <Wordmark />
         </Link>
@@ -76,8 +76,8 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <Button asChild variant="accent" className="px-4 sm:px-6">
+        <div className="flex items-center gap-1 sm:gap-2">
+          <Button asChild variant="accent" className="px-3.5 sm:px-6">
             <Link to="/get-involved#donate">Donate</Link>
           </Button>
           <Sheet open={open} onOpenChange={setOpen}>
@@ -85,7 +85,7 @@ export function Header() {
               <Button
                 variant="ghost"
                 size="icon"
-                className={cn('lg:hidden', solid ? 'text-ink' : 'text-white hover:bg-white/15')}
+                className={cn('-mr-2 lg:hidden', solid ? 'text-ink' : 'text-white hover:bg-white/15')}
                 aria-label="Open menu"
               >
                 <Menu className="size-6" />
