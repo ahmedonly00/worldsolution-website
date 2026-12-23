@@ -7,6 +7,7 @@ import { Toaster } from '@/components/ui/sonner'
 import { LogoMark, Wordmark } from '@/components/site/Logo'
 import type { ContentKey } from '@/content/defaults'
 import { images } from '@/content/images'
+import { optOut } from '@/lib/analytics'
 import { getSupabase, supabaseConfigured } from '@/lib/supabase'
 import { cn } from '@/lib/utils'
 import { Analytics } from './Analytics'
@@ -38,6 +39,7 @@ export default function AdminApp() {
         if (!s) return setState('signedOut')
         if (recovering || arrivedToSetPassword) return setState('setPassword')
         const { data } = await sb.rpc('is_admin')
+        if (data === true) optOut()
         setState(data === true ? 'ready' : 'notAdmin')
       }
       const { data } = sb.auth.onAuthStateChange((event, s) => {

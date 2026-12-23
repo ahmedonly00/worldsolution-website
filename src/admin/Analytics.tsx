@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { BarChart3, RefreshCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { OPT_OUT } from '@/lib/analytics'
 import { getSupabase } from '@/lib/supabase'
 import { cn } from '@/lib/utils'
 import { submissionTables } from './Submissions'
@@ -43,7 +42,10 @@ export function Analytics() {
     setError(undefined)
     const sb = await getSupabase()
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
-    const { data, error } = await sb.rpc('analytics_summary', { p_days: days, p_tz: tz })
+    let { data, error } = await sb.rpc('analytics_summary', { p_days: days, p_tz: tz })
+    // 22023: Postgres doesn't know this browser's time zone name; fall back to UTC days
+    if (error?.code === '22023' && tz !== 'UTC')
+      ({ data, error } = await sb.rpc('analytics_summary', { p_days: days, p_tz: 'UTC' }))
     if (error) return setError(error.code === 'PGRST202' || error.code === '42883' ? 'not_set_up' : error.message)
     setData(data as Summary)
   }, [days])
@@ -51,12 +53,7 @@ export function Analytics() {
   useEffect(() => void load(), [load])
 
   useEffect(() => {
-    // Admins' own visits to the site shouldn't count, and raw rows older than 13 months are removed.
-    try {
-      localStorage.setItem(OPT_OUT, '1')
-    } catch {
-      /* storage blocked */
-    }
+    // Raw rows older than 13 months are removed.
     void getSupabase().then((sb) => sb.rpc('analytics_prune'))
   }, [])
 
