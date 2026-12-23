@@ -19,6 +19,9 @@ import { submitForm } from '@/lib/submit'
 
 const c = content.getSupport
 
+// The phone field can list several numbers separated by "/"; the Call button dials the first.
+const dialNumber = site.phone.split('/')[0].replace(/[^\d+]/g, '')
+
 export default function GetSupport() {
   const form = useForm<SupportValues>({
     resolver: zodResolver(supportSchema),
@@ -55,7 +58,7 @@ export default function GetSupport() {
           <a href="#request">Ask for help</a>
         </Button>
         <Button asChild size="lg" variant="light">
-          <a href={`tel:${site.phone}`}><Phone aria-hidden /> Call us</a>
+          <a href={`tel:${dialNumber}`}><Phone aria-hidden /> Call us</a>
         </Button>
       </PageHero>
 
