@@ -27,4 +27,15 @@ async function write(url, ...files) {
 // Both forms so /about resolves on hosts that use folders (about/index.html) or extensions (about.html).
 for (const url of prerenderPaths) await (url === '/' ? write(url, 'index.html') : write(url, `${url.slice(1)}/index.html`, `${url.slice(1)}.html`))
 await write('/404', '404.html') // served by most static hosts for unknown URLs
+
+// /admin is client-only (login, live data): an empty shell that loads the app, kept out of search results.
+await mkdir(path.join(dist, 'admin'), { recursive: true })
+const adminShell = template.replace('</head>', '<title>Admin · WorldSolution</title><meta name="robots" content="noindex, nofollow" />\n  </head>')
+for (const f of ['admin/index.html', 'admin.html']) await writeFile(path.join(dist, f), adminShell)
+
+// Sitemap from the same list, so a program added in the admin is listed after the next publish.
+const SITE = 'https://www.worldsolution.org'
+const urls = prerenderPaths.map((u) => `  <url><loc>${SITE}${u === '/' ? '/' : u}</loc></url>`).join('\n')
+await writeFile(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`)
+console.log(`wrote admin shell and sitemap.xml (${prerenderPaths.length} urls)`)
 await rm('dist-ssr', { recursive: true, force: true })

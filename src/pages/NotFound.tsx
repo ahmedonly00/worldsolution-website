@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
-import { images } from '@/content/images'
+import { content } from '@/content'
 import { Seo } from '@/components/site/Seo'
 import { PageHero } from '@/components/site/sections'
 
@@ -10,11 +10,11 @@ export default function NotFound() {
       <Seo path="/404" title="Page not found" description="The page you’re looking for has moved or no longer exists." />
       <meta name="robots" content="noindex" />
       <PageHero
-        img={images.landscape}
+        img={content.notFound.heroImage}
         height="full"
-        eyebrow="404 · Page not found"
-        title="We couldn’t find that page."
-        subtitle="The page you’re looking for may have moved. Let’s get you back on the road."
+        eyebrow={content.notFound.heroEyebrow}
+        title={content.notFound.heroTitle}
+        subtitle={content.notFound.heroSubtitle}
       >
         <Button asChild size="lg" variant="accent">
           <Link to="/">Back to home</Link>

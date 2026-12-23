@@ -1,0 +1,21 @@
+# Free Supabase projects pause after a week of low activity (Supabase suggests a few requests a day); one small read a day prevents that.
+name: Keep Supabase awake
+
+on:
+  schedule:
+    - cron: '17 6 * * *' # daily, 06:17 UTC (off the hour, when GitHub queues are busiest)
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read one row of site content
+        env:
+          URL: ${{ secrets.SUPABASE_URL }}
+          KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 \
+            "$URL/rest/v1/site_content?select=key&limit=1" -H "apikey: $KEY")
+          echo "Supabase answered HTTP $code"
+          test "$code" = 200

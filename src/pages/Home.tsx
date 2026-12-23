@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Tabs } from 'radix-ui'
-import { ArrowRight, BookOpen, Check, GraduationCap, HandCoins, HandHeart, HeartPulse, Handshake, LifeBuoy, Sprout, Users, Wrench } from 'lucide-react'
+import { ArrowRight, Check, HandCoins, HandHeart, HeartPulse, Handshake, LifeBuoy, MapPin, Users } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { images } from '@/content/images'
+import { content, money } from '@/content'
+import { icon } from '@/content/icons'
 import { programs } from '@/content/programs'
 import { approaches, principles, site } from '@/content/site'
 import { Field, SelectWrap } from '@/components/site/Field'
@@ -14,12 +15,7 @@ import { Seo } from '@/components/site/Seo'
 import { CtaBand, CtaButtons, ImpactBand, PageHero, Partners, ProgramCard, StorySpotlight, WhoWeServe } from '@/components/site/sections'
 import { cn } from '@/lib/utils'
 
-const gifts = [
-  { text: 'Seeds and tools for a family farm', icon: Sprout },
-  { text: 'A month of vocational training for a young person', icon: GraduationCap },
-  { text: 'A community health education session', icon: HeartPulse },
-]
-
+const c = content.home
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -29,7 +25,6 @@ const jsonLd = {
   logo: `${site.url}/favicon.svg`,
   slogan: site.taglineLong,
   description: site.mission,
-  // TODO: add real email, telephone, address and sameAs (social URLs) once confirmed
 }
 
 export default function Home() {
@@ -37,19 +32,20 @@ export default function Home() {
     <>
       <Seo
         path="/"
-        title="WorldSolution — Humanitarian Relief & Sustainable Development"
-        description="WorldSolution supports vulnerable families, youth, women, refugees and displaced communities through emergency relief and long-term programs in skills, farming and fisheries, health and education."
+        title={c.seoTitle}
+        description={c.seoDescription}
+        image={c.heroImage.src}
       />
       <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
 
       {/* 1. Hero + overlapping action bar */}
       <PageHero
-        img={images.youth}
+        img={c.heroImage}
         height="full"
         overlap
         eyebrow={site.taglineShort}
-        title={<>Relief for today. <span className="text-accent-soft">Skills and livelihoods for tomorrow.</span></>}
-        subtitle="We help families, young people, women and displaced communities through emergencies, then stay to support training, farming and fishing, health and education."
+        title={<>{c.heroTitle} {c.heroTitleHighlight && <span className="text-accent-soft">{c.heroTitleHighlight}</span>}</>}
+        subtitle={c.heroSubtitle}
       >
         <CtaButtons secondary={{ to: '#programs', label: 'Explore our work', variant: 'light' }} />
       </PageHero>
@@ -60,8 +56,8 @@ export default function Home() {
         <div className="container-page">
           <SectionHeading
             id="programs-title"
-            title="Our programs"
-            intro="We start with emergency help, then stay on with training, farming support, health care and schooling until families can manage on their own."
+            title={c.programsTitle}
+            intro={c.programsIntro}
           />
           {/* 2 / 3+2 / 5 columns; a lone last card spans the row on tablets */}
           <ul className="mt-14 grid gap-x-5 gap-y-8 sm:grid-cols-2 sm:max-lg:[&>li:last-child]:col-span-2 lg:grid-cols-6 lg:[&>li]:col-span-2 lg:[&>li:nth-child(n+4)]:col-span-3 xl:grid-cols-5 xl:[&>li]:col-span-1 xl:[&>li:nth-child(n+4)]:col-span-1">
@@ -81,8 +77,8 @@ export default function Home() {
         <div className="container-page">
           <SectionHeading
             id="approaches-title"
-            title="Two approaches. One commitment."
-            intro="Humanitarian relief and sustainable development should complement one another. We respond to immediate needs while creating pathways to long-term recovery, resilience and independence."
+            title={c.approachesTitle}
+            intro={c.approachesIntro}
           />
           <div className="mt-14 grid lg:grid-cols-[1fr_8.5rem_1fr]">
             <Reveal>
@@ -95,7 +91,7 @@ export default function Home() {
                 <span className="inline-flex size-11 items-center justify-center rounded-full bg-accent text-ink shadow-[var(--shadow-soft)]">
                   <ArrowRight className="size-5 rotate-90 lg:rotate-0" aria-hidden />
                 </span>
-                <span>From relief<br />to resilience</span>
+                <span className="max-w-[7rem]">{c.approachesConnector}</span>
               </p>
             </div>
             <Reveal delay={0.1}>
@@ -106,11 +102,7 @@ export default function Home() {
       </section>
 
       {/* 4. Impact */}
-      <ImpactBand
-        labels={['Youth trained', 'Families supported', 'People reached with health education', 'Learners enrolled']}
-        icons={[Wrench, Users, HeartPulse, BookOpen]}
-      />
-
+      <ImpactBand items={c.impact} title={c.impactTitle} icons={[MapPin, Users, HeartPulse]} />
 
       {/* 5. Mission + principles split */}
       <MissionSplit />
@@ -119,29 +111,28 @@ export default function Home() {
       <WhoWeServe />
 
       {/* 7. Story */}
-      <StorySpotlight
-        img={images.waterCarry}
-        quote="[A short quote from a program participant, in their own words, about the change in their life.]"
-        attribution="[Name], [Role / community]"
-      />
+      <StorySpotlight img={c.storyImage} quote={c.storyQuote} attribution={c.storyAttribution} isSample={c.storyIsSample} />
 
       {/* 8. Gift tiers */}
       <section className="section bg-surface" aria-labelledby="gift-title">
         <div className="container-page">
-          <SectionHeading id="gift-title" title="What your gift can do" />
+          <SectionHeading id="gift-title" title={c.giftsTitle} />
           <ul className="mt-12 grid gap-5 md:grid-cols-3">
-            {gifts.map((g, i) => (
-              <li key={g.text}>
+            {content.donations.gifts.map((g, i) => {
+              const GiftIcon = icon(g.icon)
+              return (
+              <li key={i}>
                 <Reveal delay={i * 0.08} className={cn('card flex h-full flex-col p-8', i === 1 && 'md:-translate-y-3 md:border-accent md:shadow-[var(--shadow-lift)]')}>
-                  <g.icon className="size-8 text-primary" aria-hidden />
-                  <p className="mt-6 font-serif text-5xl font-semibold text-ink">[$__]</p>
+                  <GiftIcon className="size-8 text-primary" aria-hidden />
+                  <p className="mt-6 font-serif text-5xl font-semibold text-ink">{money(g.amount)}</p>
                   <p className="mt-3 flex-1 text-lg">{g.text}</p>
                   <Button asChild variant={i === 1 ? 'accent' : 'default'} className="mt-8 self-start">
                     <Link to="/get-involved#donate">Give now</Link>
                   </Button>
                 </Reveal>
               </li>
-            ))}
+              )
+            })}
           </ul>
         </div>
       </section>
@@ -150,7 +141,7 @@ export default function Home() {
       <Partners />
 
       {/* 10. Final CTA */}
-      <CtaBand title="Help a community move from crisis to independence.">
+      <CtaBand title={c.ctaTitle}>
         <Button asChild size="lg">
           <Link to="/get-involved#donate">Donate</Link>
         </Button>
@@ -165,6 +156,7 @@ export default function Home() {
 
 function ApproachCard({ index }: { index: number }) {
   const a = approaches[index]
+  if (!a) return null
   const relief = index === 0
   return (
     <div className={cn('card h-full border-t-4 p-8 md:p-10', relief ? 'border-t-charcoal' : 'border-t-primary')}>
@@ -240,9 +232,9 @@ function ActionBar() {
             </Button>
           </form>
         </Tabs.Content>
-        <ActionPanel value="volunteer" className={panel} text="Teach, mentor, drive, translate or help with communications. We match volunteers to what communities actually need." to="/get-involved#volunteer" cta="Apply to volunteer" />
-        <ActionPanel value="partner" className={panel} text="Foundations, businesses and institutions: join forces through funding, expertise or joint implementation." to="/get-involved#partner" cta="Start a partnership" />
-        <ActionPanel value="support" className={panel} text="Facing a crisis or looking for training, health or learning support? Asking for help is simple and confidential." to="/get-support" cta="Ask for help" />
+        <ActionPanel value="volunteer" className={panel} text={c.volunteerTabText} to="/get-involved#volunteer" cta="Apply to volunteer" />
+        <ActionPanel value="partner" className={panel} text={c.partnerTabText} to="/get-involved#partner" cta="Start a partnership" />
+        <ActionPanel value="support" className={panel} text={c.supportTabText} to="/get-support" cta="Ask for help" />
       </Tabs.Root>
     </div>
   )
@@ -265,10 +257,10 @@ function ActionPanel({ value, text, to, cta, className }: { value: string; text:
 function MissionSplit() {
   return (
     <section className="grid bg-[#e4eee7] lg:grid-cols-2" aria-labelledby="mission-title">
-      <Photo img={images.community} sizes="(min-width: 1024px) 50vw, 100vw" className="aspect-[4/3] lg:aspect-auto lg:min-h-full" />
+      <Photo img={c.missionImage} sizes="(min-width: 1024px) 50vw, 100vw" className="aspect-[4/3] lg:aspect-auto lg:min-h-full" />
       <div className="px-5 py-20 sm:px-8 md:py-24 lg:px-14 xl:px-20">
         <Reveal className="max-w-xl">
-          <h2 id="mission-title">Our mission</h2>
+          <h2 id="mission-title">{c.missionTitle}</h2>
           <p className="mt-5 text-lg text-muted-foreground">{site.mission}</p>
         </Reveal>
         <ul className="mt-10 grid max-w-2xl gap-x-8 gap-y-7 sm:grid-cols-2">

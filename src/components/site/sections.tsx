@@ -5,6 +5,7 @@ import { ArrowRight, ChevronRight, Quote } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import type { Img } from '@/content/images'
 import type { Program } from '@/content/programs'
+import { content, safeHref } from '@/content'
 import { audiences, principles, SAMPLE_STORY_LABEL } from '@/content/site'
 import { cn } from '@/lib/utils'
 import { Counter } from './Counter'
@@ -84,7 +85,7 @@ export function Principles({ className }: { className?: string }) {
   return (
     <section className={cn('section', className)} aria-labelledby="principles-title">
       <div className="container-page">
-        <SectionHeading id="principles-title" title="Our principles" />
+        <SectionHeading id="principles-title" title={content.shared.principlesTitle} />
         <ol className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
           {principles.map((p, i) => (
             <li key={p.title}>
@@ -112,8 +113,8 @@ export function WhoWeServe({ className }: { className?: string }) {
       <div className="container-page grid items-center gap-10 lg:grid-cols-[1fr_1.4fr]">
         <SectionHeading
           id="serve-title"
-          title="Who we serve"
-          intro="Our programs are for the people with the fewest options. We work with them as partners, not as recipients."
+          title={content.shared.whoWeServeTitle}
+          intro={content.shared.whoWeServeIntro}
         />
         <Reveal>
           <ul className="flex flex-wrap gap-3">
@@ -165,15 +166,15 @@ export function ProgramCard({ program, large, fill, headingLevel = 3 }: { progra
 /* ---------- Impact counters ---------- */
 
 export function ImpactBand({
-  labels,
+  items,
   className = 'bg-primary',
   title = 'Our impact',
   id = 'impact-title',
   intro,
   icons,
 }: {
-  labels: string[]
-  /** optional icon per label, same order */
+  items: { label: string; value: number | null; suffix: string }[]
+  /** optional icon per item, same order */
   icons?: LucideIcon[]
   /** background class; must be dark enough for white text */
   className?: string
@@ -188,13 +189,12 @@ export function ImpactBand({
           <h2 id={id} className="text-white">{title}</h2>
           {intro && <p className="mt-4 text-lg text-white/85">{intro}</p>}
         </Reveal>
-        <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          {/* TODO: replace null with real figures to enable the animated count */}
-          {labels.map((l, i) => (
-            <Counter key={l} value={null} label={l} icon={icons?.[i]} />
+        <div className={cn('mt-14 grid gap-10 sm:grid-cols-2', items.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4')}>
+          {items.map((it, i) => (
+            <Counter key={i} value={it.value} label={it.label} suffix={it.suffix} icon={icons?.[i]} />
           ))}
         </div>
-        <p className="mt-12 text-sm text-white">Figures for [year], updated annually.</p>
+        {content.shared.impactNote && <p className="mt-12 text-sm text-white">{content.shared.impactNote}</p>}
       </div>
     </section>
   )
@@ -231,7 +231,7 @@ export function CtaBand({
 
 /* ---------- Story spotlight ---------- */
 
-export function StorySpotlight({ img, quote, attribution }: { img: Img; quote: string; attribution: string }) {
+export function StorySpotlight({ img, quote, attribution, isSample }: { img: Img; quote: string; attribution: string; isSample: boolean }) {
   return (
     <section className="section" aria-labelledby="story-title">
       <div className="container-page">
@@ -247,7 +247,7 @@ export function StorySpotlight({ img, quote, attribution }: { img: Img; quote: s
                 “{quote}”
               </blockquote>
               <figcaption className="mt-6 font-semibold text-primary">{attribution}</figcaption>
-              <p className="mt-6 inline-block rounded-full bg-secondary px-3 py-1 text-xs font-medium text-muted-foreground">{SAMPLE_STORY_LABEL}</p>
+              {isSample && <p className="mt-6 inline-block rounded-full bg-secondary px-3 py-1 text-xs font-medium text-muted-foreground">{SAMPLE_STORY_LABEL}</p>}
             </figure>
           </Reveal>
         </div>
@@ -262,14 +262,17 @@ export function Partners() {
   return (
     <section className="section pt-0" aria-labelledby="partners-title">
       <div className="container-page">
-        <SectionHeading id="partners-title" title="Our partners" />
+        <SectionHeading id="partners-title" title={content.shared.partnersTitle} />
         <ul className="mt-12 grid grid-cols-3 gap-3 sm:gap-4 lg:grid-cols-6">
-          {/* TODO: replace with real partner logos (with permission) */}
-          {Array.from({ length: 6 }, (_, i) => (
-            <li key={i} className="flex aspect-[3/2] items-center justify-center rounded-2xl border border-line bg-surface text-center text-xs text-muted-foreground sm:text-sm">
-              [Partner logo]
-            </li>
-          ))}
+          {content.shared.partners.map((p, i) => {
+            const logo = p.logo?.src ? <img src={p.logo.src} alt={p.name || p.logo.alt} loading="lazy" className="max-h-full max-w-full object-contain" /> : <span>{p.name || '[Partner logo]'}</span>
+            const href = safeHref(p.url)
+            return (
+              <li key={i} className="flex aspect-[3/2] items-center justify-center rounded-2xl border border-line bg-surface p-4 text-center text-xs text-muted-foreground sm:text-sm">
+                {href ? <a href={href} target="_blank" rel="noopener noreferrer" className="flex size-full items-center justify-center">{logo}</a> : logo}
+              </li>
+            )
+          })}
         </ul>
       </div>
     </section>

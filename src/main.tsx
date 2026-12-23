@@ -10,6 +10,10 @@ declare global {
   }
 }
 
+// Password-reset and invite emails fall back to the site root when /admin isn't on Supabase's redirect
+// allow list; send those links on to the admin so the "Choose a password" screen still appears.
+if (/type=(recovery|invite)/.test(location.hash) && !location.pathname.startsWith('/admin')) location.replace('/admin' + location.hash)
+
 const router = createBrowserRouter(routes)
 const app = (
   <StrictMode>
