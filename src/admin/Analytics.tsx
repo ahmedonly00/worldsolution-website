@@ -43,7 +43,10 @@ export function Analytics() {
     setError(undefined)
     const sb = await getSupabase()
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
-    const { data, error } = await sb.rpc('analytics_summary', { p_days: days, p_tz: tz })
+    let { data, error } = await sb.rpc('analytics_summary', { p_days: days, p_tz: tz })
+    // 22023: Postgres doesn't know this browser's time zone name; fall back to UTC days
+    if (error?.code === '22023' && tz !== 'UTC')
+      ({ data, error } = await sb.rpc('analytics_summary', { p_days: days, p_tz: 'UTC' }))
     if (error) return setError(error.code === 'PGRST202' || error.code === '42883' ? 'not_set_up' : error.message)
     setData(data as Summary)
   }, [days])
