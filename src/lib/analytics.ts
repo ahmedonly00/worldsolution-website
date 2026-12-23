@@ -10,8 +10,15 @@ import { deviceType, referrerHost } from './visit'
 
 const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined
 const SESSION = 'ws-visit'
-/** Set by the admin Analytics page so admins' own browsing doesn't count. */
-export const OPT_OUT = 'ws-no-analytics'
+/** Set on this browser once an admin signs in, so admins' own browsing doesn't count. */
+const OPT_OUT = 'ws-no-analytics'
+export function optOut() {
+  try {
+    localStorage.setItem(OPT_OUT, '1')
+  } catch {
+    /* storage blocked: nothing is tracked then anyway */
+  }
+}
 const BOT = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|whatsapp/i
 
 type Row = { session_id: string; kind: 'view' | 'submit'; entry: boolean; path: string; referrer?: string | null; utm_source?: string | null; device?: string; tz?: string; form?: FormTable }

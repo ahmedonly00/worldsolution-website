@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { BarChart3, RefreshCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { OPT_OUT } from '@/lib/analytics'
 import { getSupabase } from '@/lib/supabase'
 import { cn } from '@/lib/utils'
 import { submissionTables } from './Submissions'
@@ -54,12 +53,7 @@ export function Analytics() {
   useEffect(() => void load(), [load])
 
   useEffect(() => {
-    // Admins' own visits to the site shouldn't count, and raw rows older than 13 months are removed.
-    try {
-      localStorage.setItem(OPT_OUT, '1')
-    } catch {
-      /* storage blocked */
-    }
+    // Raw rows older than 13 months are removed.
     void getSupabase().then((sb) => sb.rpc('analytics_prune'))
   }, [])
 

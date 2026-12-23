@@ -34,6 +34,7 @@ One-time setup (Supabase dashboard → SQL Editor unless noted):
    - `supabase/migrations/20261223000000_admin_cms.sql` (admins, content, media bucket, admin read access to submissions, publishing)
    - `supabase/migrations/20261223000100_publish_lock.sql` (two Publish clicks at once start only one rebuild)
    - `supabase/migrations/20261223000200_analytics.sql` (anonymous, cookie-free page views for the admin Analytics page; no IPs or user agents stored)
+   - `supabase/migrations/20261224000000_analytics_limits.sql` (caps analytics rows so spam can't fill the database)
 2. Authentication → Sign In / Providers: turn **off** "Allow new users to sign up".
 3. Authentication → URL Configuration: Site URL `https://www.worldsolution.org`; add `https://www.worldsolution.org/admin` and `http://localhost:4173/admin` to Redirect URLs.
 4. Add an admin: Authentication → Users → **Add user** (email + password, auto-confirm), then
