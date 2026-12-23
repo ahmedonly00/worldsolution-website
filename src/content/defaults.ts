@@ -213,8 +213,8 @@ export const defaults = {
         'To improve maternal and child health, promote healthy ageing and strengthen vulnerable families through health education, disease prevention, early intervention, community outreach and better access to essential services.',
       whatWeDoTitle: 'Care that starts in the community.',
       activities: [
-        { title: 'Merca Clinic', text: 'Essential medicine and care for families in Merca.', icon: 'Stethoscope' },
-        { title: 'Training health workers', text: 'Nurse and community health worker training at Merca Technical School, plus seminars for local health workers.', icon: 'GraduationCap' },
+        { title: 'Marka Clinic', text: 'Essential medicine and care for families in Marka.', icon: 'Stethoscope' },
+        { title: 'Training health workers', text: 'Nurse and community health worker training at Marka Technical School, plus seminars for local health workers.', icon: 'GraduationCap' },
         { title: 'Community health workshops', text: 'Workshops on disease prevention and preparedness that help families stay well.', icon: 'Megaphone' },
         { title: 'Maternal & child health', text: 'Care and support for mothers and their little ones.', icon: 'Baby' },
         { title: 'Healthy ageing', text: 'Dignity, care and connection for older persons.', icon: 'PersonStanding' },
@@ -227,7 +227,7 @@ export const defaults = {
         'Informed communities are better equipped to prevent disease, embrace healthy lifestyles, identify health risks early and make informed decisions about their well-being. Community-driven health initiatives save lives and strengthen families.',
       belief: 'Prevention is better than cure — informed communities stay healthier.',
       impact: impact('People reached with health education', 'Mothers & children supported', 'Older persons cared for', 'Outreach sessions held'),
-      gallery: [images.healthWorkshop, images.community, images.waterCarry],
+      gallery: [images.community, images.waterCarry],
     },
     {
       slug: 'education-literacy',
@@ -256,7 +256,7 @@ export const defaults = {
         'Literacy is essential for accessing further education, acquiring vocational skills, securing employment and making informed life decisions. Strengthening it helps break cycles of poverty, promote equality and build confident, self-reliant communities.',
       belief: 'Education is the foundation of empowerment, social development and lasting transformation.',
       impact: impact('Learners enrolled', 'Learning groups running', 'Mentors engaged', 'Learners progressing'),
-      gallery: [images.friendshipExchange, images.workshop, images.community],
+      gallery: [images.workshop, images.community],
     },
   ],
 
@@ -284,7 +284,7 @@ export const defaults = {
     visionLabel: 'Our vision',
     storyTitle: 'Our story',
     story: [
-      'WorldSolution was founded in 2017 by a group of professionals who shared a vision of humanitarian development and community empowerment. Headquartered in Merca, Somalia, we have grown from a local initiative into an independent, registered non-profit with national and international reach.',
+      'WorldSolution was founded in 2017 by a group of professionals who shared a vision of humanitarian development and community empowerment. Headquartered in Marka, Somalia, we have grown from a local initiative into an independent, registered non-profit with national and international reach.',
       'Our founders brought years of experience with international institutions and non-profit organizations. That shaped how we work today: lasting change comes from genuine partnerships and grassroots participation.',
     ],
     approachTitle: 'From relief to resilience.',
