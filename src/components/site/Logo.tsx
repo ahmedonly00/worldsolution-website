@@ -1,22 +1,25 @@
 import { cn } from '@/lib/utils'
 
-/** Globe-and-leaf mark. Same drawing as public/favicon.svg. */
+// shortcut: the mark is cut from WorldSolution's JPEG logo (public/brand/ws-mark.png); swap in the designer's SVG when there is one.
+/** The "WS + globe" monogram from WorldSolution's logo. */
 export function LogoMark({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" className={cn('size-8', className)}>
-      <circle cx="15" cy="15" r="12" fill="none" stroke="currentColor" strokeWidth="2" />
-      <path d="M3 15h24M15 3c-3.6 3.4-5.2 7.4-5.2 12s1.6 8.6 5.2 12M15 3c3.6 3.4 5.2 7.4 5.2 12" fill="none" stroke="currentColor" strokeWidth="1.6" />
-      <path d="M18 30c.2-7.4 4.4-12 12.6-12.8C30 24.8 25.6 29.4 18 30Z" fill="#E9A23B" />
-      <path d="M19.5 28.6c2.6-3.2 5.6-5.6 9-7.4" fill="none" stroke="#14532D" strokeWidth="1.2" strokeLinecap="round" />
-    </svg>
-  )
+  return <img src="/brand/ws-mark.png" alt="" width={257} height={96} className={cn('h-8 w-auto', className)} />
 }
 
-export function Wordmark({ className }: { className?: string }) {
+/**
+ * Monogram + name, as in the logo: "World" in navy, "Solution" in green.
+ * `onDark`: on photos and the dark footer the navy monogram would vanish, so it sits on a white tile and the name turns white/lime.
+ */
+export function Wordmark({ className, onDark = false }: { className?: string; onDark?: boolean }) {
   return (
     <span className={cn('inline-flex items-center gap-2 sm:gap-2.5', className)}>
-      <LogoMark className="size-6 min-[360px]:size-7 sm:size-8" />
-      <span className="font-serif text-[1.05rem] font-semibold min-[360px]:text-[1.2rem] sm:text-[1.45rem] tracking-tight">WorldSolution</span>
+      <span className={cn('inline-flex shrink-0', onDark && 'rounded-lg bg-white px-1.5 py-1 shadow-sm')}>
+        <LogoMark className="h-6 min-[360px]:h-7 sm:h-8" />
+      </span>
+      <span className="font-logo text-[1.05rem] font-extrabold tracking-tight min-[360px]:text-[1.2rem] sm:text-[1.4rem]">
+        <span className={onDark ? 'text-white' : 'text-brand-navy'}>World</span>
+        <span className={onDark ? 'text-brand-lime' : 'text-brand-green'}>Solution</span>
+      </span>
     </span>
   )
 }

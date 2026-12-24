@@ -46,7 +46,7 @@ export function Header() {
     >
       <div className="container-page flex h-[4.5rem] items-center justify-between gap-2 sm:gap-4 lg:h-20">
         <Link to="/" className={cn('rounded-lg', solid ? 'text-primary' : 'text-white')} aria-label="WorldSolution home">
-          <Wordmark />
+          <Wordmark onDark={!solid} />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex xl:gap-1">

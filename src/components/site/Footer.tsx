@@ -44,7 +44,7 @@ export function Footer() {
       <div className="container-page grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-10 lg:py-16">
         <div className="lg:col-span-3">
           <Link to="/" className="inline-block rounded-lg" aria-label="WorldSolution home">
-            <Wordmark />
+            <Wordmark onDark />
           </Link>
           <p className="mt-5 max-w-sm text-white/85">{site.mission}</p>
           <p className="mt-5 font-serif text-lg text-accent-soft">{site.taglineShort}</p>

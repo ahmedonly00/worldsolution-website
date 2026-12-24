@@ -64,7 +64,7 @@ export default function AdminApp() {
         <Notice icon={AlertCircle} title="The admin isn’t connected">This copy of the website was built without its Supabase settings, so nobody can sign in here.</Notice>
       ) : state === 'loading' ? (
         <main className="flex min-h-svh flex-col items-center justify-center gap-4 text-primary" aria-busy="true">
-          <LogoMark className="size-12 animate-pulse" />
+          <LogoMark className="h-12 animate-pulse" />
           <p className="text-sm text-muted-foreground">Opening the admin…</p>
         </main>
       ) : state === 'signedOut' ? (
@@ -134,7 +134,7 @@ function Dashboard({ email, onSignOut }: { email: string; onSignOut: () => void 
   const nav = (
     <nav aria-label="Admin sections" className="flex h-full flex-col bg-primary text-white">
       <div className="flex h-16 shrink-0 items-center justify-between px-5">
-        <Wordmark className="text-white [&_span]:text-[1.25rem]" />
+        <Wordmark onDark className="text-white" />
         <button type="button" className="rounded-lg p-2 text-white/80 hover:bg-white/10 md:hidden" onClick={() => setMenuOpen(false)} aria-label="Close menu"><X className="size-5" /></button>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-6 [scrollbar-color:rgb(255_255_255/0.25)_transparent]">
@@ -204,7 +204,7 @@ function Dashboard({ email, onSignOut }: { email: string; onSignOut: () => void 
         <header className="sticky top-0 z-30 border-b border-line bg-background/90 backdrop-blur">
           <div className="flex h-16 items-center gap-3 px-4 md:px-8">
             <button type="button" className="-ml-1 rounded-lg p-2 hover:bg-secondary md:hidden" onClick={() => setMenuOpen(true)} aria-label="Open menu" aria-expanded={menuOpen}><Menu className="size-5" /></button>
-            <LogoMark className="size-8 text-primary md:hidden" />
+            <LogoMark className="h-8 md:hidden" />
             <p className="hidden min-w-0 items-center gap-1.5 text-sm text-muted-foreground sm:flex">
               {group && <><span className="truncate">{group}</span><ChevronRight className="size-3.5 shrink-0" aria-hidden /></>}
               <span className="truncate font-medium text-ink">{crumb}</span>
@@ -263,7 +263,7 @@ function AuthLayout({ children }: { children: ReactNode }) {
       <aside className="relative isolate flex min-h-56 flex-col justify-between overflow-hidden bg-primary p-6 text-white sm:p-10 lg:min-h-svh lg:p-12">
         <img src={img.src} srcSet={img.srcSet} sizes="(min-width: 1024px) 52vw, 100vw" alt="" className="absolute inset-0 -z-10 size-full object-cover" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-primary via-primary/75 to-primary/20" />
-        <Wordmark className="text-white" />
+        <Wordmark onDark className="text-white" />
         <div className="mt-10 max-w-md">
           <p className="text-sm font-semibold tracking-[0.14em] text-accent-soft uppercase">Admin area</p>
           <p className="mt-3 font-serif text-3xl leading-tight sm:text-4xl lg:text-[2.75rem]">Keep your story current, from one place.</p>

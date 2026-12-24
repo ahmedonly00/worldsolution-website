@@ -21,7 +21,7 @@ const jsonLd = {
   '@type': 'NGO',
   name: 'WorldSolution',
   url: site.url,
-  logo: `${site.url}/favicon.svg`,
+  logo: `${site.url}/brand/worldsolution-logo.png`,
   slogan: site.taglineLong,
   description: site.mission,
 }
