@@ -10,7 +10,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { content, safeHref } from '@/content'
 import { icon } from '@/content/icons'
 import { site } from '@/content/site'
-import { ContactValue, phoneNumbers, telHref, whatsappHref } from '@/components/site/ContactValue'
+import { ContactValue, Hours, phoneNumbers, telHref, whatsappHref } from '@/components/site/ContactValue'
 import { Field, inputClass, SelectWrap } from '@/components/site/Field'
 import { Reveal } from '@/components/site/Reveal'
 import { SectionHeading } from '@/components/site/Section'
@@ -175,7 +175,7 @@ export default function GetSupport() {
               {whatsapp && <ContactLine icon={MessageCircle} label="WhatsApp" value={<a href={whatsapp} target="_blank" rel="noopener noreferrer" className="underline decoration-accent/60 decoration-2 underline-offset-4 hover:decoration-accent">{site.whatsapp}</a>} />}
               <ContactLine icon={Mail} label="Email" value={<ContactValue kind="email" value={site.email} />} />
               <ContactLine icon={MapPin} label="Visit" value={site.address} />
-              <ContactLine icon={Clock} label="Opening hours" value={site.hours} />
+              <ContactLine icon={Clock} label="Opening hours" value={<Hours value={site.hours} />} />
             </ul>
           </Reveal>
         </div>
@@ -190,9 +190,9 @@ function ContactLine({ icon: Icon, label, value }: { icon: typeof Phone; label: 
       <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-[#fbf0dc] text-[#8a5a10]">
         <Icon className="size-6" aria-hidden />
       </span>
-      <div>
+      <div className="min-w-0">
         <p className="text-base font-semibold text-muted-foreground">{label}</p>
-        <p className="text-xl">{value}</p>
+        <div className="text-xl">{value}</div>
       </div>
     </li>
   )

@@ -35,3 +35,15 @@ export function ContactValue({ kind, value }: { kind: 'email' | 'phone'; value: 
     </span>
   ))
 }
+
+/** Office hours: "Days, times" shows the days on one line and keeps the time range together on the next. */
+export function Hours({ value }: { value: string }) {
+  const i = value.indexOf(', ')
+  if (i < 0) return <>{value}</>
+  return (
+    <>
+      <span className="block">{value.slice(0, i)}</span>
+      <span className="block whitespace-nowrap">{value.slice(i + 2)}</span>
+    </>
+  )
+}
