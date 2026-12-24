@@ -398,7 +398,7 @@ export const defaults = {
       },
       {
         title: 'Website statistics',
-        text: 'We count visits so we know which pages are useful. We do not use cookies for this and do not store your IP address or browser details. We record the page, a random visit number (your browser forgets it when you close the tab), and on your first page the site that linked you here, your device type (phone, tablet or computer) and your time zone. If your browser sends a “Do Not Track” or “Global Privacy Control” signal, we record no statistics for your visit.',
+        text: 'We count visits so we know which pages are useful. We do not use cookies for this and do not store your IP address or browser details. We record the page, a random visit number (your browser forgets it when you close the tab), and on your first page the site that linked you here, any campaign tag in the link, your device type (phone, tablet or computer) and your time zone. When you send a form, we also note which form it was. If your browser sends a “Do Not Track” or “Global Privacy Control” signal, we record no statistics for your visit.',
       },
       {
         title: 'Other services on this site',
