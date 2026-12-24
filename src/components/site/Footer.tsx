@@ -4,12 +4,15 @@ import { toast } from 'sonner'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { programs } from '@/content/programs'
-import { safeHref } from '@/content'
+import { content, safeHref } from '@/content'
 import { site } from '@/content/site'
 import { submitForm } from '@/lib/submit'
 import { Wordmark } from './Logo'
 import { ContactValue } from './ContactValue'
 import { SocialLinks } from './SocialLinks'
+
+// The reports link leads to About's documents, which only list uploaded files.
+const hasDocuments = content.about.documents.some((d) => safeHref(d.fileUrl))
 
 export function Footer() {
   // Plain form (no react-hook-form) keeps the footer out of the form-library bundle.
@@ -39,7 +42,7 @@ export function Footer() {
   return (
     <footer className="bg-primary text-white">
       <div className="container-page grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-10 lg:py-16">
-        <div className="lg:col-span-4">
+        <div className="lg:col-span-3">
           <Link to="/" className="inline-block rounded-lg" aria-label="WorldSolution home">
             <Wordmark />
           </Link>
@@ -63,7 +66,7 @@ export function Footer() {
           <FooterLink to="/about">About us</FooterLink>
         </FooterCol>
 
-        <div className="space-y-8 md:col-span-2 lg:col-span-3">
+        <div className="space-y-8 md:col-span-2 lg:col-span-4">
           <FooterCol title="Contact">
             <li className="flex gap-3 [overflow-wrap:anywhere]"><Mail className="mt-1 size-4 shrink-0 text-accent" aria-hidden /> <span><ContactValue kind="email" value={site.email} /></span></li>
             <li className="flex gap-3"><Phone className="mt-1 size-4 shrink-0 text-accent" aria-hidden /> <span><ContactValue kind="phone" value={site.phone} /></span></li>
@@ -72,7 +75,7 @@ export function Footer() {
           <form onSubmit={onSubmit} noValidate aria-labelledby="newsletter-title">
             <h2 id="newsletter-title" className="font-sans text-base font-semibold text-white">{site.footerNewsletterTitle}</h2>
             <p className="mt-1 text-sm text-white/75">{site.footerNewsletterText}</p>
-            <div className="mt-3 flex flex-col gap-2 sm:flex-row lg:flex-col xl:flex-row">
+            <div className="mt-3 flex flex-col gap-2 sm:flex-row lg:flex-col">
               <label htmlFor="newsletter-email" className="sr-only">Email address</label>
               <input
                 id="newsletter-email"
@@ -98,11 +101,16 @@ export function Footer() {
         <div className="container-page flex flex-col gap-4 py-6 text-sm text-white/80 md:flex-row md:items-center md:justify-between">
           <p>{site.copyright}</p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            <li><Link className="inline-block py-2 hover:text-white hover:underline" to="/about#accountability">Annual Reports &amp; Financials</Link></li>
-            <li><Link className="inline-block py-2 hover:text-white hover:underline" to="/about#accountability">Safeguarding Policy</Link></li>
-            {safeHref(site.privacyPolicyUrl) && (
-              <li><a className="inline-block py-2 hover:text-white hover:underline" href={safeHref(site.privacyPolicyUrl)}>Privacy Policy</a></li>
+            {hasDocuments && (
+              <li><Link className="inline-block py-2 hover:text-white hover:underline" to="/about#accountability">Reports &amp; policies</Link></li>
             )}
+            <li>
+              {safeHref(site.privacyPolicyUrl) ? (
+                <a className="inline-block py-2 hover:text-white hover:underline" href={safeHref(site.privacyPolicyUrl)}>Privacy policy</a>
+              ) : (
+                <Link className="inline-block py-2 hover:text-white hover:underline" to="/privacy">Privacy policy</Link>
+              )}
+            </li>
           </ul>
         </div>
       </div>

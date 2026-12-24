@@ -1,13 +1,13 @@
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { toast } from 'sonner'
-import { Clock, Mail, MapPin, Phone } from 'lucide-react'
+import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { content } from '@/content'
 import { site } from '@/content/site'
-import { ContactValue } from '@/components/site/ContactValue'
+import { ContactValue, whatsappHref } from '@/components/site/ContactValue'
 import { Field, inputClass } from '@/components/site/Field'
 import { Reveal } from '@/components/site/Reveal'
 import { Seo } from '@/components/site/Seo'
@@ -19,6 +19,9 @@ import { submitForm } from '@/lib/submit'
 const info = [
   { label: 'Email', value: <ContactValue kind="email" value={site.email} />, icon: Mail, wide: true },
   { label: 'Phone', value: <ContactValue kind="phone" value={site.phone} />, icon: Phone, wide: true },
+  ...(whatsappHref(site.whatsapp)
+    ? [{ label: 'WhatsApp', value: <a href={whatsappHref(site.whatsapp)} target="_blank" rel="noopener noreferrer" className="underline decoration-accent/60 decoration-2 underline-offset-4 hover:decoration-accent">{site.whatsapp}</a>, icon: MessageCircle, wide: true }]
+    : []),
   { label: 'Address', value: site.address, icon: MapPin },
   { label: 'Office hours', value: site.hours, icon: Clock },
 ]

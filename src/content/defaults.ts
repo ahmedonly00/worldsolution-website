@@ -10,6 +10,8 @@ import { images, type Img } from './images'
 const impact = (...labels: string[]) => labels.map((label) => ({ label, value: null as number | null, suffix: '' }))
 const person = (name: string, role: string) => ({ name, role, photo: null as Img | null })
 const partner = () => ({ name: '', logo: null as Img | null, url: '' })
+/** An empty photo slot: kept as the list template so the admin can add photos; pages skip it. */
+const noPhoto: Img = { src: '', alt: '', width: 1600, height: 1067 }
 
 export const defaults = {
   site: {
@@ -18,8 +20,9 @@ export const defaults = {
     taglineLong: 'Responding to Needs. Building Solutions. Transforming Communities.',
     mission: 'To transform lives and strengthen communities through humanitarian assistance, sustainable development and community empowerment.',
     vision: 'A world where every community has the opportunity, resources and capacity to thrive independently and sustainably.',
-    email: 'info@worldsolution.org / abdiraghe@worldsolution.org',
-    phone: '+252 61 223 7572 / +1 317 793 8730',
+    email: 'General enquiries: info@worldsolution.org / President: abdiraghe@worldsolution.org',
+    phone: 'Somalia office: +252 61 223 7572 / United States: +1 317 793 8730',
+    whatsapp: '+1 317 793 8730',
     address: 'Office: Marka, Somalia',
     hours: 'Mon–Fri, 9:00 am – 5:00 pm',
     mapLocation: 'Marka, Somalia',
@@ -37,7 +40,7 @@ export const defaults = {
 
   donations: {
     currency: '$',
-    presetAmounts: [null, null, null, null] as (number | null)[],
+    presetAmounts: [25, 50, 100, 250] as (number | null)[],
     gifts: [
       { amount: null as number | null, text: 'Seeds and tools for a family farm', icon: 'Sprout' },
       { amount: null as number | null, text: 'A month of vocational training for a young person', icon: 'GraduationCap' },
@@ -79,8 +82,8 @@ export const defaults = {
       },
     ],
     partnersTitle: 'Our partners',
-    partners: [partner(), partner(), partner(), partner(), partner(), partner()],
-    impactNote: 'Since our founding in 2017.',
+    partners: [partner()],
+    impactNote: '',
   },
 
   home: {
@@ -88,32 +91,30 @@ export const defaults = {
     seoDescription:
       'WorldSolution supports vulnerable families, youth, women, refugees and displaced communities through emergency relief and long-term programs in skills, farming and fisheries, health and education.',
     heroImage: images.youth,
-    heroTitle: 'Relief for today.',
-    heroTitleHighlight: 'Skills and livelihoods for tomorrow.',
-    heroSubtitle: 'We help families, young people, women and displaced communities through emergencies, then stay to support training, farming and fishing, health and education.',
-    volunteerTabText: 'Teach, mentor, drive, translate or help with communications. We match volunteers to what communities actually need.',
-    partnerTabText: 'Foundations, businesses and institutions: join forces through funding, expertise or joint implementation.',
-    supportTabText: 'Facing a crisis or looking for training, health or learning support? Asking for help is simple and confidential.',
+    heroEyebrow: 'Marka, Somalia · Since 2017',
+    heroTitle: 'Help in a crisis,',
+    heroTitleHighlight: 'and long after it',
+    heroSubtitle: 'From our base in Marka, we bring food, water and shelter when emergencies hit, then stay to offer trade training, farming and fishing support, health care and schooling.',
     programsTitle: 'Our programs',
     programsIntro: 'We start with emergency help, then stay on with training, farming support, health care and schooling until families can manage on their own.',
-    approachesTitle: 'Two approaches. One commitment.',
+    approachesTitle: 'Emergency help and long-term work, together',
     approachesIntro:
-      'Humanitarian relief and sustainable development should complement one another. We respond to immediate needs while creating pathways to long-term recovery, resilience and independence.',
-    approachesConnector: 'From relief to resilience',
-    impactTitle: 'Our impact',
+      'Relief keeps people safe today. Development gives them a way to support themselves. We do both, so families aren’t left without help once the emergency is over.',
+    approachesConnector: 'One leads to the other',
+    impactTitle: 'What we’ve done since 2017',
     impact: [
       { label: 'Communities served', value: 20 as number | null, suffix: '' },
       { label: 'Volunteers engaged', value: 60 as number | null, suffix: '' },
-      { label: 'Lives touched', value: 3000 as number | null, suffix: '+' },
+      { label: 'People reached', value: 3000 as number | null, suffix: '+' },
     ],
     missionTitle: 'Our mission',
     missionImage: images.community,
     storyImage: images.waterCarry,
-    storyQuote: '[A short quote from a program participant, in their own words, about the change in their life.]',
-    storyAttribution: '[Name], [Role / community]',
+    storyQuote: '',
+    storyAttribution: '',
     storyIsSample: true,
     giftsTitle: 'What your gift can do',
-    ctaTitle: 'Help a community move from crisis to independence.',
+    ctaTitle: 'Help a family in Marka get back on its feet',
   },
 
   programs: [
@@ -129,7 +130,7 @@ export const defaults = {
       vision: '',
       mission:
         'We provide timely assistance to vulnerable populations affected by poverty, emergencies, displacement and other humanitarian challenges — creating pathways toward recovery, resilience and independence.',
-      whatWeDoTitle: 'Help that arrives on time, and with respect.',
+      whatWeDoTitle: 'Help that arrives on time, and with respect',
       activities: [
         { title: 'Emergency food & water', text: 'Life-sustaining food and safe water when families need it most.', icon: 'Droplets' },
         { title: 'Shelter & household supplies', text: 'Safe shelter and the essentials that make a house a home again.', icon: 'Home' },
@@ -137,12 +138,12 @@ export const defaults = {
         { title: 'Refugees & displaced communities', text: 'Support for people forced from their homes as they rebuild.', icon: 'Tent' },
         { title: 'Vulnerable families & children', text: 'Protection and practical help for those most at risk.', icon: 'HandHeart' },
       ],
-      whyTitle: 'Relief that opens a path forward.',
+      whyTitle: 'Why relief comes first',
       whyItMatters:
         'Every person deserves dignity, opportunity and the resources to build a better future. When emergencies strike, timely help protects lives — and when it is delivered with respect, it becomes the first step toward recovery rather than dependence.',
       belief: 'Relief and development should complement one another: we respond to today’s needs while building pathways to long-term recovery.',
       impact: impact('Families supported', 'Relief packages distributed', 'Displaced people assisted', 'Communities reached'),
-      gallery: [images.water, images.waterCarry, images.community],
+      gallery: [noPhoto],
     },
     {
       slug: 'youth-empowerment',
@@ -155,7 +156,7 @@ export const defaults = {
       image: images.youth,
       vision: 'Pioneering a new generation of empowered, skilled and innovative young people.',
       mission: 'To equip youth with practical skills, knowledge and opportunities that prepare them for a changing world.',
-      whatWeDoTitle: 'Skills that lead to real work.',
+      whatWeDoTitle: 'Skills that lead to real work',
       activities: [
         { title: 'Vocational & technical training', text: 'Hands-on trades that lead to real work.', icon: 'Wrench' },
         { title: 'Practical skills development', text: 'Skills young people can use from day one.', icon: 'Lightbulb' },
@@ -163,12 +164,12 @@ export const defaults = {
         { title: 'Entrepreneurship & self-reliance', text: 'Support to start and grow small enterprises.', icon: 'Store' },
         { title: 'Pathways to employment', text: 'Connections from training into decent jobs.', icon: 'Briefcase' },
       ],
-      whyTitle: 'Young people are ready to lead.',
+      whyTitle: 'Why we invest in young people',
       whyItMatters:
         'Through skills development, vocational training and empowerment initiatives, we help young people unlock their potential and create opportunities for self-reliance — for themselves, their families and their communities.',
       belief: 'Unlocking young people’s potential transforms lives toward a better, more sustainable future.',
       impact: impact('Youth trained', 'Trainees in work or business', 'Mentors engaged', 'Trades offered'),
-      gallery: [images.workshop, images.classroom, images.community],
+      gallery: [noPhoto],
     },
     {
       slug: 'agriculture-fisheries',
@@ -183,7 +184,7 @@ export const defaults = {
         'Empowered, self-reliant communities where young people and disadvantaged families overcome poverty through sustainable agriculture and fisheries.',
       mission:
         'To equip youth and low-income families with practical skills and modern knowledge in smart farming, sustainable agriculture, aquaculture and fisheries management — using innovative, environmentally responsible practices.',
-      whatWeDoTitle: 'Farms and fisheries that feed families and futures.',
+      whatWeDoTitle: 'Farming and fishing that feed families',
       activities: [
         { title: 'Smart & sustainable farming', text: 'Climate-aware methods that grow more with less.', icon: 'Sprout' },
         { title: 'Aquaculture & fisheries management', text: 'Responsible fish farming and well-managed fisheries.', icon: 'Fish' },
@@ -192,12 +193,12 @@ export const defaults = {
         { title: 'Small business & income generation', text: 'Turning harvests into enterprises and income.', icon: 'Store' },
         { title: 'Food security & household resilience', text: 'Steady food supply that helps families weather shocks.', icon: 'Apple' },
       ],
-      whyTitle: 'More than food on the table.',
+      whyTitle: 'Why farming and fishing matter',
       whyItMatters:
         'By investing in sustainable farming and fisheries, communities can increase productivity, develop small businesses, create employment and build long-term economic independence — transforming natural resources into opportunities for prosperity.',
       belief: 'Agriculture and fisheries are more than food — they are pathways to economic empowerment, jobs and sustainable livelihoods.',
       impact: impact('Farmers trained', 'Households food-secure', 'Fish farms supported', 'Small businesses started'),
-      gallery: [images.fishing, images.waterCarry, images.community],
+      gallery: [noPhoto],
     },
     {
       slug: 'health-community-care',
@@ -211,7 +212,7 @@ export const defaults = {
       vision: 'Healthy, resilient communities where every mother, child and older person can access essential healthcare and live with dignity.',
       mission:
         'To improve maternal and child health, promote healthy ageing and strengthen vulnerable families through health education, disease prevention, early intervention, community outreach and better access to essential services.',
-      whatWeDoTitle: 'Care that starts in the community.',
+      whatWeDoTitle: 'Care that starts in the community',
       activities: [
         { title: 'Marka Clinic', text: 'Essential medicine and care for families in Marka.', icon: 'Stethoscope' },
         { title: 'Training health workers', text: 'Nurse and community health worker training at Marka Technical School, plus seminars for local health workers.', icon: 'GraduationCap' },
@@ -222,12 +223,12 @@ export const defaults = {
         { title: 'Community outreach', text: 'Bringing health services closer to home.', icon: 'HeartPulse' },
         { title: 'Partnerships for access to care', text: 'Working with providers so no one is left out.', icon: 'Handshake' },
       ],
-      whyTitle: 'Healthy families, stronger communities.',
+      whyTitle: 'Why community health matters',
       whyItMatters:
         'Informed communities are better equipped to prevent disease, embrace healthy lifestyles, identify health risks early and make informed decisions about their well-being. Community-driven health initiatives save lives and strengthen families.',
       belief: 'Prevention is better than cure — informed communities stay healthier.',
       impact: impact('People reached with health education', 'Mothers & children supported', 'Older persons cared for', 'Outreach sessions held'),
-      gallery: [images.community, images.waterCarry],
+      gallery: [noPhoto],
     },
     {
       slug: 'education-literacy',
@@ -241,7 +242,7 @@ export const defaults = {
       vision: 'Every young person has a strong foundation in reading, writing, communicating and understanding basic information.',
       mission:
         'To promote access to foundational education and literacy for youth and underserved communities through community-based learning, educational support, mentorship and skills development.',
-      whatWeDoTitle: 'Learning that opens every other door.',
+      whatWeDoTitle: 'Learning that opens other doors',
       activities: [
         { title: 'Foundational literacy', text: 'Reading, writing and communicating with confidence.', icon: 'BookOpen' },
         { title: 'Community-based learning', text: 'Learning spaces rooted in the community.', icon: 'UsersRound' },
@@ -251,12 +252,12 @@ export const defaults = {
         { title: 'Pathways to further learning', text: 'Bridges to further education and vocational training.', icon: 'GraduationCap' },
         { title: 'Global Friendship Exchange', text: 'Connecting classrooms across the globe to build cross-cultural understanding and lifelong friendships.', icon: 'Globe' },
       ],
-      whyTitle: 'Literacy changes everything.',
+      whyTitle: 'Why literacy matters',
       whyItMatters:
         'Literacy is essential for accessing further education, acquiring vocational skills, securing employment and making informed life decisions. Strengthening it helps break cycles of poverty, promote equality and build confident, self-reliant communities.',
       belief: 'Education is the foundation of empowerment, social development and lasting transformation.',
       impact: impact('Learners enrolled', 'Learning groups running', 'Mentors engaged', 'Learners progressing'),
-      gallery: [images.workshop, images.community],
+      gallery: [noPhoto],
     },
   ],
 
@@ -266,8 +267,8 @@ export const defaults = {
     missionLabel: 'Our mission',
     beliefLabel: 'We believe',
     impactTitle: '{program} in numbers',
-    galleryTitle: 'Moments from the field.',
-    othersTitle: 'Explore other programs.',
+    galleryTitle: 'Photos from our programs',
+    othersTitle: 'Other programs',
     ctaTitle: 'Support {program}',
     ctaText: 'Your gift or partnership helps communities move from immediate need to lasting independence.',
   },
@@ -287,7 +288,7 @@ export const defaults = {
       'WorldSolution was founded in 2017 by a group of professionals who shared a vision of humanitarian development and community empowerment. Headquartered in Marka, Somalia, we have grown from a local initiative into an independent, registered non-profit with national and international reach.',
       'Our founders brought years of experience with international institutions and non-profit organizations. That shaped how we work today: lasting change comes from genuine partnerships and grassroots participation.',
     ],
-    approachTitle: 'From relief to resilience.',
+    approachTitle: 'How we work',
     approachIntro:
       'We believe humanitarian relief and sustainable development should complement one another. We respond to immediate needs while creating pathways toward long-term recovery, resilience and independence.',
     steps: [
@@ -296,10 +297,10 @@ export const defaults = {
       { title: 'Thrive', text: 'Skills, livelihoods and education that let communities shape their own futures.', icon: 'TrendingUp' },
     ],
     commitmentImage: images.farm,
-    commitmentTitle: 'Beyond temporary assistance.',
+    commitmentTitle: 'We don’t leave when the emergency ends',
     commitmentText:
       'We are committed to moving beyond temporary assistance toward lasting transformation. Meaningful development happens when communities are not only supported during difficult times, but also empowered to shape their own futures.',
-    teamTitle: 'Our board.',
+    teamTitle: 'Our board',
     team: [
       person('Abdi Raghe', 'President'),
       person('Mwiza Raghe', 'Vice President'),
@@ -307,14 +308,14 @@ export const defaults = {
       person('Abdikeys Farah', 'Country Representative'),
       person('Ahmed Ali Yusuf', 'Project Manager'),
     ],
-    accountabilityTitle: 'Open about how we work.',
+    accountabilityTitle: 'Reports and policies',
     accountabilityIntro: 'We promote transparency, responsibility and measurable impact. Our reports and policies are available to everyone.',
     documents: [
-      { title: 'Annual Report [year]', size: '[size]', fileUrl: '', icon: 'FileText' },
-      { title: 'Audited Financials [year]', size: '[size]', fileUrl: '', icon: 'FileText' },
-      { title: 'Safeguarding Policy', size: '[size]', fileUrl: '', icon: 'ShieldCheck' },
+      { title: 'Annual Report', size: '', fileUrl: '', icon: 'FileText' },
+      { title: 'Audited Financials', size: '', fileUrl: '', icon: 'FileText' },
+      { title: 'Safeguarding Policy', size: '', fileUrl: '', icon: 'ShieldCheck' },
     ],
-    ctaTitle: 'Walk with us from crisis to independence.',
+    ctaTitle: 'Work with us',
     ctaText: 'Give, volunteer or partner with us.',
   },
 
@@ -323,10 +324,10 @@ export const defaults = {
     seoDescription: 'Give monthly or once, volunteer your skills, or partner with WorldSolution to help communities move from crisis to independence.',
     heroImage: images.relief,
     heroEyebrow: 'Get involved',
-    heroTitle: 'Give, volunteer or partner with us.',
+    heroTitle: 'Give, volunteer or partner with us',
     heroSubtitle: 'However you help, it goes toward getting families through a crisis and back on their feet.',
-    donateTitle: 'Make a donation',
-    donateText: 'Monthly gifts let us plan ahead. We can respond quickly in an emergency and keep training, farming, health and school programs running in between.',
+    donateTitle: 'Pledge a gift',
+    donateText: 'Monthly gifts let us plan ahead. We can respond quickly in an emergency and keep training, farming, health and school programs running in between. Online card payment isn’t available yet: pledge your gift here and we’ll email you to arrange payment.',
     volunteerTitle: 'Volunteer with us',
     volunteerText:
       'From teaching and mentoring to logistics and communications, volunteers strengthen every program. Tell us a little about yourself and we’ll be in touch.',
@@ -339,7 +340,7 @@ export const defaults = {
     seoDescription: 'Need help? Learn how WorldSolution can support you with emergency relief, health, skills training and education, and how to ask for assistance.',
     heroImage: images.waterCarry,
     heroEyebrow: 'Get support',
-    heroTitle: 'We are here to help.',
+    heroTitle: 'We are here to help',
     heroSubtitle: 'If you or your family need support, you can ask us. It is free, and we will treat you with respect.',
     emergencyTitle: 'In an emergency',
     emergencyText: 'where someone is in danger, please contact your local emergency services first.',
@@ -357,7 +358,7 @@ export const defaults = {
       { title: 'We find the right help', text: 'We connect you with our programs or with trusted partners who can help.', icon: 'HandHeart' },
     ],
     eligibilityTitle: 'Who can get help?',
-    eligibilityText: '[Eligibility criteria — describe who can receive support, which areas we serve, and any documents people may need. Keep the language simple.]',
+    eligibilityText: '',
     requestTitle: 'Ask for help',
     requestIntro: 'We only need your name, how to reach you, and where you are. Write as much or as little as you like.',
     privacyNote: 'We keep your information private and use it only to help you.',
@@ -369,16 +370,50 @@ export const defaults = {
     seoDescription: 'Get in touch with WorldSolution — questions, partnerships, media or volunteering. We’d love to hear from you.',
     heroImage: images.landscape,
     heroEyebrow: 'Contact',
-    heroTitle: 'Let’s talk.',
+    heroTitle: 'Let’s talk',
     heroSubtitle: 'Questions, partnership ideas, media requests: write to us and a real person will reply.',
     detailsTitle: 'Get in touch',
     followTitle: 'Follow us',
   },
 
+  privacy: {
+    seoTitle: 'Privacy policy',
+    seoDescription: 'What information WorldSolution collects through this website, why, who can see it and how to ask us to delete it.',
+    heroTitle: 'Privacy policy',
+    updated: 'Last updated: December 2026',
+    intro: 'This page explains what information we collect through worldsolution.org, why we collect it and what you can ask us to do with it. If anything is unclear, email info@worldsolution.org.',
+    sections: [
+      {
+        title: 'What you send us',
+        text: 'When you fill in a form on this site we save what you type into it:\n• Pledge a gift: your name, email, the amount, how often and which program.\n• Volunteer: your name, email, phone (optional), skills, availability and message.\n• Partner with us: your organization, contact person, email, partnership type and message.\n• Ask for help: your name, how to reach you, where you are, the help you need and your message.\n• Contact: your name, email, subject and message.\n• Newsletter: your email address.\nWe do not take card or bank details on this website.',
+      },
+      {
+        title: 'Why we use it',
+        text: 'Only to reply to you and do what you asked: arrange your gift, follow up on your volunteer or partnership offer, help you, answer your message or send you occasional updates. We never sell your information or share it for advertising.',
+      },
+      {
+        title: 'Requests for help',
+        text: 'If you ask us for help, your request is seen only by the WorldSolution staff who handle it. We may need to share details with a trusted partner organization to get you the right support, and we will ask you first.',
+      },
+      {
+        title: 'Website statistics',
+        text: 'We count visits so we know which pages are useful. We do not use cookies for this and do not store your IP address or browser details. We record the page, a random visit number (your browser forgets it when you close the tab), and on your first page the site that linked you here, your device type (phone, tablet or computer) and your time zone. If your browser sends a “Do Not Track” or “Global Privacy Control” signal, we record no statistics for your visit.',
+      },
+      {
+        title: 'Other services on this site',
+        text: 'Some photos load from Unsplash, and the map on the Contact page is provided by Google Maps. When those load, your browser connects to those companies, which have their own privacy policies. Form answers and statistics are stored in our database, hosted by Supabase.',
+      },
+      {
+        title: 'Your choices',
+        text: 'You can ask us to show you, correct or delete the information you sent us at any time by emailing info@worldsolution.org. You can leave the newsletter at any time by emailing us the same way.',
+      },
+    ],
+  },
+
   notFound: {
     heroImage: images.landscape,
     heroEyebrow: '404 · Page not found',
-    heroTitle: 'We couldn’t find that page.',
+    heroTitle: 'We couldn’t find that page',
     heroSubtitle: 'The page you’re looking for may have moved. Let’s get you back on the road.',
   },
 }

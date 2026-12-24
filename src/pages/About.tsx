@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Compass, Download, Eye, Target, UserRound } from 'lucide-react'
+import { Compass, Download, Eye, Target } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { content, safeHref } from '@/content'
 import { icon } from '@/content/icons'
@@ -11,6 +11,8 @@ import { Seo } from '@/components/site/Seo'
 import { CtaBand, PageHero, Principles, WhoWeServe } from '@/components/site/sections'
 
 const c = content.about
+// Only documents with an uploaded file are listed; with none, the section is hidden.
+const documents = c.documents.filter((d) => safeHref(d.fileUrl))
 
 export default function About() {
   return (
@@ -114,12 +116,9 @@ export default function About() {
           <ul className="mt-10 grid md:mt-12 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {c.team.map((m, i) => (
               <li key={i} className="card flex items-center gap-5 p-6">
-                {m.photo?.src ? (
+                {/* No stand-in avatar: a grey silhouette reads as a template. The photo appears once uploaded. */}
+                {m.photo?.src && (
                   <img src={m.photo.src} alt="" width={80} height={80} loading="lazy" className="size-20 shrink-0 rounded-full object-cover" />
-                ) : (
-                  <span className="inline-flex size-20 shrink-0 items-center justify-center rounded-full bg-secondary text-muted-foreground" aria-hidden>
-                    <UserRound className="size-9" />
-                  </span>
                 )}
                 <div>
                   <p className="font-serif text-xl font-semibold">{m.name}</p>
@@ -132,6 +131,7 @@ export default function About() {
       </section>
 
       {/* Accountability */}
+      {documents.length > 0 && (
       <section id="accountability" className="section" aria-labelledby="acc-title">
         <div className="container-page">
           <SectionHeading
@@ -140,7 +140,7 @@ export default function About() {
             intro={c.accountabilityIntro}
           />
           <ul className="mt-10 grid md:mt-12 gap-5 md:grid-cols-3">
-            {c.documents.map((d, i) => {
+            {documents.map((d, i) => {
               const DocIcon = icon(d.icon)
               const href = safeHref(d.fileUrl)
               return (
@@ -148,21 +148,16 @@ export default function About() {
                   <DocIcon className="size-8 text-primary" aria-hidden />
                   <h3 className="mt-5 text-xl">{d.title}</h3>
                   <p className="mt-1 flex-1 text-sm text-muted-foreground">PDF{d.size && ` · ${d.size}`}</p>
-                  {href ? (
-                    <Button asChild variant="outline" className="mt-6 self-start">
-                      <a href={href} target="_blank" rel="noopener noreferrer"><Download aria-hidden /> Download<span className="sr-only"> {d.title}</span></a>
-                    </Button>
-                  ) : (
-                    <Button variant="outline" className="mt-6 self-start" disabled>
-                      <Download aria-hidden /> Coming soon<span className="sr-only">: {d.title}</span>
-                    </Button>
-                  )}
+                  <Button asChild variant="outline" className="mt-6 self-start">
+                    <a href={href} target="_blank" rel="noopener noreferrer"><Download aria-hidden /> Download<span className="sr-only"> {d.title}</span></a>
+                  </Button>
                 </li>
               )
             })}
           </ul>
         </div>
       </section>
+      )}
 
       <CtaBand title={c.ctaTitle} text={c.ctaText}>
         <Button asChild size="lg">

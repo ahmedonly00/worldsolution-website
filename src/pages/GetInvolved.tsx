@@ -3,12 +3,12 @@ import { useSearchParams } from 'react-router-dom'
 import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { toast } from 'sonner'
-import { CheckCircle2, HandCoins, HandHeart, Handshake, Lock } from 'lucide-react'
+import { CheckCircle2, HandCoins, HandHeart, Handshake, Mail } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import { content, money } from '@/content'
+import { confirmedGifts, content, money } from '@/content'
 import { programs } from '@/content/programs'
 import { ChoiceChips, Field, FieldError, inputClass, SelectWrap } from '@/components/site/Field'
 import { Reveal } from '@/components/site/Reveal'
@@ -26,9 +26,11 @@ import { submitForm } from '@/lib/submit'
 import { cn } from '@/lib/utils'
 
 const c = content.getInvolved
-// At most 4 buttons: the donations table only accepts preset_tier 0–3. null renders the "[$__]" placeholder.
+// At most 4 buttons: the donations table only accepts preset_tier 0–3. An amount left empty in the admin gets no button,
+// and the tier saved is the amount's original position, so tiers stay comparable when one is cleared.
 const presetAmounts = content.donations.presetAmounts.slice(0, 4)
-const defaultPreset = presetAmounts.length > 1 ? 1 : presetAmounts.length === 1 ? 0 : null // middle tier when there is one
+const presets = presetAmounts.flatMap((a, i) => (a === null ? [] : [{ tier: i, amount: a }]))
+const defaultPreset = presets.length ? presets[Math.min(1, presets.length - 1)].tier : null // second amount when there is one
 const designations = [{ value: 'most-needed', label: 'Where most needed' }, ...programs.map((p) => ({ value: p.slug, label: p.shortName }))]
 const skills = ['Teaching & mentoring', 'Health & care', 'Agriculture', 'Trades & technical', 'Fundraising', 'Communications & media', 'IT & data', 'Logistics', 'Languages & translation']
 const availability = ['Weekdays', 'Weekends', 'Evenings', 'Flexible', 'Remote only']
@@ -72,14 +74,14 @@ export default function GetInvolved() {
           <Reveal>
             <h2 id="donate-title">{c.donateTitle}</h2>
             <p className="mt-5 text-lg text-muted-foreground">{c.donateText}</p>
-            <ul className="mt-8 space-y-4">
-              {content.donations.gifts.map((g, i) => (
+            {confirmedGifts.length > 0 && <ul className="mt-8 space-y-4">
+              {confirmedGifts.map((g, i) => (
                 <li key={i} className="flex items-start gap-3">
                   <span className="font-serif text-xl font-semibold text-primary">{money(g.amount)}</span>
                   <span className="pt-0.5">{g.text}</span>
                 </li>
               ))}
-            </ul>
+            </ul>}
           </Reveal>
           <Reveal delay={0.1}>
             <DonatePanel />
@@ -140,7 +142,7 @@ function DonatePanel() {
         email: v.email,
       })
       setDone({ name: v.name.split(' ')[0], monthly: v.frequency === 'monthly' })
-      toast.success('Thank you. We’ve received your gift details.')
+      toast.success('Thank you. We’ve received your pledge.')
     } catch {
       toast.error(failMsg)
     }
@@ -152,19 +154,19 @@ function DonatePanel() {
         <CheckCircle2 className="mx-auto size-14 text-primary" aria-hidden />
         <h3 className="mt-5 text-3xl">Thank you, {done.name}.</h3>
         <p className="mx-auto mt-4 max-w-md text-lg text-muted-foreground">
-          {done.monthly ? 'Your monthly gift' : 'Your gift'} will help communities move from crisis to independence. We’ve saved your details and will
-          email you to complete payment securely.
+          We’ve received your {done.monthly ? 'monthly pledge' : 'pledge'}. Online payment isn’t available yet, so we’ll email you
+          with the ways you can pay.
         </p>
         {/* TODO: replace this step with the payment provider's checkout once connected */}
         <Button variant="outline" className="mt-8" onClick={() => (form.reset(), setDone(null))}>
-          Make another gift
+          Make another pledge
         </Button>
       </div>
     )
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="card space-y-7 p-6 md:p-10" aria-label="Donation form">
+    <form onSubmit={onSubmit} noValidate className="card space-y-7 p-6 md:p-10" aria-label="Pledge form">
       <Controller
         control={form.control}
         name="frequency"
@@ -193,23 +195,23 @@ function DonatePanel() {
       />
 
       <div className="space-y-3">
-        <ChoiceChips
+        {presets.length > 0 && <ChoiceChips
           legend="Amount"
           layout="grid"
           name="amount-preset"
           type="radio"
-          options={presetAmounts.map((a, i) => ({ value: String(i), label: money(a) }))}
+          options={presets.map((p) => ({ value: String(p.tier), label: money(p.amount) }))}
           isChecked={(v) => preset === Number(v)}
           onToggle={(v) => {
             form.setValue('preset', Number(v))
             form.setValue('custom', '')
             form.clearErrors('custom')
           }}
-        />
+        />}
         <div className="space-y-2">
-          <label htmlFor="custom-amount" className="text-sm font-medium text-muted-foreground">Or enter a custom amount</label>
+          <label htmlFor="custom-amount" className={cn('font-medium', presets.length ? 'text-sm text-muted-foreground' : 'text-base font-semibold')}>{presets.length ? 'Or enter another amount' : 'Amount'}</label>
           <div className="relative">
-            <span className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted-foreground" aria-hidden>$</span>
+            <span className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted-foreground" aria-hidden>{content.donations.currency}</span>
             <Input
               id="custom-amount"
               inputMode="decimal"
@@ -244,19 +246,19 @@ function DonatePanel() {
       </div>
 
       <Button type="submit" variant="accent" size="lg" className="w-full" disabled={isSubmitting}>
-        {isSubmitting ? 'Processing…' : giveLabel(preset !== null ? presetAmounts[preset] : Number(form.watch('custom')) || null, form.watch('frequency'))}
+        {isSubmitting ? 'Sending…' : pledgeLabel(preset !== null ? presetAmounts[preset] : Number(form.watch('custom')) || null, form.watch('frequency'))}
       </Button>
-      <p className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
-        <Lock className="size-4" aria-hidden /> Your gift is secure. We never store card details on this site.
+      <p className="flex items-start justify-center gap-2 text-center text-sm text-muted-foreground">
+        <Mail className="mt-0.5 size-4 shrink-0" aria-hidden /> No payment is taken on this site. We’ll email you with the ways you can pay.
       </p>
     </form>
   )
 }
 
-/** "Give $50 monthly" once an amount is known; "Give now" while amounts are placeholders. */
-function giveLabel(amount: number | null, frequency: DonationValues['frequency']) {
-  if (!amount) return 'Give now'
-  return `Give ${money(amount)}${frequency === 'monthly' ? ' monthly' : ''}`
+/** "Pledge $50 monthly" once an amount is chosen; "Pledge my gift" before that. */
+function pledgeLabel(amount: number | null, frequency: DonationValues['frequency']) {
+  if (!amount) return 'Pledge my gift'
+  return `Pledge ${money(amount)}${frequency === 'monthly' ? ' monthly' : ''}`
 }
 
 /* ---------------- Volunteer ---------------- */

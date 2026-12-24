@@ -27,6 +27,7 @@ const About = page$(() => import('@/pages/About'))
 const GetInvolved = page$(() => import('@/pages/GetInvolved'))
 const GetSupport = page$(() => import('@/pages/GetSupport'))
 const Contact = page$(() => import('@/pages/Contact'))
+const Privacy = page$(() => import('@/pages/Privacy'))
 const NotFound = page$(() => import('@/pages/NotFound'))
 const Admin = page$(() => import('@/admin/AdminApp'))
 
@@ -44,10 +45,11 @@ export const routes: RouteObject[] = [
       { path: '/get-involved', element: page(<GetInvolved />) },
       { path: '/get-support', element: page(<GetSupport />) },
       { path: '/contact', element: page(<Contact />) },
+      { path: '/privacy', element: page(<Privacy />) },
       { path: '*', element: page(<NotFound />) },
     ],
   },
 ]
 
 /** Every URL written to static HTML at build time (also the sitemap list). */
-export const prerenderPaths = ['/', '/about', ...programs.map((p) => `/work/${p.slug}`), '/get-involved', '/get-support', '/contact']
+export const prerenderPaths = ['/', '/about', ...programs.map((p) => `/work/${p.slug}`), '/get-involved', '/get-support', '/contact', '/privacy']

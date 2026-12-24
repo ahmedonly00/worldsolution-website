@@ -1,9 +1,8 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Tabs } from 'radix-ui'
-import { ArrowRight, Check, HandCoins, HandHeart, HeartPulse, Handshake, LifeBuoy, MapPin, Users } from 'lucide-react'
+import { ArrowRight, Check, HandHeart, HeartPulse, Handshake, LifeBuoy, MapPin, Users } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { content, money } from '@/content'
+import { confirmedGifts as gifts, content, money } from '@/content'
 import { icon } from '@/content/icons'
 import { programs } from '@/content/programs'
 import { approaches, principles, site } from '@/content/site'
@@ -43,7 +42,7 @@ export default function Home() {
         img={c.heroImage}
         height="full"
         overlap
-        eyebrow={site.taglineShort}
+        eyebrow={c.heroEyebrow}
         title={<>{c.heroTitle} {c.heroTitleHighlight && <span className="text-accent-soft">{c.heroTitleHighlight}</span>}</>}
         subtitle={c.heroSubtitle}
       >
@@ -59,12 +58,12 @@ export default function Home() {
             title={c.programsTitle}
             intro={c.programsIntro}
           />
-          {/* 2 / 3+2 / 5 columns; a lone last card spans the row on tablets */}
-          <ul className="mt-10 grid md:mt-12 gap-x-5 gap-y-8 sm:grid-cols-2 sm:max-lg:[&>li:last-child]:col-span-2 lg:grid-cols-6 lg:[&>li]:col-span-2 lg:[&>li:nth-child(n+4)]:col-span-3 xl:grid-cols-5 xl:[&>li]:col-span-1 xl:[&>li:nth-child(n+4)]:col-span-1">
+          {/* 2 columns, then 3 + 2 (five narrow columns squeezed the titles onto three lines); a lone last card spans the row on tablets */}
+          <ul className="mt-10 grid md:mt-12 gap-x-5 gap-y-8 sm:grid-cols-2 sm:max-lg:[&>li:last-child]:col-span-2 lg:grid-cols-6 lg:[&>li]:col-span-2 lg:[&>li:nth-child(n+4)]:col-span-3">
             {programs.map((p, i) => (
               <li key={p.slug}>
-                <Reveal delay={i * 0.06} className="h-full">
-                  <ProgramCard program={p} />
+                <Reveal animate delay={i * 0.06} className="h-full">
+                  <ProgramCard program={p} large={i >= 3} />
                 </Reveal>
               </li>
             ))}
@@ -87,7 +86,7 @@ export default function Home() {
             {/* Connector: amber line through an arrow badge; vertical when stacked, horizontal side by side */}
             <div className="relative flex items-center justify-center py-8 lg:py-0">
               <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-gradient-to-b from-charcoal/30 via-accent to-primary/40 lg:inset-x-0 lg:inset-y-auto lg:top-1/2 lg:h-px lg:w-auto lg:translate-x-0 lg:bg-gradient-to-r" aria-hidden />
-              <p className="relative flex flex-col items-center gap-2 bg-background px-3 py-2 text-center text-xs font-semibold tracking-wide text-primary uppercase">
+              <p className="relative flex flex-col items-center gap-2 bg-secondary px-3 py-2 text-center text-xs font-semibold tracking-wide text-primary uppercase">
                 <span className="inline-flex size-11 items-center justify-center rounded-full bg-accent text-ink shadow-[var(--shadow-soft)]">
                   <ArrowRight className="size-5 rotate-90 lg:rotate-0" aria-hidden />
                 </span>
@@ -113,29 +112,31 @@ export default function Home() {
       {/* 7. Story */}
       <StorySpotlight img={c.storyImage} quote={c.storyQuote} attribution={c.storyAttribution} isSample={c.storyIsSample} />
 
-      {/* 8. Gift tiers */}
+      {/* 8. Gift tiers: only gifts with a confirmed cost are shown; with none, the section is hidden */}
+      {gifts.length > 0 && (
       <section className="section bg-surface" aria-labelledby="gift-title">
         <div className="container-page">
           <SectionHeading id="gift-title" title={c.giftsTitle} />
           <ul className="mt-10 grid md:mt-12 gap-5 md:grid-cols-3">
-            {content.donations.gifts.map((g, i) => {
+            {gifts.map((g, i) => {
               const GiftIcon = icon(g.icon)
               return (
               <li key={i}>
-                <Reveal delay={i * 0.08} className={cn('card flex h-full flex-col p-8', i === 1 && 'md:-translate-y-3 md:border-accent md:shadow-[var(--shadow-lift)]')}>
+                <div className="card flex h-full flex-col p-8">
                   <GiftIcon className="size-8 text-primary" aria-hidden />
                   <p className="mt-6 font-serif text-5xl font-semibold text-ink">{money(g.amount)}</p>
                   <p className="mt-3 flex-1 text-lg">{g.text}</p>
-                  <Button asChild variant={i === 1 ? 'accent' : 'default'} className="mt-8 self-start">
+                  <Button asChild className="mt-8 self-start">
                     <Link to="/get-involved#donate">Give now</Link>
                   </Button>
-                </Reveal>
+                </div>
               </li>
               )
             })}
           </ul>
         </div>
       </section>
+      )}
 
       {/* 9. Partners */}
       <Partners />
@@ -177,79 +178,56 @@ function ApproachCard({ index }: { index: number }) {
   )
 }
 
-const helpOptions = [
-  { value: 'donate', label: 'Donate', icon: HandCoins },
-  { value: 'volunteer', label: 'Volunteer', icon: HandHeart },
-  { value: 'partner', label: 'Partner', icon: Handshake },
-  { value: 'support', label: 'Get support', icon: LifeBuoy },
-] as const
-
 const funds = [{ value: 'most-needed', label: 'Where most needed' }, ...programs.map((p) => ({ value: p.slug, label: p.shortName }))]
 const frequencies = [
   { value: 'monthly', label: 'Monthly' },
   { value: 'one-time', label: 'One-time' },
 ]
+const otherWays = [
+  { to: '/get-involved#volunteer', label: 'Volunteer', icon: HandHeart },
+  { to: '/get-involved#partner', label: 'Partner with us', icon: Handshake },
+  { to: '/get-support', label: 'Ask for help', icon: LifeBuoy },
+]
 
-/** Tabbed "how do you want to help" card that overlaps the bottom of the hero. */
+/** Quick gift form that overlaps the bottom of the hero, with plain links to the other ways to help. */
 function ActionBar() {
   const navigate = useNavigate()
   const [fund, setFund] = useState('most-needed')
   const [frequency, setFrequency] = useState('monthly')
-  const panel = 'grid gap-5 pt-6 md:grid-cols-[1fr_auto] md:items-end'
 
   return (
     <div className="container-page relative z-10 -mt-32">
-      <Tabs.Root defaultValue="donate" className="rounded-[1.5rem] border border-line bg-surface p-5 shadow-[var(--shadow-lift)] md:p-8">
-        <h2 className="sr-only">How would you like to help?</h2>
-        <Tabs.List aria-label="How would you like to help?" className="grid grid-cols-2 gap-2 border-b border-line pb-4 sm:flex sm:gap-1">
-          {helpOptions.map((o) => (
-            <Tabs.Trigger
-              key={o.value}
-              value={o.value}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-4 font-semibold text-muted-foreground transition-colors hover:text-ink data-[state=active]:bg-primary data-[state=active]:text-white sm:px-5"
-            >
-              <o.icon className="size-4" aria-hidden /> {o.label}
-            </Tabs.Trigger>
+      <div className="rounded-[1.5rem] border border-line bg-surface p-5 shadow-[var(--shadow-lift)] md:p-8">
+        <h2 id="give-title" className="font-sans text-lg font-semibold">Give to our work</h2>
+        <form
+          aria-labelledby="give-title"
+          className="mt-4 grid gap-5 md:grid-cols-[1fr_1fr_auto] md:items-end"
+          onSubmit={(e) => {
+            e.preventDefault()
+            navigate(`/get-involved?fund=${fund}&frequency=${frequency}#donate`)
+          }}
+        >
+          <Field id="ab-fund" label="Support a program">
+            <SelectWrap value={fund} onChange={setFund} options={funds} />
+          </Field>
+          <Field id="ab-frequency" label="How often">
+            <SelectWrap value={frequency} onChange={setFrequency} options={frequencies} />
+          </Field>
+          <Button type="submit" size="lg" variant="accent" className="min-h-12">
+            Continue <ArrowRight aria-hidden />
+          </Button>
+        </form>
+        <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-1 border-t border-line pt-4" aria-label="Other ways to help">
+          {otherWays.map((w) => (
+            <li key={w.to}>
+              <Link to={w.to} className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary hover:underline">
+                <w.icon className="size-4" aria-hidden /> {w.label}
+              </Link>
+            </li>
           ))}
-        </Tabs.List>
-
-        <Tabs.Content value="donate">
-          <form
-            className={cn(panel, 'md:grid-cols-[1fr_1fr_auto]')}
-            onSubmit={(e) => {
-              e.preventDefault()
-              navigate(`/get-involved?fund=${fund}&frequency=${frequency}#donate`)
-            }}
-          >
-            <Field id="ab-fund" label="Support a program">
-              <SelectWrap value={fund} onChange={setFund} options={funds} />
-            </Field>
-            <Field id="ab-frequency" label="How often">
-              <SelectWrap value={frequency} onChange={setFrequency} options={frequencies} />
-            </Field>
-            <Button type="submit" size="lg" variant="accent" className="min-h-12">
-              Continue to donate <ArrowRight aria-hidden />
-            </Button>
-          </form>
-        </Tabs.Content>
-        <ActionPanel value="volunteer" className={panel} text={c.volunteerTabText} to="/get-involved#volunteer" cta="Apply to volunteer" />
-        <ActionPanel value="partner" className={panel} text={c.partnerTabText} to="/get-involved#partner" cta="Start a partnership" />
-        <ActionPanel value="support" className={panel} text={c.supportTabText} to="/get-support" cta="Ask for help" />
-      </Tabs.Root>
+        </ul>
+      </div>
     </div>
-  )
-}
-
-function ActionPanel({ value, text, to, cta, className }: { value: string; text: string; to: string; cta: string; className: string }) {
-  return (
-    <Tabs.Content value={value} className={className}>
-      <p className="max-w-2xl text-lg">{text}</p>
-      <Button asChild size="lg" className="min-h-12">
-        <Link to={to}>
-          {cta} <ArrowRight aria-hidden />
-        </Link>
-      </Button>
-    </Tabs.Content>
   )
 }
 
@@ -263,18 +241,12 @@ function MissionSplit() {
           <h2 id="mission-title">{c.missionTitle}</h2>
           <p className="mt-5 text-lg text-muted-foreground">{site.mission}</p>
         </Reveal>
-        <ul className="mt-10 grid max-w-2xl gap-x-8 gap-y-7 sm:grid-cols-2">
-          {principles.map((p, i) => (
-            <li key={p.title}>
-              <Reveal delay={i * 0.05} className="flex gap-4">
-                <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-surface text-primary shadow-[var(--shadow-soft)]">
-                  <p.icon className="size-6" aria-hidden />
-                </span>
-                <div>
-                  <h3 className="text-xl">{p.title}</h3>
-                  <p className="mt-1 text-base text-muted-foreground">{p.text}</p>
-                </div>
-              </Reveal>
+        {/* Plain text list: the site already has many icon-tile grids */}
+        <ul className="mt-10 grid max-w-2xl gap-x-8 gap-y-6 sm:grid-cols-2">
+          {principles.map((p) => (
+            <li key={p.title} className="border-t border-primary/20 pt-4">
+              <h3 className="text-xl">{p.title}</h3>
+              <p className="mt-1 text-base text-muted-foreground">{p.text}</p>
             </li>
           ))}
         </ul>
