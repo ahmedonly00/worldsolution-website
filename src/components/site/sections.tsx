@@ -247,8 +247,8 @@ export function StorySpotlight({ img, quote, attribution, isSample }: { img: Img
           </Reveal>
           <Reveal animate delay={0.1} className="lg:-ml-32 lg:self-end lg:mb-16">
             <figure className="card relative p-8 md:p-12">
-              <Quote className="size-10 text-accent" aria-hidden />
-              <blockquote className="mt-4 font-display text-[clamp(1.5rem,1.2rem+1.2vw,2.25rem)] leading-snug font-medium text-ink">
+              <Quote className="size-10 text-brand-green" aria-hidden />
+              <blockquote className="mt-4 font-display text-[clamp(1.5rem,1.2rem+1.2vw,2.25rem)] leading-snug font-semibold tracking-tight text-ink">
                 “{quote}”
               </blockquote>
               {attribution && <figcaption className="mt-6 font-semibold text-primary">{attribution}</figcaption>}

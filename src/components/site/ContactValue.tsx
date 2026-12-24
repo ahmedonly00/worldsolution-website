@@ -19,7 +19,7 @@ export const telHref = (number: string) => `tel:${number.replace(/[^\d+]/g, '')}
 export const whatsappHref = (number: string) => (isPhone(number) ? `https://wa.me/${number.replace(/\D/g, '')}` : '')
 
 // Long addresses must be able to wrap (emails prefer to break after the @): narrow cards and footer columns would otherwise scroll sideways.
-const linkClass = 'underline decoration-accent/60 decoration-2 underline-offset-4 hover:decoration-accent'
+const linkClass = 'underline decoration-current/35 decoration-2 underline-offset-4 hover:decoration-current'
 
 /** Emails or phones shown as tappable links, one per line; placeholders like "[email@…]" stay plain text. */
 export function ContactValue({ kind, value }: { kind: 'email' | 'phone'; value: string }) {

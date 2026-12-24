@@ -40,7 +40,7 @@ export function Footer() {
   }
 
   return (
-    <footer className="bg-primary text-white">
+    <footer className="border-t-[3px] border-accent bg-[#001736] text-white">
       <div className="container-page grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-10 lg:py-16">
         <div className="lg:col-span-3">
           <Link to="/" className="inline-block rounded-lg" aria-label="WorldSolution home">
