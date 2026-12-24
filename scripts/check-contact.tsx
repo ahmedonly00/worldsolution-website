@@ -28,4 +28,11 @@ assert.ok(labelled.includes('President') && !labelled.includes('mailto:President
 assert.ok(!r('email', 'Note: not an email').includes('<a'), 'labelled non-email stays text')
 assert.equal(whatsappHref('+1 317 793 8730'), 'https://wa.me/13177938730')
 assert.equal(whatsappHref('[+000]'), '', 'placeholder -> no WhatsApp link')
+// Office hours: days, then a time range kept on one line.
+const { Hours } = await import('../src/components/site/ContactValue.tsx')
+const h = (v: string) => renderToStaticMarkup(React.createElement(Hours, { value: v }))
+assert.equal(h('Mon–Fri, 9:00 am – 5:00 pm'), '<span class="block">Mon–Fri</span><span class="block whitespace-nowrap">9:00 am – 5:00 pm</span>')
+assert.ok(h('Mon, Wed, Fri, 9:00 am – 5:00 pm').startsWith('<span class="block">Mon, Wed, Fri</span>'), 'days stay together')
+assert.equal(h('By appointment'), 'By appointment', 'no comma -> plain text')
+assert.ok(!h('Mon–Fri, 9:00 am – 5:00 pm and Saturday mornings by appointment').includes('nowrap'), 'long tail may wrap')
 console.log('contact links: all checks passed')
