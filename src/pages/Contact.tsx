@@ -123,7 +123,7 @@ export default function Contact() {
                       onInput={(e) => fitHeight(e.currentTarget)}
                     />
                   </Field>
-                  <p className={`mt-2 text-right text-sm tabular-nums ${messageLength > MESSAGE_MAX * 0.9 ? 'font-medium text-[#8a5a10]' : 'text-muted-foreground'}`}>
+                  <p className={`mt-2 text-right text-sm tabular-nums ${messageLength > MESSAGE_MAX * 0.9 ? 'font-medium text-terracotta-deep' : 'text-muted-foreground'}`}>
                     {messageLength.toLocaleString()} / {MESSAGE_MAX.toLocaleString()}
                   </p>
                 </div>
