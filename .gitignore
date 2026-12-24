@@ -25,3 +25,6 @@ dist-ssr
 
 .env
 .env.local
+
+# Claude Code local data (per-session worktrees, local settings)
+.claude/
