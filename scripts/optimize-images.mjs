@@ -16,4 +16,6 @@ for (const [f, name, crop] of jobs) {
     const info = await img.clone().resize({ width: w, withoutEnlargement: true }).webp({ quality: 78 }).toFile(`${out}/${name}-${w}.webp`)
     console.log(name, w, info.width, info.height)
   }
+  // Link-preview image: WhatsApp shows no WebP previews, so a 1200x630 (1.91:1) JPG.
+  await img.clone().resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 80, mozjpeg: true }).toFile(`${out}/${name}-share.jpg`)
 }
