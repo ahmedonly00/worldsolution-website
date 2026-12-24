@@ -11,6 +11,9 @@
     }
   ],
   "redirects": [
+    { "source": "/work/agriculture-fisheries", "destination": "/work/agriculture-poultry", "permanent": true },
+    { "source": "/work/agriculture-fisheries/", "destination": "/work/agriculture-poultry", "permanent": true },
+    { "source": "/work/agriculture-fisheries.html", "destination": "/work/agriculture-poultry", "permanent": true },
     { "source": "/public/about", "destination": "/about", "permanent": true },
     { "source": "/public/board", "destination": "/about", "permanent": true },
     { "source": "/public/programs", "destination": "/work/health-community-care", "permanent": true },
