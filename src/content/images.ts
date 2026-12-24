@@ -40,12 +40,16 @@ export const images = {
   waterCarry: { ...stock('water-carry', 'A smiling woman in a colourful wrap carries a blue water bucket on her head.'), position: 'center 18%' },
   // TODO: replace with WorldSolution photo (temporary Unsplash photo by Junior Samson)
   fishing: stock('fishing', 'Men mend fishing nets beside a wooden boat on a sandy beach.'),
-  // TODO: replace with WorldSolution photo (temporary Unsplash photo by Emmanuel Ikwuegbu)
-  classroom: stock('classroom', 'A young woman in a yellow T-shirt helps students reading booklets at their desks in a busy classroom.'),
+  classroom: { ...local('edu-girls-class', 'Girls in headscarves write in their exercise books at wooden desks during a literacy class.', 1080, 720), position: 'center 40%' },
+  eduTeacherBoard: { ...local('edu-teacher-board', 'A teacher in a purple hijab points to Somali letters on a chalkboard headed “Af-Soomaali” in a classroom with corrugated-iron walls.', 1080, 720), position: '38% center' },
+  eduTeacherWriting: local('edu-teacher-writing', 'A teacher in a purple hijab writes on a chalkboard during a Somali-language lesson.', 1080, 720),
   // TODO: replace with WorldSolution photo (temporary Unsplash photo by Unsplash contributor)
   workshop: { ...stock('workshop', 'An experienced tailor guides a young woman as they work with patterned fabric at a sewing machine.'), position: 'center 25%' },
-  // TODO: replace with WorldSolution photo (temporary Unsplash photo by Francisco Venâncio)
-  clinic: stock('clinic', 'A doctor in a white coat with a stethoscope takes notes while speaking with a young patient in a clinic.'),
+  // CC0 public domain: AMISOM Photo / Tobin Jones, Sheikh Zayed hospital, Mogadishu (commons.wikimedia.org, file 20569529636).
+  clinic: { ...local('health-nurse', 'A smiling Somali nurse in a hijab, hair net and blue coat at a hospital ward in Mogadishu.', 1600, 1067), position: 'center 35%' },
+  agriLivestock: local('agri-livestock', 'Young people gather around a brown calf on the grass, resting their hands on its back.', 810, 1080),
+  agriEarthworks: local('agri-earthworks', 'An excavator moves red earth at a muddy dig site beside green fields.', 1080, 720),
+  agriPoultry: { ...local('agri-poultry', 'Brown hens feed on a bundle of fresh greens hung inside a mud-brick coop.', 810, 1080), position: 'center 70%' },
   // TODO: replace with WorldSolution photo (temporary Unsplash photo by Lesly Derksen)
   farm: stock('farm', 'Farmers bend to plant seedlings in bright green paddies below dry hills.'),
   // TODO: replace with WorldSolution photo (temporary Unsplash photo by Annie Spratt)

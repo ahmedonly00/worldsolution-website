@@ -441,6 +441,10 @@ function ImageField({ label, value, nullable, onChange }: { label: string; value
                   <option value="center 15%">Top</option>
                   <option value="center">Middle</option>
                   <option value="center 85%">Bottom</option>
+                  {/* Built-in photos can carry a finer position; show it instead of silently displaying "Top" */}
+                  {typeof img.position === 'string' && !['center 15%', 'center', 'center 85%'].includes(String(img.position)) && (
+                    <option value={String(img.position)}>As set ({String(img.position)})</option>
+                  )}
                 </select>
               </label>
             </>

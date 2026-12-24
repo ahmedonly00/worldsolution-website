@@ -199,7 +199,7 @@ export const defaults = {
         'By investing in sustainable farming and fisheries, communities can increase productivity, develop small businesses, create employment and build long-term economic independence — transforming natural resources into opportunities for prosperity.',
       belief: 'Agriculture and fisheries are more than food — they are pathways to economic empowerment, jobs and sustainable livelihoods.',
       impact: impact('Farmers trained', 'Households food-secure', 'Fish farms supported', 'Small businesses started'),
-      gallery: [noPhoto],
+      gallery: [images.agriLivestock, images.agriEarthworks, images.agriPoultry],
     },
     {
       slug: 'health-community-care',
@@ -258,7 +258,7 @@ export const defaults = {
         'Literacy is essential for accessing further education, acquiring vocational skills, securing employment and making informed life decisions. Strengthening it helps break cycles of poverty, promote equality and build confident, self-reliant communities.',
       belief: 'Education is the foundation of empowerment, social development and lasting transformation.',
       impact: impact('Learners enrolled', 'Learning groups running', 'Mentors engaged', 'Learners progressing'),
-      gallery: [noPhoto],
+      gallery: [images.eduTeacherBoard, images.eduTeacherWriting],
     },
   ],
 
