@@ -29,6 +29,7 @@ const c = content.getInvolved
 // At most 4 buttons: the donations table only accepts preset_tier 0–3. An amount left empty in the admin gets no button,
 // and the tier saved is the amount's original position, so tiers stay comparable when one is cleared.
 const presetAmounts = content.donations.presetAmounts.slice(0, 4)
+const donateEmail = content.site.email.match(/[^\s@/:]+@[^\s@/]+\.[a-z]{2,}/i)?.[0] ?? ''
 const presets = presetAmounts.flatMap((a, i) => (a === null ? [] : [{ tier: i, amount: a }]))
 const defaultPreset = presets.length ? presets[Math.min(1, presets.length - 1)].tier : null // second amount when there is one
 const designations = [{ value: 'most-needed', label: 'Where most needed' }, ...programs.map((p) => ({ value: p.slug, label: p.shortName }))]
@@ -74,6 +75,12 @@ export default function GetInvolved() {
           <Reveal>
             <h2 id="donate-title">{c.donateTitle}</h2>
             <p className="mt-5 text-lg text-muted-foreground">{c.donateText}</p>
+            {donateEmail && (
+              <p className="mt-4 flex items-start gap-2 text-muted-foreground">
+                <Mail className="mt-1 size-4 shrink-0 text-primary" aria-hidden />
+                <span>Prefer email? Write to <a href={`mailto:${donateEmail}?subject=Donation`} className="font-medium text-primary underline underline-offset-4 [overflow-wrap:anywhere]">{donateEmail}</a> and we’ll arrange your gift with you.</span>
+              </p>
+            )}
             {confirmedGifts.length > 0 && <ul className="mt-8 space-y-4">
               {confirmedGifts.map((g, i) => (
                 <li key={i} className="flex items-start gap-3">

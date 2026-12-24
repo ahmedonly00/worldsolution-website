@@ -111,7 +111,7 @@ export default function ProgramPage() {
       {/* 7. Other programs */}
       <section className="section bg-secondary" aria-labelledby="others-title">
         <div className="container-page">
-          <Carousel opts={{ align: 'start' }} aria-label="Other programs">
+          <Carousel opts={{ align: 'start' }} aria-label="Program cards">
             <div className="flex items-end justify-between gap-6">
               <SectionHeading id="others-title" title={t.othersTitle} />
               <div className="hidden gap-2 md:flex">
