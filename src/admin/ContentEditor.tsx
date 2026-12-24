@@ -20,7 +20,7 @@ const HELP: Record<string, string> = {
   seoTitle: 'Shown in Google results and on the browser tab.',
   seoDescription: 'Shown under the title in Google results. Aim for about 150 characters.',
   heroTitleHighlight: 'Shown in amber right after the hero title. Leave empty for a single-colour title.',
-  mapLocation: 'Address or place name for the map on the Contact page, e.g. "Marka, Somalia". Leave empty to show a placeholder.',
+  mapLocation: 'Address or place name for the map on the Contact page, e.g. "Marka, Somalia". Leave empty to hide the map; the address and hours then show with the other contact details.',
   email: 'For more than one address, separate them with " / ". Add a label before a colon, e.g. "President: name@worldsolution.org". Each address gets its own line and link.',
   phone: 'For more than one number, separate them with " / ". Add a label before a colon, e.g. "Somalia office: +252 …". Each number gets its own line and link; "Call us" dials the first.',
   whatsapp: 'The number that takes WhatsApp messages, with country code. Shows a WhatsApp button on Get Support and Contact. Leave empty to hide it.',

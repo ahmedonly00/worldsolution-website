@@ -22,8 +22,9 @@ const info = [
   ...(whatsappHref(site.whatsapp)
     ? [{ label: 'WhatsApp', value: <a href={whatsappHref(site.whatsapp)} target="_blank" rel="noopener noreferrer" className="underline decoration-accent/60 decoration-2 underline-offset-4 hover:decoration-accent">{site.whatsapp}</a>, icon: MessageCircle }]
     : []),
-  { label: 'Address', value: site.address, icon: MapPin },
-  { label: 'Office hours', value: <Hours value={site.hours} />, icon: Clock },
+  // With a map, address and hours live in the "Visit our office" card below; without one, they're listed here.
+  ...(!site.mapLocation && site.address.trim() ? [{ label: 'Address', value: site.address, icon: MapPin }] : []),
+  ...(!site.mapLocation && site.hours.trim() ? [{ label: 'Office hours', value: <Hours value={site.hours} />, icon: Clock }] : []),
 ]
 
 const c = content.contact
@@ -47,59 +48,62 @@ export default function Contact() {
       <PageHero img={c.heroImage} height="short" eyebrow={c.heroEyebrow} title={c.heroTitle} subtitle={c.heroSubtitle} />
 
       <section className="section" aria-label="Contact details and form">
-        <div className="container-page grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
-          <Reveal>
-            <h2>{c.detailsTitle}</h2>
-            {/* One card, one row per detail: reads the same on every screen width */}
-            <ul className="card mt-8 divide-y divide-line px-5 sm:px-7">
-              {info.map((i) => (
-                <li key={i.label} className="flex gap-4 py-5">
-                  <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                    <i.icon className="size-5" aria-hidden />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <h3 className="font-sans text-sm font-semibold tracking-wide text-muted-foreground uppercase">{i.label}</h3>
-                    <div className="mt-1 text-lg break-words">{i.value}</div>
-                  </div>
-                </li>
-              ))}
-            </ul>
-            {socialProfiles.length > 0 && (
-              <>
-                <h3 className="mt-10 font-sans text-sm font-semibold tracking-wide text-muted-foreground uppercase">{c.followTitle}</h3>
-                <SocialLinks tone="light" className="mt-3" />
-              </>
-            )}
-          </Reveal>
+        {/* Heading above both columns so the details card and the form start level */}
+        <div className="container-page">
+          <h2>{c.detailsTitle}</h2>
+          <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:gap-12">
+            <Reveal>
+              {/* One card, one row per detail: reads the same on every screen width */}
+              <ul className="card divide-y divide-line px-5 sm:px-7">
+                {info.map((i) => (
+                  <li key={i.label} className="flex gap-4 py-5">
+                    <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                      <i.icon className="size-5" aria-hidden />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="font-sans text-sm font-semibold tracking-wide text-muted-foreground uppercase">{i.label}</h3>
+                      <div className="mt-1 text-lg break-words">{i.value}</div>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              {socialProfiles.length > 0 && (
+                <>
+                  <h3 className="mt-10 font-sans text-sm font-semibold tracking-wide text-muted-foreground uppercase">{c.followTitle}</h3>
+                  <SocialLinks tone="light" className="mt-3" />
+                </>
+              )}
+            </Reveal>
 
-          <Reveal delay={0.1}>
-            <form onSubmit={onSubmit} noValidate className="card space-y-6 p-6 md:p-10" aria-label="Contact form">
-              <div className="grid gap-5 sm:grid-cols-2">
-                <Field id="c-name" label="Name" error={errors.name?.message}>
-                  <Input autoComplete="name" className={inputClass} {...form.register('name')} />
+            <Reveal delay={0.1}>
+              <form onSubmit={onSubmit} noValidate className="card space-y-6 p-6 md:p-10" aria-label="Contact form">
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <Field id="c-name" label="Name" error={errors.name?.message}>
+                    <Input autoComplete="name" className={inputClass} {...form.register('name')} />
+                  </Field>
+                  <Field id="c-email" label="Email" error={errors.email?.message}>
+                    <Input type="email" autoComplete="email" className={inputClass} {...form.register('email')} />
+                  </Field>
+                </div>
+                <Field id="c-subject" label="Subject" error={errors.subject?.message}>
+                  <Input className={inputClass} {...form.register('subject')} />
                 </Field>
-                <Field id="c-email" label="Email" error={errors.email?.message}>
-                  <Input type="email" autoComplete="email" className={inputClass} {...form.register('email')} />
+                <Field id="c-message" label="Message" error={errors.message?.message}>
+                  <Textarea rows={6} className="rounded-xl border-input bg-surface px-4 py-3 text-base" {...form.register('message')} />
                 </Field>
-              </div>
-              <Field id="c-subject" label="Subject" error={errors.subject?.message}>
-                <Input className={inputClass} {...form.register('subject')} />
-              </Field>
-              <Field id="c-message" label="Message" error={errors.message?.message}>
-                <Textarea rows={6} className="rounded-xl border-input bg-surface px-4 py-3 text-base" {...form.register('message')} />
-              </Field>
-              <Button type="submit" size="lg" disabled={isSubmitting}>
-                {isSubmitting ? 'Sending…' : 'Send message'}
-              </Button>
-            </form>
-          </Reveal>
+                <Button type="submit" size="lg" disabled={isSubmitting}>
+                  {isSubmitting ? 'Sending…' : 'Send message'}
+                </Button>
+              </form>
+            </Reveal>
+          </div>
         </div>
       </section>
 
+      {site.mapLocation && (
       <section className="pb-20 md:pb-28" aria-label="Map">
         <div className="container-page">
-          {site.mapLocation ? (
-            // Details beside the map, not over it, so Google's own place card and attribution stay visible.
+          {/* Details beside the map, not over it, so Google's own place card and attribution stay visible. */}
             <div className="card grid overflow-hidden md:grid-cols-[minmax(17rem,1fr)_2fr]">
               <iframe
                 title={`Map showing ${site.mapLocation}`}
@@ -136,16 +140,9 @@ export default function Contact() {
                 </div>
               </div>
             </div>
-          ) : (
-            <div className="flex aspect-[16/9] items-center justify-center rounded-[1.5rem] border border-dashed border-[#cfc6b5] bg-secondary text-center text-muted-foreground md:aspect-[21/7]">
-              <div>
-                <MapPin className="mx-auto size-10" aria-hidden />
-                <p className="mt-3">[Map placeholder]</p>
-              </div>
-            </div>
-          )}
         </div>
       </section>
+      )}
     </>
   )
 }
