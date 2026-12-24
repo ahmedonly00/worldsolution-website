@@ -12,18 +12,19 @@ const jobs = [
   [wa('18.00.03'), 'agri-earthworks', { left: 0, top: 30, width: 1080, height: 720 }, true],
   [wa('18.00.02 (1)'), 'agri-poultry', null, true],
   [wa('18.08.02'), 'agri-livestock', null, true],
-  // Not used: a selfie (18.00.02), and two low-resolution photos that look like news-agency images (18.46.42, 19.44.12).
+  [wa('18.46.42'), 'health-doctor-child', null, true, 900], // only 447 px: enlarged once here so browsers don't stretch it further
+  // Not used: a selfie (18.00.02), and a low-resolution photo that looks like a news-agency image (19.44.12).
   // image-2 (maize) and image-3 (doctor) excluded until rights are confirmed.
   // image-4 (classroom) intentionally excluded: it carries Alamy watermarks and is not licensed.
   // Photos of identifiable people from the old site are excluded at WorldSolution's request.
 ]
-for (const [f, name, crop, polish] of jobs) {
+for (const [f, name, crop, polish, enlargeTo] of jobs) {
   if (!existsSync(`${src}/${f}`)) { console.log('skip (not in source folder):', f); continue }
   let img = sharp(`${src}/${f}`)
   if (crop) img = img.extract(crop)
   if (polish) img = img.normalise({ lower: 0.5, upper: 99.5 }).modulate({ brightness: 1.03, saturation: 1.1 }).linear(1.05, -6).sharpen({ sigma: 0.5 })
   for (const w of [800, 1600]) {
-    const info = await img.clone().resize({ width: w, withoutEnlargement: true }).webp(polish ? { quality: w === 800 ? 66 : 62, effort: 6 } : { quality: 78 }).toFile(`${out}/${name}-${w}.webp`)
+    const info = await img.clone().resize(enlargeTo ? { width: Math.min(w, enlargeTo), kernel: 'lanczos3' } : { width: w, withoutEnlargement: true }).webp(polish ? { quality: w === 800 ? 66 : 62, effort: 6 } : { quality: 78 }).toFile(`${out}/${name}-${w}.webp`)
     console.log(name, w, info.width, info.height)
   }
   // Link-preview image: WhatsApp shows no WebP previews, so a 1200x630 (1.91:1) JPG.

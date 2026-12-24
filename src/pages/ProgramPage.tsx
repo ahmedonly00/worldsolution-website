@@ -96,12 +96,12 @@ export default function ProgramPage() {
           <SectionHeading id="gallery-title" title={t.galleryTitle} />
           <div className={cn('mt-10 grid md:mt-12 gap-5 md:grid-cols-2', gallery.length === 3 && 'md:grid-rows-2')}>
             {gallery.map((img, i) => (
-              // With 3 photos the first is tall beside the other two; with 1 or 2 they sit side by side.
-              <Reveal key={i} delay={i * 0.08} className={cn(i === 0 && gallery.length === 3 && 'md:row-span-2')}>
+              // 3 photos: the first is tall beside the other two. 2: side by side. 1: centred, uncropped.
+              <Reveal key={i} delay={i * 0.08} className={cn(i === 0 && gallery.length === 3 && 'md:row-span-2', gallery.length === 1 && 'mx-auto w-full max-w-xl md:col-span-2')}>
                 <Photo
                   img={img}
                   sizes="(min-width: 768px) 50vw, 100vw"
-                  className={cn('rounded-[1.375rem]', i === 0 && gallery.length === 3 ? 'aspect-[4/5] md:aspect-auto md:h-full' : 'aspect-[16/10]')}
+                  className={cn('rounded-[1.375rem]', gallery.length === 1 ? '' : i === 0 && gallery.length === 3 ? 'aspect-[4/5] md:aspect-auto md:h-full' : 'aspect-[16/10]')}
                 />
               </Reveal>
             ))}

@@ -180,7 +180,7 @@ export const defaults = {
       shortName: 'Agriculture & Fisheries',
       cardLine: 'Smart farming and sustainable fisheries as pathways out of poverty.',
       subtitle: 'Empowering Youth and Vulnerable Families Through Smart Farming and Sustainable Fisheries.',
-      image: images.farm,
+      image: images.fishing,
       vision:
         'Empowered, self-reliant communities where young people and disadvantaged families overcome poverty through sustainable agriculture and fisheries.',
       mission:
@@ -229,7 +229,7 @@ export const defaults = {
         'Informed communities are better equipped to prevent disease, embrace healthy lifestyles, identify health risks early and make informed decisions about their well-being. Community-driven health initiatives save lives and strengthen families.',
       belief: 'Prevention is better than cure — informed communities stay healthier.',
       impact: impact('People reached with health education', 'Mothers & children supported', 'Older persons cared for', 'Outreach sessions held'),
-      gallery: [noPhoto],
+      gallery: [images.healthDoctorChild],
     },
     {
       slug: 'education-literacy',
