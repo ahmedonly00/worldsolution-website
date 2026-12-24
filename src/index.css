@@ -38,6 +38,8 @@
   --brand-navy: #012355;
   --brand-green: #1f841e;
   --brand-lime: #8ddf06;
+  /* Keyboard focus outline/ring: green on light (4.8:1; lime would be 1.7:1), white inside dark sections (below). */
+  --focus: var(--brand-green);
 
   /* shadcn/ui semantic aliases */
   --foreground: var(--ink);
@@ -130,9 +132,14 @@
   h2 { font-size: clamp(1.875rem, 1.4rem + 1.9vw, 2.75rem); line-height: 1.1; }
   h3 { font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.65rem); }
   :focus-visible {
-    outline: 3px solid var(--brand-green); /* lime would be too faint on white */
+    outline: 3px solid var(--focus);
     outline-offset: 3px;
     border-radius: 6px;
+  }
+  /* Inside dark sections (heroes, coloured bands, footer) green vanishes on green/blue/terracotta bands, so focus turns white
+     (4.8:1+ on all). Descendants only: a navy `text-white` button on a light page keeps the green ring. */
+  .text-white * {
+    --focus: #fff;
   }
   /* Large tap targets for form controls */
   input, select, textarea, button { font-size: 1rem; }

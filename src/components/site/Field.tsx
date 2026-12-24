@@ -85,7 +85,7 @@ export function ChoiceChips({
             key={o.value}
             className={cn(
               'relative inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full border-2 px-5 font-medium transition-colors',
-              'has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent',
+              'has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-green',
               isChecked(o.value) ? 'border-primary bg-primary text-white' : 'border-input bg-surface hover:border-primary/60',
             )}
           >
