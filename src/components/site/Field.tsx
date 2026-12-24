@@ -13,6 +13,7 @@ export function Field({
   children,
   className,
   large,
+  describedBy: extra,
 }: {
   id: string
   label: string
@@ -23,8 +24,10 @@ export function Field({
   className?: string
   /** larger label + hint, for the plain-language Get Support form */
   large?: boolean
+  /** id of extra help shown outside Field (e.g. a character counter) */
+  describedBy?: string
 }) {
-  const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined
+  const describedBy = [hint && `${id}-hint`, extra, error && `${id}-error`].filter(Boolean).join(' ') || undefined
   return (
     <div className={cn('space-y-2', className)}>
       <Label htmlFor={id} className={cn('font-semibold', large ? 'text-lg md:text-xl' : 'text-base')}>

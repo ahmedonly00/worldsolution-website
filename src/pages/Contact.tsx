@@ -110,7 +110,7 @@ export default function Contact() {
                   <Input className={inputClass} {...form.register('subject')} />
                 </Field>
                 <div>
-                  <Field id="c-message" label="Message" error={errors.message?.message}>
+                  <Field id="c-message" label="Message" error={errors.message?.message} describedBy="c-message-count">
                     <Textarea
                       rows={6}
                       maxLength={MESSAGE_MAX}
@@ -123,8 +123,8 @@ export default function Contact() {
                       onInput={(e) => fitHeight(e.currentTarget)}
                     />
                   </Field>
-                  <p className={`mt-2 text-right text-sm tabular-nums ${messageLength > MESSAGE_MAX * 0.9 ? 'font-medium text-terracotta-deep' : 'text-muted-foreground'}`}>
-                    {messageLength.toLocaleString()} / {MESSAGE_MAX.toLocaleString()}
+                  <p id="c-message-count" className={`mt-2 text-right text-sm tabular-nums ${messageLength > MESSAGE_MAX * 0.9 ? 'font-medium text-terracotta-deep' : 'text-muted-foreground'}`}>
+                    {messageLength.toLocaleString()} / {MESSAGE_MAX.toLocaleString()}<span className="sr-only"> characters</span>
                   </p>
                 </div>
                 <Button type="submit" size="lg" disabled={isSubmitting}>
