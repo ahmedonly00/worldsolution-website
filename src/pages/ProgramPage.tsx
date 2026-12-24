@@ -39,7 +39,7 @@ export default function ProgramPage() {
         <div className="container-page grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
           <Reveal>
             <h2 id="vision-title" className="eyebrow font-sans text-primary">{p.vision ? t.visionLabel : t.focusLabel}</h2>
-            <blockquote className="mt-5 border-l-4 border-accent pl-6 font-serif text-[clamp(1.6rem,1.25rem+1.5vw,2.5rem)] leading-tight font-medium text-ink">
+            <blockquote className="mt-5 border-l-4 border-accent pl-6 font-display text-[clamp(1.6rem,1.25rem+1.5vw,2.5rem)] leading-tight font-medium text-ink">
               {p.vision ?? p.subtitle}
             </blockquote>
           </Reveal>
@@ -79,7 +79,7 @@ export default function ProgramPage() {
           <Reveal delay={0.1}>
             <div className={cn('rounded-[1.5rem] p-8 md:p-12', p.theme.tint)}>
               <p className="eyebrow text-ink/70">{t.beliefLabel}</p>
-              <p className="mt-4 font-serif text-[clamp(1.5rem,1.2rem+1.2vw,2.2rem)] leading-snug font-medium text-ink">{p.belief}</p>
+              <p className="mt-4 font-display text-[clamp(1.5rem,1.2rem+1.2vw,2.2rem)] leading-snug font-medium text-ink">{p.belief}</p>
             </div>
           </Reveal>
         </div>

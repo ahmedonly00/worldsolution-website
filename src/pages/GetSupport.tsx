@@ -85,7 +85,7 @@ export default function GetSupport() {
               const HelpIcon = icon(h.icon)
               return (
                 <li key={i} className="card flex gap-5 p-7">
-                  <span className="inline-flex size-14 shrink-0 items-center justify-center rounded-2xl bg-[#e4eee7] text-primary">
+                  <span className="inline-flex size-14 shrink-0 items-center justify-center rounded-2xl bg-[#e6edf7] text-primary">
                     <HelpIcon className="size-7" aria-hidden />
                   </span>
                   <div>
@@ -110,7 +110,7 @@ export default function GetSupport() {
           <ol className="mt-10 grid gap-5 md:grid-cols-3">
             {c.steps.map((s, i) => (
               <li key={i} className="card p-7">
-                <span className="inline-flex size-14 items-center justify-center rounded-full bg-primary font-serif text-2xl font-semibold text-white" aria-hidden>
+                <span className="inline-flex size-14 items-center justify-center rounded-full bg-primary font-display text-2xl font-semibold text-white" aria-hidden>
                   {i + 1}
                 </span>
                 <h3 className="mt-5 text-2xl"><span className="sr-only">Step {i + 1}: </span>{s.title}</h3>
@@ -187,7 +187,7 @@ export default function GetSupport() {
 function ContactLine({ icon: Icon, label, value }: { icon: typeof Phone; label: string; value: ReactNode }) {
   return (
     <li className="flex gap-4">
-      <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-[#fbf0dc] text-[#8a5a10]">
+      <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-[#e8f5e3] text-[#17691a]">
         <Icon className="size-6" aria-hidden />
       </span>
       <div className="min-w-0">

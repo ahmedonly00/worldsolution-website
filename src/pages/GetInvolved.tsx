@@ -84,7 +84,7 @@ export default function GetInvolved() {
             {confirmedGifts.length > 0 && <ul className="mt-8 space-y-4">
               {confirmedGifts.map((g, i) => (
                 <li key={i} className="flex items-start gap-3">
-                  <span className="font-serif text-xl font-semibold text-primary">{money(g.amount)}</span>
+                  <span className="font-display text-xl font-semibold text-primary">{money(g.amount)}</span>
                   <span className="pt-0.5">{g.text}</span>
                 </li>
               ))}

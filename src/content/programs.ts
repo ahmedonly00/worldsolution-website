@@ -7,7 +7,8 @@ import type { Img } from './images'
 export const themes = {
   charcoal: { tag: 'bg-charcoal text-white', band: 'bg-charcoal', bandText: 'text-white', tint: 'bg-[#eceeee]', icon: 'text-charcoal bg-[#eceeee]' },
   amber: { tag: 'bg-accent text-ink', band: 'bg-accent', bandText: 'text-ink', tint: 'bg-[#fbf0dc]', icon: 'text-[#8a5a10] bg-[#fbf0dc]' },
-  green: { tag: 'bg-primary text-white', band: 'bg-primary', bandText: 'text-white', tint: 'bg-[#e4eee7]', icon: 'text-primary bg-[#e4eee7]' },
+  green: { tag: 'bg-brand-green text-white', band: 'bg-brand-green', bandText: 'text-white', tint: 'bg-[#e8f5e3]', icon: 'text-[#17691a] bg-[#e8f5e3]' },
+  navy: { tag: 'bg-primary text-white', band: 'bg-primary', bandText: 'text-white', tint: 'bg-[#e6edf7]', icon: 'text-primary bg-[#e6edf7]' },
   sky: { tag: 'bg-sky text-white', band: 'bg-sky', bandText: 'text-white', tint: 'bg-[#e3edf3]', icon: 'text-sky bg-[#e3edf3]' },
   terracotta: { tag: 'bg-terracotta-deep text-white', band: 'bg-terracotta-deep', bandText: 'text-white', tint: 'bg-[#f6e6e1]', icon: 'text-terracotta bg-[#f6e6e1]' },
 }

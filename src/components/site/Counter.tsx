@@ -33,7 +33,7 @@ export function Counter({ value, label, suffix = '', icon: Icon }: { value: numb
           <Icon className="size-6" aria-hidden />
         </span>
       )}
-      <p className="font-serif text-5xl font-semibold tracking-tight md:text-6xl" aria-hidden={value !== null}>
+      <p className="font-display text-5xl font-semibold tracking-tight md:text-6xl" aria-hidden={value !== null}>
         {value === null ? <span className="text-white/80">[00]</span> : shown.toLocaleString() + suffix}
       </p>
       {value !== null && <span className="sr-only">{value.toLocaleString() + suffix}</span>}

@@ -64,7 +64,7 @@ export default function AdminApp() {
         <Notice icon={AlertCircle} title="The admin isn’t connected">This copy of the website was built without its Supabase settings, so nobody can sign in here.</Notice>
       ) : state === 'loading' ? (
         <main className="flex min-h-svh flex-col items-center justify-center gap-4 text-primary" aria-busy="true">
-          <LogoMark className="size-12 animate-pulse" />
+          <LogoMark className="h-12 animate-pulse" />
           <p className="text-sm text-muted-foreground">Opening the admin…</p>
         </main>
       ) : state === 'signedOut' ? (
@@ -134,7 +134,7 @@ function Dashboard({ email, onSignOut }: { email: string; onSignOut: () => void 
   const nav = (
     <nav aria-label="Admin sections" className="flex h-full flex-col bg-primary text-white">
       <div className="flex h-16 shrink-0 items-center justify-between px-5">
-        <Wordmark className="text-white [&_span]:text-[1.25rem]" />
+        <Wordmark onDark className="text-white" />
         <button type="button" className="rounded-lg p-2 text-white/80 hover:bg-white/10 md:hidden" onClick={() => setMenuOpen(false)} aria-label="Close menu"><X className="size-5" /></button>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-6 [scrollbar-color:rgb(255_255_255/0.25)_transparent]">
@@ -204,7 +204,7 @@ function Dashboard({ email, onSignOut }: { email: string; onSignOut: () => void 
         <header className="sticky top-0 z-30 border-b border-line bg-background/90 backdrop-blur">
           <div className="flex h-16 items-center gap-3 px-4 md:px-8">
             <button type="button" className="-ml-1 rounded-lg p-2 hover:bg-secondary md:hidden" onClick={() => setMenuOpen(true)} aria-label="Open menu" aria-expanded={menuOpen}><Menu className="size-5" /></button>
-            <LogoMark className="size-8 text-primary md:hidden" />
+            <LogoMark className="h-8 md:hidden" />
             <p className="hidden min-w-0 items-center gap-1.5 text-sm text-muted-foreground sm:flex">
               {group && <><span className="truncate">{group}</span><ChevronRight className="size-3.5 shrink-0" aria-hidden /></>}
               <span className="truncate font-medium text-ink">{crumb}</span>
@@ -227,7 +227,7 @@ function Dashboard({ email, onSignOut }: { email: string; onSignOut: () => void 
             <div className={view.kind === 'analytics' ? 'max-w-5xl' : 'max-w-4xl'}>
               <div className="flex flex-wrap items-start gap-x-6 gap-y-3">
                 <div className="min-w-0 flex-1">
-                  <h1 className="font-serif text-3xl md:text-4xl">{crumb}</h1>
+                  <h1 className="font-display text-3xl md:text-4xl">{crumb}</h1>
                   <p className="mt-2 max-w-2xl text-muted-foreground">{about}</p>
                 </div>
                 {section && (
@@ -263,10 +263,10 @@ function AuthLayout({ children }: { children: ReactNode }) {
       <aside className="relative isolate flex min-h-56 flex-col justify-between overflow-hidden bg-primary p-6 text-white sm:p-10 lg:min-h-svh lg:p-12">
         <img src={img.src} srcSet={img.srcSet} sizes="(min-width: 1024px) 52vw, 100vw" alt="" className="absolute inset-0 -z-10 size-full object-cover" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-primary via-primary/75 to-primary/20" />
-        <Wordmark className="text-white" />
+        <Wordmark onDark className="text-white" />
         <div className="mt-10 max-w-md">
           <p className="text-sm font-semibold tracking-[0.14em] text-accent-soft uppercase">Admin area</p>
-          <p className="mt-3 font-serif text-3xl leading-tight sm:text-4xl lg:text-[2.75rem]">Keep your story current, from one place.</p>
+          <p className="mt-3 font-display text-3xl leading-tight sm:text-4xl lg:text-[2.75rem]">Keep your story current, from one place.</p>
           <ul className="mt-8 hidden space-y-4 text-white/90 lg:block">
             {[
               [FilePenLine, 'Edit every page', 'Update text, photos, programs and contact details.'],
@@ -296,7 +296,7 @@ function Notice({ icon: Icon, title, children }: { icon: typeof Inbox; title: st
   return (
     <AuthLayout>
       <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-secondary text-primary"><Icon className="size-6" aria-hidden /></span>
-      <h1 className="mt-5 font-serif text-3xl">{title}</h1>
+      <h1 className="mt-5 font-display text-3xl">{title}</h1>
       {children && <div className="mt-3 text-muted-foreground">{children}</div>}
     </AuthLayout>
   )
@@ -368,7 +368,7 @@ function SignIn() {
     return (
       <AuthLayout>
         <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary"><Mail className="size-6" aria-hidden /></span>
-        <h1 className="mt-5 font-serif text-3xl">Check your inbox</h1>
+        <h1 className="mt-5 font-display text-3xl">Check your inbox</h1>
         <p className="mt-3 text-muted-foreground">If <strong className="text-ink">{email.trim()}</strong> belongs to an admin, we’ve sent a link to choose a new password. It can take a minute to arrive, so check your spam folder too.</p>
         <Button variant="outline" className="mt-8 w-full" onClick={() => setMode('signIn')}>Back to sign in</Button>
       </AuthLayout>
@@ -379,7 +379,7 @@ function SignIn() {
   return (
     <AuthLayout>
       <form onSubmit={submit} aria-labelledby="signin-title">
-        <h1 id="signin-title" className="font-serif text-[2.1rem] leading-tight">{reset ? 'Reset your password' : 'Welcome back'}</h1>
+        <h1 id="signin-title" className="font-display text-[2.1rem] leading-tight">{reset ? 'Reset your password' : 'Welcome back'}</h1>
         <p className="mt-2 text-muted-foreground">{reset ? 'Enter your admin email and we’ll send you a link to choose a new password.' : 'Sign in to manage the WorldSolution website.'}</p>
 
         <label htmlFor="admin-email" className="mt-8 block text-sm font-semibold">Email</label>
@@ -447,7 +447,7 @@ function SetPassword({ email, onDone }: { email?: string; onDone: () => void }) 
   return (
     <AuthLayout>
       <form onSubmit={submit} aria-labelledby="setpw-title">
-        <h1 id="setpw-title" className="font-serif text-[2.1rem] leading-tight">Choose a password</h1>
+        <h1 id="setpw-title" className="font-display text-[2.1rem] leading-tight">Choose a password</h1>
         <p className="mt-2 text-muted-foreground">{email ? <>For <strong className="text-ink">{email}</strong>. </> : null}You’ll use it to sign in to the admin.</p>
 
         <label htmlFor="new-password" className="mt-8 block text-sm font-semibold">New password</label>

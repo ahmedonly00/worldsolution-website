@@ -148,7 +148,7 @@ export const defaults = {
     },
     {
       slug: 'youth-empowerment',
-      color: 'amber',
+      color: 'navy',
       symbol: 'Wrench',
       name: 'Youth Empowerment',
       shortName: 'Youth Empowerment',

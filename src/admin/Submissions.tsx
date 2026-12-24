@@ -197,7 +197,7 @@ export function Submissions({ table, onRead }: { table: SubmissionTable; onRead?
           {open && (
             <>
               <SheetHeader className="border-b border-line">
-                <SheetTitle className="pr-8 font-serif text-2xl">{who(open)}</SheetTitle>
+                <SheetTitle className="pr-8 font-display text-2xl">{who(open)}</SheetTitle>
                 <SheetDescription>
                   {cfg.label} · received {new Date(open.created_at).toLocaleString(undefined, { dateStyle: 'long', timeStyle: 'short' })}
                 </SheetDescription>

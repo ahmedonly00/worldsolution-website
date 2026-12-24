@@ -106,7 +106,7 @@ function PublishDialog({ status, onDone }: { status: PublishStatus; onDone: () =
         <div className="flex items-start gap-4 border-b border-line p-6">
           <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent/20 text-[#8a5a10]"><Globe className="size-5" aria-hidden /></span>
           <div className="min-w-0 flex-1">
-            <Dialog.Title className="font-serif text-2xl">{status.error ? 'Publish' : n ? 'Publish to the live website?' : 'Nothing new to publish'}</Dialog.Title>
+            <Dialog.Title className="font-display text-2xl">{status.error ? 'Publish' : n ? 'Publish to the live website?' : 'Nothing new to publish'}</Dialog.Title>
             <Dialog.Description className="mt-1 text-muted-foreground">
               {status.error
                 ? 'The list of changes couldn’t be loaded.'

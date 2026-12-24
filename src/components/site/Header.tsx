@@ -46,7 +46,7 @@ export function Header() {
     >
       <div className="container-page flex h-[4.5rem] items-center justify-between gap-2 sm:gap-4 lg:h-20">
         <Link to="/" className={cn('rounded-lg', solid ? 'text-primary' : 'text-white')} aria-label="WorldSolution home">
-          <Wordmark />
+          <Wordmark onDark={!solid} />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex xl:gap-1">
@@ -147,7 +147,7 @@ function MobileLink({ to, label }: { to: string; label: string }) {
           to={to}
           end
           className={({ isActive }) =>
-            cn('flex min-h-16 items-center font-serif text-2xl font-semibold', isActive && 'text-primary')
+            cn('flex min-h-16 items-center font-display text-2xl font-semibold', isActive && 'text-primary')
           }
         >
           {label}

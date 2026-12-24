@@ -36,15 +36,15 @@ export default function About() {
         <h2 id="mv-title" className="sr-only">Mission and vision</h2>
         <div className="container-page grid gap-5 md:grid-cols-2">
           {[
-            { label: c.missionLabel, text: site.mission, icon: Target, tint: 'bg-[#e4eee7] text-primary' },
-            { label: c.visionLabel, text: site.vision, icon: Eye, tint: 'bg-[#fbf0dc] text-[#8a5a10]' },
+            { label: c.missionLabel, text: site.mission, icon: Target, tint: 'bg-[#e6edf7] text-primary' },
+            { label: c.visionLabel, text: site.vision, icon: Eye, tint: 'bg-[#e8f5e3] text-[#17691a]' },
           ].map((b, i) => (
             <Reveal key={b.label} delay={i * 0.1} className="card h-full p-8 md:p-12">
               <span className={`inline-flex size-14 items-center justify-center rounded-2xl ${b.tint}`}>
                 <b.icon className="size-7" aria-hidden />
               </span>
               <h3 className="eyebrow mt-6 font-sans text-primary">{b.label}</h3>
-              <p className="mt-4 font-serif text-[clamp(1.4rem,1.15rem+1vw,2rem)] leading-snug font-medium">{b.text}</p>
+              <p className="mt-4 font-display text-[clamp(1.4rem,1.15rem+1vw,2rem)] leading-snug font-medium">{b.text}</p>
             </Reveal>
           ))}
         </div>
@@ -104,7 +104,7 @@ export default function About() {
           <Reveal delay={0.1}>
             <h2 id="commit-title">{c.commitmentTitle}</h2>
             <p className="mt-5 text-lg text-muted-foreground">{c.commitmentText}</p>
-            <p className="mt-6 font-serif text-xl text-primary">{site.taglineLong}</p>
+            <p className="mt-6 font-display text-xl text-primary">{site.taglineLong}</p>
           </Reveal>
         </div>
       </section>
@@ -121,7 +121,7 @@ export default function About() {
                   <img src={m.photo.src} alt="" width={80} height={80} loading="lazy" className="size-20 shrink-0 rounded-full object-cover" />
                 )}
                 <div>
-                  <p className="font-serif text-xl font-semibold">{m.name}</p>
+                  <p className="font-display text-xl font-semibold">{m.name}</p>
                   <p className="text-muted-foreground">{m.role}</p>
                 </div>
               </li>
