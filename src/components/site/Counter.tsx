@@ -34,9 +34,9 @@ export function Counter({ value, label, suffix = '', icon: Icon }: { value: numb
         </span>
       )}
       <p className="font-display text-5xl font-semibold tracking-tight md:text-6xl" aria-hidden={value !== null}>
-        {value === null ? <span className="text-white/80">[00]</span> : shown.toLocaleString() + suffix}
+        {value === null ? <span className="text-white/80">[00]</span> : shown.toLocaleString('en-US') + suffix}
       </p>
-      {value !== null && <span className="sr-only">{value.toLocaleString() + suffix}</span>}
+      {value !== null && <span className="sr-only">{value.toLocaleString('en-US') + suffix}</span>}
       <p className="mt-3 text-base text-white">{label}</p>
     </div>
   )

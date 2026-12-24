@@ -8,6 +8,6 @@ export const content: Content = merge(defaults, saved)
 export const confirmedGifts = content.donations.gifts.filter((g) => g.amount !== null)
 
 /** "[$__]" until a real amount is set. */
-export const money = (amount: number | null) => (amount === null ? '[$__]' : `${content.donations.currency}${amount.toLocaleString()}`)
+export const money = (amount: number | null) => (amount === null ? '[$__]' : `${content.donations.currency}${amount.toLocaleString('en-US')}`)
 
 export { safeHref } from './merge'
