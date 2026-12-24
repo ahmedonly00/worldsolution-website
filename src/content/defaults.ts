@@ -108,7 +108,7 @@ export const defaults = {
       { label: 'People reached', value: 3000 as number | null, suffix: '+' },
     ],
     missionTitle: 'Our mission',
-    missionImage: images.community,
+    missionImage: images.missionDistribution,
     storyImage: images.waterCarry,
     // WorldSolution's own commitment (from its profile), not a participant's words: swap in a real story, with consent, once there is one.
     storyQuote: 'We believe meaningful development happens when communities are not only supported during difficult times but also empowered to shape their own futures.',
@@ -127,7 +127,7 @@ export const defaults = {
       shortName: 'Humanitarian Relief',
       cardLine: 'Timely, dignified assistance when crisis strikes.',
       subtitle: 'Responding to immediate needs with dignity.',
-      image: images.relief,
+      image: images.reliefDistribution,
       vision: '',
       mission:
         'We provide timely assistance to vulnerable populations affected by poverty, emergencies, displacement and other humanitarian challenges — creating pathways toward recovery, resilience and independence.',
@@ -180,7 +180,7 @@ export const defaults = {
       shortName: 'Agriculture & Poultry',
       cardLine: 'Smart farming and poultry keeping as pathways out of poverty.',
       subtitle: 'Empowering Youth and Vulnerable Families Through Smart Farming and Poultry Keeping.',
-      image: images.farm,
+      image: images.agriCalf,
       vision:
         'Empowered, self-reliant communities where young people and disadvantaged families overcome poverty through sustainable agriculture and poultry keeping.',
       mission:
@@ -199,7 +199,7 @@ export const defaults = {
         'By investing in sustainable farming and poultry keeping, communities can increase productivity, develop small businesses, create employment and build long-term economic independence — transforming natural resources into opportunities for prosperity.',
       belief: 'Agriculture and poultry are more than food — they are pathways to economic empowerment, jobs and sustainable livelihoods.',
       impact: impact('Farmers trained', 'Households food-secure', 'Poultry farms supported', 'Small businesses started'),
-      gallery: [images.agriPoultry, images.agriLivestock, images.agriEarthworks],
+      gallery: [images.agriPoultry, images.agriEarthworks],
     },
     {
       slug: 'health-community-care',
