@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { content } from '@/content'
 import { site } from '@/content/site'
-import { ContactValue, whatsappHref } from '@/components/site/ContactValue'
+import { ContactValue, Hours, whatsappHref } from '@/components/site/ContactValue'
 import { Field, inputClass } from '@/components/site/Field'
 import { Reveal } from '@/components/site/Reveal'
 import { Seo } from '@/components/site/Seo'
@@ -17,13 +17,13 @@ import { contactSchema, type ContactValues } from '@/lib/schemas'
 import { submitForm } from '@/lib/submit'
 
 const info = [
-  { label: 'Email', value: <ContactValue kind="email" value={site.email} />, icon: Mail, wide: true },
-  { label: 'Phone', value: <ContactValue kind="phone" value={site.phone} />, icon: Phone, wide: true },
+  { label: 'Email', value: <ContactValue kind="email" value={site.email} />, icon: Mail },
+  { label: 'Phone', value: <ContactValue kind="phone" value={site.phone} />, icon: Phone },
   ...(whatsappHref(site.whatsapp)
-    ? [{ label: 'WhatsApp', value: <a href={whatsappHref(site.whatsapp)} target="_blank" rel="noopener noreferrer" className="underline decoration-accent/60 decoration-2 underline-offset-4 hover:decoration-accent">{site.whatsapp}</a>, icon: MessageCircle, wide: true }]
+    ? [{ label: 'WhatsApp', value: <a href={whatsappHref(site.whatsapp)} target="_blank" rel="noopener noreferrer" className="underline decoration-accent/60 decoration-2 underline-offset-4 hover:decoration-accent">{site.whatsapp}</a>, icon: MessageCircle }]
     : []),
   { label: 'Address', value: site.address, icon: MapPin },
-  { label: 'Office hours', value: site.hours, icon: Clock },
+  { label: 'Office hours', value: <Hours value={site.hours} />, icon: Clock },
 ]
 
 const c = content.contact
@@ -50,12 +50,17 @@ export default function Contact() {
         <div className="container-page grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
           <Reveal>
             <h2>{c.detailsTitle}</h2>
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+            {/* One card, one row per detail: reads the same on every screen width */}
+            <ul className="card mt-8 divide-y divide-line px-5 sm:px-7">
               {info.map((i) => (
-                <li key={i.label} className={`card p-6 ${'wide' in i ? 'sm:col-span-2' : ''}`}>
-                  <i.icon className="size-6 text-primary" aria-hidden />
-                  <h3 className="mt-4 font-sans text-sm font-semibold tracking-wide text-muted-foreground uppercase">{i.label}</h3>
-                  <p className="mt-1 break-words">{i.value}</p>
+                <li key={i.label} className="flex gap-4 py-5">
+                  <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                    <i.icon className="size-5" aria-hidden />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="font-sans text-sm font-semibold tracking-wide text-muted-foreground uppercase">{i.label}</h3>
+                    <div className="mt-1 text-lg break-words">{i.value}</div>
+                  </div>
                 </li>
               ))}
             </ul>

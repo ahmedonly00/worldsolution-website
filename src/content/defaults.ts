@@ -402,7 +402,7 @@ export const defaults = {
       },
       {
         title: 'Other services on this site',
-        text: 'Some photos load from Unsplash, and the map on the Contact page is provided by Google Maps. When those load, your browser connects to those companies, which have their own privacy policies. Form answers and statistics are stored in our database, hosted by Supabase.',
+        text: 'The map on the Contact page is provided by Google Maps. When it loads, your browser connects to Google, which has its own privacy policy. Form answers and statistics are stored in our database, hosted by Supabase.',
       },
       {
         title: 'Your choices',
