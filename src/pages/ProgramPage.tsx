@@ -54,16 +54,15 @@ export default function ProgramPage() {
       <section className="section bg-secondary" aria-labelledby="whatwedo-title">
         <div className="container-page">
           <SectionHeading id="whatwedo-title" title={p.whatWeDoTitle} />
-          <ul className={cn('mt-10 grid md:mt-12 gap-5 sm:grid-cols-2 sm:max-lg:[&>li:last-child:nth-child(odd)]:col-span-2 lg:grid-cols-6 lg:[&>li]:col-span-2', p.activities.length === 5 && 'lg:[&>li:nth-child(n+4)]:col-span-3')}>
-            {p.activities.map((a, i) => (
-              <li key={a.title}>
-                <Reveal delay={i * 0.05} className="card h-full p-7">
-                  <span className={cn('inline-flex size-12 items-center justify-center rounded-2xl', p.theme.icon)}>
-                    <a.icon className="size-6" aria-hidden />
-                  </span>
-                  <h3 className="mt-5 text-xl">{a.title}</h3>
-                  <p className="mt-2 text-base text-muted-foreground">{a.text}</p>
-                </Reveal>
+          {/* A plain list rather than icon cards: the site already leans on card grids elsewhere */}
+          <ul className="mt-10 grid gap-x-10 gap-y-8 md:mt-12 sm:grid-cols-2 lg:grid-cols-3">
+            {p.activities.map((a) => (
+              <li key={a.title} className="flex gap-4 border-t border-ink/15 pt-5">
+                <a.icon className="mt-1 size-6 shrink-0 text-ink/70" aria-hidden />
+                <div>
+                  <h3 className="text-xl">{a.title}</h3>
+                  <p className="mt-1.5 text-base text-muted-foreground">{a.text}</p>
+                </div>
               </li>
             ))}
           </ul>

@@ -3,14 +3,14 @@ import { Link } from 'react-router-dom'
 import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { toast } from 'sonner'
-import { Clock, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react'
+import { Clock, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { content, safeHref } from '@/content'
 import { icon } from '@/content/icons'
 import { site } from '@/content/site'
-import { ContactValue, phoneNumbers, telHref } from '@/components/site/ContactValue'
+import { ContactValue, phoneNumbers, telHref, whatsappHref } from '@/components/site/ContactValue'
 import { Field, inputClass, SelectWrap } from '@/components/site/Field'
 import { Reveal } from '@/components/site/Reveal'
 import { SectionHeading } from '@/components/site/Section'
@@ -23,6 +23,8 @@ const c = content.getSupport
 
 // The Call button dials the first number.
 const firstNumber = phoneNumbers(site.phone)[0]
+// WhatsApp is how many people in Somalia prefer to get in touch; hidden when no number is set.
+const whatsapp = whatsappHref(site.whatsapp)
 
 export default function GetSupport() {
   const form = useForm<SupportValues>({
@@ -37,7 +39,7 @@ export default function GetSupport() {
       toast.success('Thank you. We have received your request and will contact you soon.')
       form.reset()
     } catch {
-      toast.error(`Sorry, we could not send your request. Please try again, or call us on ${site.phone}.`)
+      toast.error(`Sorry, we could not send your request. Please try again${firstNumber ? `, or call us on ${firstNumber}` : ''}.`)
     }
   })
 
@@ -62,6 +64,11 @@ export default function GetSupport() {
         {firstNumber && (
           <Button asChild size="lg" variant="light">
             <a href={telHref(firstNumber)}><Phone aria-hidden /> Call us</a>
+          </Button>
+        )}
+        {whatsapp && (
+          <Button asChild size="lg" variant="light">
+            <a href={whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden /> WhatsApp us</a>
           </Button>
         )}
       </PageHero>
@@ -111,13 +118,16 @@ export default function GetSupport() {
               </li>
             ))}
           </ol>
-          <div className="card mt-8 flex gap-5 p-7">
-            <ShieldCheck className="size-8 shrink-0 text-primary" aria-hidden />
-            <div>
-              <h3 className="text-2xl">{c.eligibilityTitle}</h3>
-              <p className="mt-2 whitespace-pre-line text-muted-foreground">{c.eligibilityText}</p>
+          {/* Shown once WorldSolution has written its eligibility rules in the admin */}
+          {c.eligibilityText.trim() && (
+            <div className="card mt-8 flex gap-5 p-7">
+              <ShieldCheck className="size-8 shrink-0 text-primary" aria-hidden />
+              <div>
+                <h3 className="text-2xl">{c.eligibilityTitle}</h3>
+                <p className="mt-2 whitespace-pre-line text-muted-foreground">{c.eligibilityText}</p>
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </section>
 
@@ -127,7 +137,7 @@ export default function GetSupport() {
             <h2 id="request-title">{c.requestTitle}</h2>
             <p className="mt-4 text-muted-foreground">{c.requestIntro}</p>
             <form onSubmit={onSubmit} noValidate className="card mt-8 space-y-6 p-6 md:p-10" aria-labelledby="request-title">
-              <Field large id="s-name" label="Your name" error={errors.name?.message}>
+              <Field large id="s-name" label="Your name" hint="A first name or nickname is fine." error={errors.name?.message}>
                 <Input autoComplete="name" className={`${inputClass} min-h-14 text-lg`} {...form.register('name')} />
               </Field>
               <Field large id="s-contact" label="Phone number or email" hint="So we can reach you." error={errors.contact?.message}>
@@ -162,6 +172,7 @@ export default function GetSupport() {
             <h2>{c.otherWaysTitle}</h2>
             <ul className="mt-8 space-y-6">
               <ContactLine icon={Phone} label="Call" value={<ContactValue kind="phone" value={site.phone} />} />
+              {whatsapp && <ContactLine icon={MessageCircle} label="WhatsApp" value={<a href={whatsapp} target="_blank" rel="noopener noreferrer" className="underline decoration-accent/60 decoration-2 underline-offset-4 hover:decoration-accent">{site.whatsapp}</a>} />}
               <ContactLine icon={Mail} label="Email" value={<ContactValue kind="email" value={site.email} />} />
               <ContactLine icon={MapPin} label="Visit" value={site.address} />
               <ContactLine icon={Clock} label="Opening hours" value={site.hours} />

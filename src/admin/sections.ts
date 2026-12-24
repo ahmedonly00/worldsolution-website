@@ -1,4 +1,4 @@
-import { FileQuestion, HandCoins, HandHeart, Handshake, House, Info, Layers, LayoutTemplate, LifeBuoy, Mail, MessageSquare, Newspaper, Settings2, Sparkles, Users, type LucideIcon } from 'lucide-react'
+import { FileQuestion, HandCoins, HandHeart, Handshake, House, Info, Layers, LayoutTemplate, LifeBuoy, Mail, MessageSquare, Newspaper, Settings2, ShieldCheck, Sparkles, Users, type LucideIcon } from 'lucide-react'
 import type { ContentKey } from '@/content/defaults'
 import { programs } from '@/content/programs'
 
@@ -17,6 +17,7 @@ export const sections: SectionMeta[] = [
   { key: 'getSupport', label: 'Get Support page', icon: LifeBuoy, path: '/get-support', about: 'How people in need can ask for help.' },
   { key: 'contact', label: 'Contact page', icon: Mail, path: '/contact', about: 'Contact page headings, form text and map.' },
   { key: 'shared', label: 'Principles & partners', icon: Sparkles, path: '/about', about: 'Principles, audiences and partner logos used on several pages.' },
+  { key: 'privacy', label: 'Privacy policy', icon: ShieldCheck, path: '/privacy', about: 'What the site collects and how people can ask you to delete it.' },
   { key: 'notFound', label: '“Page not found” page', icon: FileQuestion, path: '/this-page-does-not-exist', about: 'What visitors see when a link is broken.' },
 ]
 

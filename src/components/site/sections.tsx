@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import type { Img } from '@/content/images'
 import type { Program } from '@/content/programs'
 import { content, safeHref } from '@/content'
-import { audiences, principles, SAMPLE_STORY_LABEL } from '@/content/site'
+import { audiences, principles } from '@/content/site'
 import { cn } from '@/lib/utils'
 import { Counter } from './Counter'
 import { Photo } from './Photo'
@@ -117,9 +117,9 @@ export function WhoWeServe({ className }: { className?: string }) {
           intro={content.shared.whoWeServeIntro}
         />
         <Reveal>
-          <ul className="flex flex-wrap gap-3">
+          <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {audiences.map((a) => (
-              <li key={a.label} className="inline-flex min-h-14 items-center gap-3 rounded-full border border-line bg-surface py-2 pr-6 pl-2 text-base font-medium shadow-[var(--shadow-soft)]">
+              <li key={a.label} className="flex min-h-14 items-center gap-3 rounded-full border border-line bg-surface py-2 pr-6 pl-2 text-base font-medium shadow-[var(--shadow-soft)]">
                 <span className="inline-flex size-10 items-center justify-center rounded-full bg-[#fbf0dc] text-[#8a5a10]">
                   <a.icon className="size-5" aria-hidden />
                 </span>
@@ -143,7 +143,7 @@ export function ProgramCard({ program, large, fill, headingLevel = 3 }: { progra
         img={program.image}
         zoom
         sizes={large ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 768px) 33vw, 100vw'}
-        className={cn('aspect-[16/10]', (large || fill) && 'lg:aspect-auto lg:min-h-48 lg:flex-1')}
+        className={cn('aspect-[16/10]', large && 'lg:aspect-[16/7]', fill && 'lg:aspect-auto lg:min-h-48 lg:flex-1')}
       />
       <div className="relative flex flex-1 flex-col p-6 pt-10 md:p-7 md:pt-11">
         <span className={cn('absolute -top-7 left-6 inline-flex size-14 items-center justify-center rounded-full ring-4 ring-surface md:left-7', program.theme.tag)}>
@@ -182,6 +182,9 @@ export function ImpactBand({
   id?: string
   intro?: string
 }) {
+  // Figures not confirmed yet (empty in the admin) are left out; with none, the band is hidden.
+  const shown = items.map((it, i) => ({ ...it, icon: icons?.[i] })).filter((it) => it.value !== null)
+  if (!shown.length) return null
   return (
     <section className={cn('py-20 text-white md:py-24', className)} aria-labelledby={id}>
       <div className="container-page">
@@ -189,9 +192,9 @@ export function ImpactBand({
           <h2 id={id} className="text-white">{title}</h2>
           {intro && <p className="mt-5 text-lg text-white/85">{intro}</p>}
         </Reveal>
-        <div className={cn('mt-10 grid md:mt-12 gap-10 sm:grid-cols-2', items.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4')}>
-          {items.map((it, i) => (
-            <Counter key={i} value={it.value} label={it.label} suffix={it.suffix} icon={icons?.[i]} />
+        <div className={cn('mt-10 grid md:mt-12 gap-10 sm:grid-cols-2', shown.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4')}>
+          {shown.map((it, i) => (
+            <Counter key={i} value={it.value} label={it.label} suffix={it.suffix} icon={it.icon} />
           ))}
         </div>
         {content.shared.impactNote && <p className="mt-12 text-sm text-white">{content.shared.impactNote}</p>}
@@ -231,23 +234,24 @@ export function CtaBand({
 
 /* ---------- Story spotlight ---------- */
 
+/** Hidden while the story is marked as a sample or has no quote: only real stories shared with consent are shown. */
 export function StorySpotlight({ img, quote, attribution, isSample }: { img: Img; quote: string; attribution: string; isSample: boolean }) {
+  if (isSample || !quote.trim()) return null
   return (
     <section className="section" aria-labelledby="story-title">
       <div className="container-page">
         <h2 id="story-title" className="sr-only">Story spotlight</h2>
         <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-0">
-          <Reveal>
+          <Reveal animate>
             <Photo img={img} className="aspect-[4/3] rounded-[1.5rem] lg:aspect-[4/5]" />
           </Reveal>
-          <Reveal delay={0.1} className="lg:-ml-32 lg:self-end lg:mb-16">
+          <Reveal animate delay={0.1} className="lg:-ml-32 lg:self-end lg:mb-16">
             <figure className="card relative p-8 md:p-12">
               <Quote className="size-10 text-accent" aria-hidden />
               <blockquote className="mt-4 font-serif text-[clamp(1.5rem,1.2rem+1.2vw,2.25rem)] leading-snug font-medium text-ink">
                 “{quote}”
               </blockquote>
-              <figcaption className="mt-6 font-semibold text-primary">{attribution}</figcaption>
-              {isSample && <p className="mt-6 inline-block rounded-full bg-secondary px-3 py-1 text-xs font-medium text-muted-foreground">{SAMPLE_STORY_LABEL}</p>}
+              {attribution && <figcaption className="mt-6 font-semibold text-primary">{attribution}</figcaption>}
             </figure>
           </Reveal>
         </div>
@@ -259,13 +263,16 @@ export function StorySpotlight({ img, quote, attribution, isSample }: { img: Img
 /* ---------- Partners ---------- */
 
 export function Partners() {
+  // Only partners with a name or logo are shown; with none, the section is hidden.
+  const partners = content.shared.partners.filter((p) => p.name.trim() || p.logo?.src)
+  if (!partners.length) return null
   return (
     <section className="section pt-0" aria-labelledby="partners-title">
       <div className="container-page">
         <SectionHeading id="partners-title" title={content.shared.partnersTitle} />
         <ul className="mt-10 grid md:mt-12 grid-cols-3 gap-3 sm:gap-4 lg:grid-cols-6">
-          {content.shared.partners.map((p, i) => {
-            const logo = p.logo?.src ? <img src={p.logo.src} alt={p.name || p.logo.alt} loading="lazy" className="max-h-full max-w-full object-contain" /> : <span>{p.name || '[Partner logo]'}</span>
+          {partners.map((p, i) => {
+            const logo = p.logo?.src ? <img src={p.logo.src} alt={p.name || p.logo.alt} loading="lazy" className="max-h-full max-w-full object-contain" /> : <span>{p.name}</span>
             const href = safeHref(p.url)
             return (
               <li key={i} className="flex aspect-[3/2] items-center justify-center rounded-2xl border border-line bg-surface p-4 text-center text-xs text-muted-foreground sm:text-sm">

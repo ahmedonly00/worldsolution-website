@@ -11,5 +11,3 @@ const withIcon = <T extends { icon: string }>(x: T) => ({ ...x, icon: icon(x.ico
 export const principles = content.shared.principles.map(withIcon)
 export const audiences = content.shared.audiences.map(withIcon)
 export const approaches = content.shared.approaches.map(withIcon)
-
-export const SAMPLE_STORY_LABEL = 'Sample story — replace with a real story shared with consent.'

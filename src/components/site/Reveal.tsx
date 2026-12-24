@@ -17,13 +17,16 @@ const getObserver = () =>
  * Fade-up on scroll. Content is visible in prerendered HTML; it is only hidden once
  * index.html's inline script adds `reveal-on` (JS available, motion allowed). See index.css.
  */
-export function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
+// Motion is opt-in (`animate`): fading every block in reads as a template, so only a few places use it. `delay` applies only then.
+export function Reveal({ children, delay = 0, className, animate }: { children: ReactNode; delay?: number; className?: string; animate?: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
+    if (!animate) return
     const el = ref.current!
     getObserver().observe(el)
     return () => getObserver().unobserve(el)
-  }, [])
+  }, [animate])
+  if (!animate) return <div className={className}>{children}</div>
   return (
     <div ref={ref} data-reveal className={className} style={delay ? ({ '--reveal-delay': `${delay}s` } as CSSProperties) : undefined}>
       {children}
