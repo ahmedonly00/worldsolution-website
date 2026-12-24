@@ -38,7 +38,7 @@ export function ContactValue({ kind, value }: { kind: 'email' | 'phone'; value: 
 
 /** Office hours: "Days, times" shows the days on one line and keeps the time range together on the next. */
 export function Hours({ value }: { value: string }) {
-  const i = value.indexOf(', ')
+  const i = value.lastIndexOf(', ') // last comma: "Mon, Wed, Fri, 9 am – 5 pm" keeps only the time unbroken
   if (i < 0) return <>{value}</>
   return (
     <>
