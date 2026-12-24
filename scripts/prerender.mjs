@@ -1,5 +1,6 @@
 // Build step: writes static HTML for every route into dist/ (run after the client + SSR builds).
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { existsSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import path from 'node:path'
 
@@ -15,6 +16,9 @@ async function write(url, ...files) {
   const head = (html.match(HEAD_RUN)?.[0] ?? '').replace(/<(link|meta|title)\b/g, '<$1 data-ssr')
   const body = html.slice(head.replace(/ data-ssr/g, '').length)
   if (!head.includes('<title')) throw new Error(`No <title> rendered for ${url}`)
+  // A self-hosted share image must exist (e.g. a new photo without its -share.jpg), or WhatsApp previews lose the photo.
+  const ownImage = head.match(/og:image" content="https:\/\/www\.worldsolution\.org(\/[^"]+)"/)?.[1]
+  if (ownImage && !existsSync(path.join(dist, ownImage))) throw new Error(`Share image ${ownImage} for ${url} is missing: run scripts/optimize-images.mjs`)
   const page = template.replace('</head>', `${head}\n  </head>`).replace('<div id="root"></div>', `<div id="root" data-path="${url}">${body}</div>`)
   for (const file of files) {
     const out = path.join(dist, file)

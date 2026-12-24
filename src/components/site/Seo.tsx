@@ -9,7 +9,7 @@ export function Seo({ title, description, path, image = '/images/youth-mechanics
   // WhatsApp shows no WebP/AVIF previews: our own photos have a JPG made by scripts/optimize-images.mjs,
   // Unsplash is asked for a 1200x630 JPG (auto=format would serve AVIF), admin uploads (WebP) use the default JPG.
   const jpg = image.startsWith('https://images.unsplash.com/')
-    ? image.split('?')[0] + '?fm=jpg&fit=crop&crop=faces,center&w=1200&h=630&q=70'
+    ? image.split('?')[0] + '?fm=jpg&fit=crop&crop=faces&w=1200&h=630&q=70'
     : image.replace(/-1600\.webp$/, '-share.jpg')
   const shareImage = /\.webp$/i.test(jpg) ? site.url + '/images/youth-mechanics-share.jpg' : jpg.startsWith('http') ? jpg : site.url + jpg
   return (
