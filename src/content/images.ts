@@ -38,8 +38,6 @@ export const images = {
   water: stock('water', 'Children stand beside a concrete hand-pump well in a village of thatched round houses on a green hillside.'),
   // TODO: replace with WorldSolution photo (temporary Unsplash photo by Kayla K)
   waterCarry: { ...stock('water-carry', 'A smiling woman in a colourful wrap carries a blue water bucket on her head.'), position: 'center 18%' },
-  // CC0 public domain: AMISOM Photo / Tobin Jones, Mogadishu coast (commons.wikimedia.org, file 8778401357).
-  fishing: { ...local('fisheries-coast', 'Young Somali men fish from a rocky outcrop above the waves of the Indian Ocean near Mogadishu’s fish market.', 1600, 1065), position: '70% center' },
   classroom: { ...local('edu-girls-class', 'Girls in headscarves write in their exercise books at wooden desks during a literacy class.', 1080, 720), position: 'center 40%' },
   eduTeacherBoard: { ...local('edu-teacher-board', 'A teacher in a purple hijab points to Somali letters on a chalkboard headed “Af-Soomaali” in a classroom with corrugated-iron walls.', 1080, 720), position: '38% center' },
   eduTeacherWriting: local('edu-teacher-writing', 'A teacher in a purple hijab writes on a chalkboard during a Somali-language lesson.', 1080, 720),
