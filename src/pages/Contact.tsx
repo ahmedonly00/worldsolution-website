@@ -21,7 +21,7 @@ const info = [
   { label: 'Email', value: <ContactValue kind="email" value={site.email} />, icon: Mail },
   { label: 'Phone', value: <ContactValue kind="phone" value={site.phone} />, icon: Phone },
   ...(whatsappHref(site.whatsapp)
-    ? [{ label: 'WhatsApp', value: <a href={whatsappHref(site.whatsapp)} target="_blank" rel="noopener noreferrer" className="underline decoration-accent/60 decoration-2 underline-offset-4 hover:decoration-accent">{site.whatsapp}</a>, icon: MessageCircle }]
+    ? [{ label: 'WhatsApp', value: <a href={whatsappHref(site.whatsapp)} target="_blank" rel="noopener noreferrer" className="underline decoration-current/35 decoration-2 underline-offset-4 hover:decoration-current">{site.whatsapp}</a>, icon: MessageCircle }]
     : []),
   // With a map, address and hours live in the "Visit our office" card below; without one, they're listed here.
   ...(!site.mapLocation && site.address.trim() ? [{ label: 'Address', value: site.address, icon: MapPin }] : []),

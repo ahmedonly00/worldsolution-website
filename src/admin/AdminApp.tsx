@@ -266,7 +266,7 @@ function AuthLayout({ children }: { children: ReactNode }) {
         <Wordmark onDark className="text-white" />
         <div className="mt-10 max-w-md">
           <p className="text-sm font-semibold tracking-[0.14em] text-accent-soft uppercase">Admin area</p>
-          <p className="mt-3 font-display text-3xl leading-tight sm:text-4xl lg:text-[2.75rem]">Keep your story current, from one place.</p>
+          <p className="mt-3 font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-[2.75rem]">Keep your story current, from one place.</p>
           <ul className="mt-8 hidden space-y-4 text-white/90 lg:block">
             {[
               [FilePenLine, 'Edit every page', 'Update text, photos, programs and contact details.'],

@@ -44,7 +44,7 @@ export default function About() {
                 <b.icon className="size-7" aria-hidden />
               </span>
               <h3 className="eyebrow mt-6 font-sans text-primary">{b.label}</h3>
-              <p className="mt-4 font-display text-[clamp(1.4rem,1.15rem+1vw,2rem)] leading-snug font-medium">{b.text}</p>
+              <p className="mt-4 font-display text-[clamp(1.4rem,1.15rem+1vw,2rem)] leading-snug font-semibold tracking-tight">{b.text}</p>
             </Reveal>
           ))}
         </div>

@@ -172,7 +172,7 @@ export default function GetSupport() {
             <h2>{c.otherWaysTitle}</h2>
             <ul className="mt-8 space-y-6">
               <ContactLine icon={Phone} label="Call" value={<ContactValue kind="phone" value={site.phone} />} />
-              {whatsapp && <ContactLine icon={MessageCircle} label="WhatsApp" value={<a href={whatsapp} target="_blank" rel="noopener noreferrer" className="underline decoration-accent/60 decoration-2 underline-offset-4 hover:decoration-accent">{site.whatsapp}</a>} />}
+              {whatsapp && <ContactLine icon={MessageCircle} label="WhatsApp" value={<a href={whatsapp} target="_blank" rel="noopener noreferrer" className="underline decoration-current/35 decoration-2 underline-offset-4 hover:decoration-current">{site.whatsapp}</a>} />}
               <ContactLine icon={Mail} label="Email" value={<ContactValue kind="email" value={site.email} />} />
               <ContactLine icon={MapPin} label="Visit" value={site.address} />
               <ContactLine icon={Clock} label="Opening hours" value={<Hours value={site.hours} />} />
