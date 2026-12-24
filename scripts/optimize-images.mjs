@@ -11,7 +11,11 @@ const jobs = [
   [wa('18.09.27'), 'edu-teacher-writing', null, true],
   [wa('18.00.03'), 'agri-earthworks', { left: 0, top: 30, width: 1080, height: 720 }, true],
   [wa('18.00.02 (1)'), 'agri-poultry', null, true],
-  [wa('18.08.02'), 'agri-livestock', null, true],
+  [wa('18.08.02'), 'agri-livestock', null, true], // no longer in defaults, but admin-saved content still links to it
+  // Raghe's picks for main photos (Dec 2026); enlarged once with lanczos, which looks smoother than the browser stretching a small file.
+  ['agriculture page.jpeg', 'agri-calf-hero', { left: 0, top: 190, width: 810, height: 770 }, true, 1200],
+  ['Humanitarian page.jpeg', 'relief-distribution', null, true, 1600],
+  ['mission.jpeg', 'mission-distribution', null, true, 1600],
   [wa('18.46.42'), 'health-doctor-child', null, true, 900], // only 447 px: enlarged once here so browsers don't stretch it further
   // Not used: a selfie (18.00.02), and a low-resolution photo that looks like a news-agency image (19.44.12).
   // image-2 (maize) and image-3 (doctor) excluded until rights are confirmed.
