@@ -227,7 +227,7 @@ function Dashboard({ email, onSignOut }: { email: string; onSignOut: () => void 
             <div className={view.kind === 'analytics' ? 'max-w-5xl' : 'max-w-4xl'}>
               <div className="flex flex-wrap items-start gap-x-6 gap-y-3">
                 <div className="min-w-0 flex-1">
-                  <h1 className="font-serif text-3xl md:text-4xl">{crumb}</h1>
+                  <h1 className="font-display text-3xl md:text-4xl">{crumb}</h1>
                   <p className="mt-2 max-w-2xl text-muted-foreground">{about}</p>
                 </div>
                 {section && (
@@ -266,7 +266,7 @@ function AuthLayout({ children }: { children: ReactNode }) {
         <Wordmark onDark className="text-white" />
         <div className="mt-10 max-w-md">
           <p className="text-sm font-semibold tracking-[0.14em] text-accent-soft uppercase">Admin area</p>
-          <p className="mt-3 font-serif text-3xl leading-tight sm:text-4xl lg:text-[2.75rem]">Keep your story current, from one place.</p>
+          <p className="mt-3 font-display text-3xl leading-tight sm:text-4xl lg:text-[2.75rem]">Keep your story current, from one place.</p>
           <ul className="mt-8 hidden space-y-4 text-white/90 lg:block">
             {[
               [FilePenLine, 'Edit every page', 'Update text, photos, programs and contact details.'],
@@ -296,7 +296,7 @@ function Notice({ icon: Icon, title, children }: { icon: typeof Inbox; title: st
   return (
     <AuthLayout>
       <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-secondary text-primary"><Icon className="size-6" aria-hidden /></span>
-      <h1 className="mt-5 font-serif text-3xl">{title}</h1>
+      <h1 className="mt-5 font-display text-3xl">{title}</h1>
       {children && <div className="mt-3 text-muted-foreground">{children}</div>}
     </AuthLayout>
   )
@@ -368,7 +368,7 @@ function SignIn() {
     return (
       <AuthLayout>
         <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary"><Mail className="size-6" aria-hidden /></span>
-        <h1 className="mt-5 font-serif text-3xl">Check your inbox</h1>
+        <h1 className="mt-5 font-display text-3xl">Check your inbox</h1>
         <p className="mt-3 text-muted-foreground">If <strong className="text-ink">{email.trim()}</strong> belongs to an admin, we’ve sent a link to choose a new password. It can take a minute to arrive, so check your spam folder too.</p>
         <Button variant="outline" className="mt-8 w-full" onClick={() => setMode('signIn')}>Back to sign in</Button>
       </AuthLayout>
@@ -379,7 +379,7 @@ function SignIn() {
   return (
     <AuthLayout>
       <form onSubmit={submit} aria-labelledby="signin-title">
-        <h1 id="signin-title" className="font-serif text-[2.1rem] leading-tight">{reset ? 'Reset your password' : 'Welcome back'}</h1>
+        <h1 id="signin-title" className="font-display text-[2.1rem] leading-tight">{reset ? 'Reset your password' : 'Welcome back'}</h1>
         <p className="mt-2 text-muted-foreground">{reset ? 'Enter your admin email and we’ll send you a link to choose a new password.' : 'Sign in to manage the WorldSolution website.'}</p>
 
         <label htmlFor="admin-email" className="mt-8 block text-sm font-semibold">Email</label>
@@ -447,7 +447,7 @@ function SetPassword({ email, onDone }: { email?: string; onDone: () => void }) 
   return (
     <AuthLayout>
       <form onSubmit={submit} aria-labelledby="setpw-title">
-        <h1 id="setpw-title" className="font-serif text-[2.1rem] leading-tight">Choose a password</h1>
+        <h1 id="setpw-title" className="font-display text-[2.1rem] leading-tight">Choose a password</h1>
         <p className="mt-2 text-muted-foreground">{email ? <>For <strong className="text-ink">{email}</strong>. </> : null}You’ll use it to sign in to the admin.</p>
 
         <label htmlFor="new-password" className="mt-8 block text-sm font-semibold">New password</label>

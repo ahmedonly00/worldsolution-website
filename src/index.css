@@ -3,14 +3,6 @@
 
 /* Self-hosted variable fonts, Latin subset (preloaded in index.html). From @fontsource-variable. */
 @font-face {
-  font-family: "Fraunces";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 100 900;
-  src: url("/fonts/fraunces-latin.woff2") format("woff2-variations");
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-@font-face {
   font-family: "Inter";
   font-style: normal;
   font-display: swap;
@@ -28,20 +20,20 @@
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 
-/* Brand tokens */
+/* Brand tokens: navy, green and lime from WorldSolution's logo. */
 :root {
-  --primary: #14532d;
-  --accent: #e9a23b;
+  --primary: #012355; /* white text on this = 15:1 */
+  --accent: #8ddf06; /* lime: buttons with navy text (9.7:1), never text on light backgrounds */
   --terracotta: #c2553a;
   --terracotta-deep: #a8452e; /* white text on this = 5.9:1 */
-  --accent-soft: #f4c06a; /* amber text on green/charcoal = 5.3:1+ */
+  --accent-soft: #8ddf06; /* lime text on navy = 9.7:1 */
   --sky: #2e6f95;
-  --background: #fbf8f2;
+  --background: #f7f9fc;
   --surface: #ffffff;
-  --ink: #1c2526;
-  --muted: #5f6b6d;
-  --charcoal: #2b3335;
-  --line: #ebe3d4;
+  --ink: #0f1d33;
+  --muted: #55627a;
+  --charcoal: #1e2a3b;
+  --line: #e1e7ef;
   /* Measured from WorldSolution's logo: "World" navy, "Solution" green (4.8:1 on white), swoosh lime (text on dark only). */
   --brand-navy: #012355;
   --brand-green: #1f841e;
@@ -54,13 +46,13 @@
   --popover: var(--surface);
   --popover-foreground: var(--ink);
   --primary-foreground: #ffffff;
-  --secondary: #f3ede1;
+  --secondary: #eef2f7;
   --secondary-foreground: var(--ink);
   --muted-foreground: var(--muted);
   --accent-foreground: var(--ink);
   --destructive: #b42318;
   --border: var(--line);
-  --input: #d9cfbd;
+  --input: #cbd5e1;
   --ring: var(--primary);
   --radius: 1.25rem;
 }
@@ -102,12 +94,12 @@
   --radius-xl: 1.25rem;
   --radius-2xl: 1.5rem;
 
-  --font-serif: "Fraunces", Georgia, serif;
+  --font-display: "Montserrat", "Inter", system-ui, sans-serif;
   --font-logo: "Montserrat", "Inter", system-ui, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --shadow-soft: 0 1px 2px rgb(28 37 38 / 0.04), 0 8px 24px -8px rgb(28 37 38 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(28 37 38 / 0.05), 0 20px 40px -12px rgb(28 37 38 / 0.22);
+  --shadow-soft: 0 1px 2px rgb(1 35 85 / 0.04), 0 8px 24px -8px rgb(1 35 85 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(1 35 85 / 0.05), 0 20px 40px -12px rgb(1 35 85 / 0.22);
 }
 
 @layer base {
@@ -126,19 +118,19 @@
   h2,
   h3,
   h4 {
-    @apply font-serif text-ink;
-    font-weight: 650;
+    @apply font-display text-ink;
+    font-weight: 700;
     line-height: 1.1;
     letter-spacing: -0.015em;
     text-wrap: balance;
   }
-  /* Fraunces' optical-size axis is applied automatically; display sizes take tighter tracking. */
+  /* Display sizes take tighter tracking. */
   h1 { font-size: clamp(2.5rem, 1.6rem + 4vw, 4.75rem); letter-spacing: -0.025em; line-height: 1.04; }
   h2 { letter-spacing: -0.02em; }
   h2 { font-size: clamp(1.875rem, 1.4rem + 1.9vw, 2.75rem); line-height: 1.1; }
   h3 { font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.65rem); }
   :focus-visible {
-    outline: 3px solid var(--accent);
+    outline: 3px solid var(--brand-green); /* lime would be too faint on white */
     outline-offset: 3px;
     border-radius: 6px;
   }

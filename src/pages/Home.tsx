@@ -124,7 +124,7 @@ export default function Home() {
               <li key={i}>
                 <div className="card flex h-full flex-col p-8">
                   <GiftIcon className="size-8 text-primary" aria-hidden />
-                  <p className="mt-6 font-serif text-5xl font-semibold text-ink">{money(g.amount)}</p>
+                  <p className="mt-6 font-display text-5xl font-semibold text-ink">{money(g.amount)}</p>
                   <p className="mt-3 flex-1 text-lg">{g.text}</p>
                   <Button asChild className="mt-8 self-start">
                     <Link to="/get-involved#donate">Give now</Link>
@@ -161,7 +161,7 @@ function ApproachCard({ index }: { index: number }) {
   const relief = index === 0
   return (
     <div className={cn('card h-full border-t-4 p-8 md:p-10', relief ? 'border-t-charcoal' : 'border-t-primary')}>
-      <span className={cn('inline-flex size-14 items-center justify-center rounded-2xl', relief ? 'bg-[#eceeee] text-charcoal' : 'bg-[#e4eee7] text-primary')}>
+      <span className={cn('inline-flex size-14 items-center justify-center rounded-2xl', relief ? 'bg-[#eceeee] text-charcoal' : 'bg-[#e6edf7] text-primary')}>
         <a.icon className="size-7" aria-hidden />
       </span>
       <h3 className="mt-6 text-[clamp(1.6rem,1.3rem+1vw,2.1rem)]">{a.title}</h3>
@@ -234,7 +234,7 @@ function ActionBar() {
 /** Photo beside the mission statement and the five principles. */
 function MissionSplit() {
   return (
-    <section className="grid bg-[#e4eee7] lg:grid-cols-2" aria-labelledby="mission-title">
+    <section className="grid bg-[#e6edf7] lg:grid-cols-2" aria-labelledby="mission-title">
       <Photo img={c.missionImage} sizes="(min-width: 1024px) 50vw, 100vw" className="aspect-[4/3] lg:aspect-auto lg:min-h-full" />
       <div className="px-5 py-20 sm:px-8 md:py-24 lg:px-14 xl:px-20">
         <Reveal className="max-w-xl">

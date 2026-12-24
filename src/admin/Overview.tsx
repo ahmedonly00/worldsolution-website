@@ -72,7 +72,7 @@ export function Overview({ email, status, inbox, openContent, openTable }: {
     <div className="space-y-8 pb-12">
       <header>
         <p className="text-sm font-medium text-muted-foreground">{greet}{email ? `, ${email.split('@')[0]}` : ''}</p>
-        <h1 className="mt-1 font-serif text-3xl md:text-4xl">Here’s what’s happening on your website.</h1>
+        <h1 className="mt-1 font-display text-3xl md:text-4xl">Here’s what’s happening on your website.</h1>
       </header>
 
       {/* Publish status */}
@@ -103,7 +103,7 @@ export function Overview({ email, status, inbox, openContent, openTable }: {
       {/* Inbox */}
       <section aria-labelledby="inbox-title">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-          <h2 id="inbox-title" className="font-serif text-2xl">Form submissions</h2>
+          <h2 id="inbox-title" className="font-display text-2xl">Form submissions</h2>
           {inbox.counts && <p className="text-sm text-muted-foreground">{unread} unread</p>}
         </div>
         {inbox.error && (
@@ -138,7 +138,7 @@ export function Overview({ email, status, inbox, openContent, openTable }: {
       <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
         {/* Activity */}
         <section aria-labelledby="activity-title">
-          <h2 id="activity-title" className="font-serif text-2xl">Latest activity</h2>
+          <h2 id="activity-title" className="font-display text-2xl">Latest activity</h2>
           {inbox.error ? (
             <p className="mt-4 text-muted-foreground">Not available right now.</p>
           ) : !inbox.counts ? (
@@ -172,7 +172,7 @@ export function Overview({ email, status, inbox, openContent, openTable }: {
 
         {/* Quick edits */}
         <section aria-labelledby="quick-title">
-          <h2 id="quick-title" className="font-serif text-2xl">Quick edits</h2>
+          <h2 id="quick-title" className="font-display text-2xl">Quick edits</h2>
           <ul className="mt-4 space-y-2">
             {(['site', 'home', 'programs', 'donations'] as const).map((k) => {
               const s = sections.find((x) => x.key === k)!

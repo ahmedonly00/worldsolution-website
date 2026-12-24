@@ -91,7 +91,7 @@ export function Principles({ className }: { className?: string }) {
             <li key={p.title}>
               <Reveal delay={i * 0.06} className="h-full border-t-2 border-primary/15 pt-6">
                 <div className="flex items-center justify-between">
-                  <span className="font-serif text-2xl font-medium text-primary/75" aria-hidden>{String(i + 1).padStart(2, '0')}</span>
+                  <span className="font-display text-2xl font-medium text-primary/75" aria-hidden>{String(i + 1).padStart(2, '0')}</span>
                   <p.icon className="size-6 text-primary" aria-hidden />
                 </div>
                 <h3 className="mt-5 text-2xl lg:max-xl:text-xl">{p.title}</h3>
@@ -120,7 +120,7 @@ export function WhoWeServe({ className }: { className?: string }) {
           <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {audiences.map((a) => (
               <li key={a.label} className="flex min-h-14 items-center gap-3 rounded-full border border-line bg-surface py-2 pr-6 pl-2 text-base font-medium shadow-[var(--shadow-soft)]">
-                <span className="inline-flex size-10 items-center justify-center rounded-full bg-[#fbf0dc] text-[#8a5a10]">
+                <span className="inline-flex size-10 items-center justify-center rounded-full bg-[#e8f5e3] text-[#17691a]">
                   <a.icon className="size-5" aria-hidden />
                 </span>
                 {a.label}
@@ -208,7 +208,7 @@ export function ImpactBand({
 export function CtaBand({
   title,
   text,
-  className = 'bg-accent',
+  className = 'bg-[#e8f5e3]',
   light = false,
   children,
 }: {
@@ -248,7 +248,7 @@ export function StorySpotlight({ img, quote, attribution, isSample }: { img: Img
           <Reveal animate delay={0.1} className="lg:-ml-32 lg:self-end lg:mb-16">
             <figure className="card relative p-8 md:p-12">
               <Quote className="size-10 text-accent" aria-hidden />
-              <blockquote className="mt-4 font-serif text-[clamp(1.5rem,1.2rem+1.2vw,2.25rem)] leading-snug font-medium text-ink">
+              <blockquote className="mt-4 font-display text-[clamp(1.5rem,1.2rem+1.2vw,2.25rem)] leading-snug font-medium text-ink">
                 “{quote}”
               </blockquote>
               {attribution && <figcaption className="mt-6 font-semibold text-primary">{attribution}</figcaption>}

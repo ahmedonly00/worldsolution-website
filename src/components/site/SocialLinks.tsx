@@ -21,7 +21,7 @@ const glyphs: Record<string, React.ReactNode> = {
   YouTube: (
     <g>
       <rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor" />
-      <path d="M10 9v6l5-3z" fill="var(--social-bg, #14532D)" />
+      <path d="M10 9v6l5-3z" fill="var(--social-bg, #012355)" />
     </g>
   ),
 }
@@ -43,8 +43,8 @@ export function SocialLinks({ className, tone = 'dark' }: { className?: string; 
             className={cn(
               'inline-flex size-11 items-center justify-center rounded-full border transition-colors',
               tone === 'dark'
-                ? 'border-white/25 text-white [--social-bg:#14532D] hover:bg-white hover:text-primary hover:[--social-bg:#fff]'
-                : 'border-line bg-surface text-primary [--social-bg:#fff] hover:bg-primary hover:text-white hover:[--social-bg:#14532D]',
+                ? 'border-white/25 text-white [--social-bg:#012355] hover:bg-white hover:text-primary hover:[--social-bg:#fff]'
+                : 'border-line bg-surface text-primary [--social-bg:#fff] hover:bg-primary hover:text-white hover:[--social-bg:#012355]',
             )}
           >
             <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">

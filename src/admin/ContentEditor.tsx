@@ -43,7 +43,7 @@ const HELP: Record<string, string> = {
   ctaTitle: 'On program pages, {program} is replaced by the program’s short name.',
   alt: 'Describe the photo for people who can’t see it.',
 }
-const COLORS = ['charcoal', 'amber', 'green', 'sky', 'terracotta']
+const COLORS = ['charcoal', 'navy', 'green', 'sky', 'terracotta', 'amber']
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
 // Google shows roughly this many characters before cutting text off.

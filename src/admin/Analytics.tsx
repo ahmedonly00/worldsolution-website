@@ -141,7 +141,7 @@ export function Analytics() {
 function Card({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
   return (
     <section className="rounded-2xl border border-line bg-surface p-5">
-      <h2 className="font-serif text-2xl">{title}</h2>
+      <h2 className="font-display text-2xl">{title}</h2>
       {note && <p className="mt-1 text-sm text-muted-foreground">{note}</p>}
       <div className="mt-4">{children}</div>
     </section>
@@ -165,7 +165,7 @@ function Kpi({ label, value, prev, days, hint }: { label: string; value?: number
   return (
     <div className="rounded-2xl border border-line bg-surface p-5">
       <p className="text-sm font-medium text-muted-foreground">{label}</p>
-      <p className="mt-1 font-serif text-4xl tabular-nums">{value === undefined ? <span className="text-muted-foreground">…</span> : typeof value === 'number' ? nf.format(value) : value}</p>
+      <p className="mt-1 font-display text-4xl tabular-nums">{value === undefined ? <span className="text-muted-foreground">…</span> : typeof value === 'number' ? nf.format(value) : value}</p>
       <p className="mt-1 text-sm text-muted-foreground">{hint ?? (change && days ? `${change} vs the ${days} days before` : '\u00a0')}</p>
     </div>
   )

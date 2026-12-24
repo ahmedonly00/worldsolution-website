@@ -13,10 +13,11 @@ export function LogoMark({ className }: { className?: string }) {
 export function Wordmark({ className, onDark = false }: { className?: string; onDark?: boolean }) {
   return (
     <span className={cn('inline-flex items-center gap-2 sm:gap-2.5', className)}>
-      <span className={cn('inline-flex shrink-0', onDark && 'rounded-lg bg-white px-1.5 py-1 shadow-sm')}>
-        <LogoMark className="h-6 min-[360px]:h-7 sm:h-8" />
+      <span className={cn('inline-flex shrink-0', onDark && 'rounded-md bg-white px-1 py-0.5 shadow-sm sm:rounded-lg sm:px-1.5 sm:py-1')}>
+        <LogoMark className="h-6 sm:h-8" />
       </span>
-      <span className="font-logo text-[1.05rem] font-extrabold tracking-tight min-[360px]:text-[1.2rem] sm:text-[1.4rem]">
+      {/* Below 375px only the monogram fits beside the Donate button; the link's aria-label still names it. */}
+      <span className="font-logo hidden text-[0.95rem] font-extrabold tracking-tight min-[375px]:inline sm:text-[1.4rem]">
         <span className={onDark ? 'text-white' : 'text-brand-navy'}>World</span>
         <span className={onDark ? 'text-brand-lime' : 'text-brand-green'}>Solution</span>
       </span>

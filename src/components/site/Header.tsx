@@ -147,7 +147,7 @@ function MobileLink({ to, label }: { to: string; label: string }) {
           to={to}
           end
           className={({ isActive }) =>
-            cn('flex min-h-16 items-center font-serif text-2xl font-semibold', isActive && 'text-primary')
+            cn('flex min-h-16 items-center font-display text-2xl font-semibold', isActive && 'text-primary')
           }
         >
           {label}

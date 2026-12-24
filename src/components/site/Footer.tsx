@@ -47,7 +47,7 @@ export function Footer() {
             <Wordmark onDark />
           </Link>
           <p className="mt-5 max-w-sm text-white/85">{site.mission}</p>
-          <p className="mt-5 font-serif text-lg text-accent-soft">{site.taglineShort}</p>
+          <p className="mt-5 font-display text-base font-semibold italic text-accent-soft">{site.taglineShort}</p>
           <p className="mt-1 text-sm text-white/75">{site.taglineLong}</p>
           <SocialLinks className="mt-6" />
         </div>
