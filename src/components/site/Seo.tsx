@@ -6,6 +6,10 @@ type Props = { title: string; description: string; path: string; image?: string 
 export function Seo({ title, description, path, image = '/images/youth-mechanics-1600.webp' }: Props) {
   const fullTitle = path === '/' ? title : `${title} | WorldSolution`
   const url = site.url + path
+  // WhatsApp shows no WebP previews: our own photos have a JPG made by scripts/optimize-images.mjs,
+  // and admin uploads (stored as WebP) fall back to the default JPG.
+  const jpg = image.replace(/-1600\.webp$/, '-share.jpg')
+  const shareImage = /\.webp$/i.test(jpg) ? site.url + '/images/youth-mechanics-share.jpg' : jpg.startsWith('http') ? jpg : site.url + jpg
   return (
     <>
       <title>{fullTitle}</title>
@@ -16,7 +20,7 @@ export function Seo({ title, description, path, image = '/images/youth-mechanics
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />
-      <meta property="og:image" content={image.startsWith('http') ? image : site.url + image} />
+      <meta property="og:image" content={shareImage} />
       <meta name="twitter:card" content="summary_large_image" />
     </>
   )
