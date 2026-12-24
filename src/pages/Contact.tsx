@@ -124,7 +124,7 @@ export default function Contact() {
                     />
                   </Field>
                   <p id="c-message-count" className={`mt-2 text-right text-sm tabular-nums ${messageLength > MESSAGE_MAX * 0.9 ? 'font-medium text-terracotta-deep' : 'text-muted-foreground'}`}>
-                    {messageLength.toLocaleString()} / {MESSAGE_MAX.toLocaleString()}<span className="sr-only"> characters</span>
+                    {messageLength.toLocaleString('en-US')} / {MESSAGE_MAX.toLocaleString('en-US')}<span className="sr-only"> characters</span>
                   </p>
                 </div>
                 <Button type="submit" size="lg" disabled={isSubmitting}>
