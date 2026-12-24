@@ -16,6 +16,7 @@ export default function ProgramPage() {
   const p = getProgram(slug)
   if (!p) return <NotFound />
   const others = programs.filter((o) => o.slug !== p.slug)
+  const gallery = p.gallery.filter((g) => g.src).slice(0, 3)
   const amberBand = p.theme.band === 'bg-accent'
   const t = content.programPage
   const fill = (s: string) => s.replaceAll('{program}', p.shortName)
@@ -89,17 +90,18 @@ export default function ProgramPage() {
       <ImpactBand items={p.impact} title={fill(t.impactTitle)} className={amberBand ? 'bg-primary' : p.theme.band} />
 
       {/* 6. Gallery */}
-      {p.gallery.some((g) => g.src) && (
+      {gallery.length > 0 && (
       <section className="section" aria-labelledby="gallery-title">
         <div className="container-page">
           <SectionHeading id="gallery-title" title={t.galleryTitle} />
-          <div className="mt-10 grid md:mt-12 gap-5 md:grid-cols-2 md:grid-rows-2">
-            {p.gallery.filter((g) => g.src).slice(0, 3).map((img, i) => (
-              <Reveal key={i} delay={i * 0.08} className={cn(i === 0 && 'md:row-span-2')}>
+          <div className={cn('mt-10 grid md:mt-12 gap-5 md:grid-cols-2', gallery.length === 3 && 'md:grid-rows-2')}>
+            {gallery.map((img, i) => (
+              // With 3 photos the first is tall beside the other two; with 1 or 2 they sit side by side.
+              <Reveal key={i} delay={i * 0.08} className={cn(i === 0 && gallery.length === 3 && 'md:row-span-2')}>
                 <Photo
                   img={img}
                   sizes="(min-width: 768px) 50vw, 100vw"
-                  className={cn('rounded-[1.375rem]', i === 0 ? 'aspect-[4/5] md:aspect-auto md:h-full' : 'aspect-[16/10]')}
+                  className={cn('rounded-[1.375rem]', i === 0 && gallery.length === 3 ? 'aspect-[4/5] md:aspect-auto md:h-full' : 'aspect-[16/10]')}
                 />
               </Reveal>
             ))}
