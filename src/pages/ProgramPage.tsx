@@ -8,7 +8,7 @@ import { Reveal } from '@/components/site/Reveal'
 import { SectionHeading } from '@/components/site/Section'
 import { Seo } from '@/components/site/Seo'
 import { CtaBand, ImpactBand, PageHero, ProgramCard } from '@/components/site/sections'
-import { cn } from '@/lib/utils'
+import { clip, cn } from '@/lib/utils'
 import NotFound from './NotFound'
 
 export default function ProgramPage() {
@@ -22,7 +22,7 @@ export default function ProgramPage() {
 
   return (
     <>
-      <Seo path={`/work/${p.slug}`} title={p.name} description={`${p.subtitle} ${p.mission}`.slice(0, 158)} image={p.image.src} />
+      <Seo path={`/work/${p.slug}`} title={p.name} description={clip(`${p.subtitle} ${p.mission}`)} image={p.image.src} />
 
       {/* 1. Hero */}
       <PageHero
