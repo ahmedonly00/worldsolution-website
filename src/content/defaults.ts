@@ -89,7 +89,7 @@ export const defaults = {
   home: {
     seoTitle: 'WorldSolution — Humanitarian Relief & Sustainable Development',
     seoDescription:
-      'WorldSolution supports vulnerable families, youth, women, refugees and displaced communities through emergency relief and long-term programs in skills, farming and fisheries, health and education.',
+      'WorldSolution helps vulnerable families, youth, women, refugees and displaced people with emergency relief, skills, farming, fisheries, health and education.',
     heroImage: images.youth,
     heroEyebrow: 'Marka, Somalia · Since 2017',
     heroTitle: 'Help in a crisis,',

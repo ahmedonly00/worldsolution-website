@@ -1,6 +1,7 @@
 // Self-check for the content merge (run: node scripts/check-content.ts).
 import assert from 'node:assert/strict'
 import { merge, safeHref } from '../src/content/merge.ts'
+import { clip } from '../src/lib/utils.ts'
 
 const img = { src: '/a.webp', srcSet: '/a-800.webp 800w', alt: 'A', width: 10, height: 5 }
 const def = { title: 'Hi', count: null as number | null, on: true, photo: null as object | null, hero: img, list: [{ t: 'x', icon: 'Star' }], tags: ['a'] }
@@ -23,4 +24,9 @@ assert.deepEqual(merge(def, { tags: 'a' }).tags, ['a'], 'non-array ignored')
 assert.ok(!('extra' in merge(def, { extra: 1 })), 'unknown keys dropped')
 for (const ok of ['https://a.org/x', 'http://a.org', 'mailto:a@b.org', 'tel:+250788', '/work/x', ' /about ']) assert.equal(safeHref(ok), ok.trim(), `allowed: ${ok}`)
 for (const bad of ['javascript:alert(1)', 'JavaScript:x', 'data:text/html,x', '//evil.example', '/\\evil.example', 'evil.example', '', 'vbscript:x']) assert.equal(safeHref(bad), '', `refused: ${bad}`)
-console.log('content merge + link safety: all checks passed')
+// Search descriptions: whole words, at most 158 characters, never ending on "and".
+assert.equal(clip('  Short   text '), 'Short text')
+const long = 'Helping families with practical skills and modern tools '.repeat(4)
+assert.ok(clip(long).length <= 158 && clip(long).endsWith('…') && !/\s(and|with)…$/.test(clip(long)), clip(long))
+assert.equal(clip('x'.repeat(200)).length, 158)
+console.log('content merge, link safety + descriptions: all checks passed')
