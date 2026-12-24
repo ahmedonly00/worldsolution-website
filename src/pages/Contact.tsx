@@ -1,7 +1,7 @@
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { toast } from 'sonner'
-import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { Clock, Mail, MapPin, MessageCircle, Navigation, Phone } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
@@ -99,23 +99,43 @@ export default function Contact() {
       <section className="pb-20 md:pb-28" aria-label="Map">
         <div className="container-page">
           {site.mapLocation ? (
-            <>
+            // Details beside the map, not over it, so Google's own place card and attribution stay visible.
+            <div className="card grid overflow-hidden md:grid-cols-[minmax(17rem,1fr)_2fr]">
               <iframe
                 title={`Map showing ${site.mapLocation}`}
-                src={`https://www.google.com/maps?q=${encodeURIComponent(site.mapLocation)}&output=embed`}
+                src={`https://www.google.com/maps?q=${encodeURIComponent(site.mapLocation)}&z=13&output=embed`}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="aspect-[16/9] w-full rounded-[1.5rem] border border-line md:aspect-[21/7]"
+                className="aspect-[4/3] w-full border-0 bg-secondary [filter:saturate(0.8)_sepia(0.12)] sm:aspect-[16/9] md:order-last md:aspect-auto md:h-full md:min-h-[26rem]"
               />
-              <a
-                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapLocation)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 inline-flex items-center gap-1.5 py-2 font-semibold text-primary hover:underline"
-              >
-                <MapPin className="size-4" aria-hidden /> Open in Google Maps
-              </a>
-            </>
+              <div className="flex flex-col gap-5 p-6 sm:p-8">
+                <span className="inline-flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary">
+                  <MapPin className="size-5" aria-hidden />
+                </span>
+                <div>
+                  <h2 className="text-2xl">Visit our office</h2>
+                  {site.address && <p className="mt-2 text-lg">{site.address}</p>}
+                </div>
+                {site.hours && (
+                  <p className="flex gap-3 text-muted-foreground">
+                    <Clock className="mt-1 size-4 shrink-0 text-primary" aria-hidden />
+                    <span><Hours value={site.hours} /></span>
+                  </p>
+                )}
+                <div className="mt-auto flex flex-wrap gap-3 pt-2">
+                  <Button asChild>
+                    <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(site.mapLocation)}`} target="_blank" rel="noopener noreferrer">
+                      <Navigation className="size-4" aria-hidden /> Get directions
+                    </a>
+                  </Button>
+                  <Button asChild variant="outline">
+                    <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapLocation)}`} target="_blank" rel="noopener noreferrer">
+                      Open in Google Maps
+                    </a>
+                  </Button>
+                </div>
+              </div>
+            </div>
           ) : (
             <div className="flex aspect-[16/9] items-center justify-center rounded-[1.5rem] border border-dashed border-[#cfc6b5] bg-secondary text-center text-muted-foreground md:aspect-[21/7]">
               <div>
