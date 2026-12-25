@@ -109,7 +109,7 @@ export const defaults = {
     ],
     missionTitle: 'Our mission',
     missionImage: images.missionDistribution,
-    storyImage: images.waterCarry,
+    storyImage: images.storyMarketWoman,
     // WorldSolution's own commitment (from its profile), not a participant's words: swap in a real story, with consent, once there is one.
     storyQuote: 'We believe meaningful development happens when communities are not only supported during difficult times but also empowered to shape their own futures.',
     storyAttribution: 'WorldSolution',

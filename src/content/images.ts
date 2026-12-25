@@ -48,7 +48,8 @@ export const images = {
   healthDoctorChild: local('health-doctor-child', 'A doctor in a white coat listens to a toddler’s chest with a stethoscope while the child’s mother sits beside them on a hospital bed.', 900, 900),
   agriCalf: { ...local('agri-calf-hero', 'Young people gather around a brown calf on the grass, resting their hands on its back.', 1200, 1141), position: 'center 30%' },
   reliefDistribution: { ...local('relief-distribution', 'A man in a blue shirt bends to put a sack of food into a woman’s basket as women in long headscarves wait their turn.', 1600, 901), position: 'center 35%' },
-  missionDistribution: { ...local('mission-distribution', 'Women in colourful headscarves sit on the ground beside sacks and boxes during an aid distribution in a walled compound.', 1600, 899), position: '30% center' },
+  missionDistribution: { ...local('mission-women-aid', 'Women in colourful headscarves sit on the ground beside sacks and boxes of aid during a distribution in a walled compound.', 1600, 899), position: '30% center' },
+  storyMarketWoman: { ...local('story-market-woman', 'A woman in a green patterned headscarf sits at her market stall behind tomatoes, bananas, cabbages and carrots.', 1600, 1027), position: '72% center' },
   agriEarthworks: local('agri-earthworks', 'An excavator moves red earth at a muddy dig site beside green fields.', 1080, 720),
   agriPoultry: { ...local('agri-poultry', 'Brown hens feed on a bundle of fresh greens hung inside a mud-brick coop.', 810, 1080), position: 'center 70%' },
   // TODO: replace with WorldSolution photo (temporary Unsplash photo by Lesly Derksen)
