@@ -112,10 +112,10 @@ export function Header() {
                       {programs.map((p) => (
                         <li key={p.slug}>
                           <SheetClose asChild>
-                            <Link to={`/work/${p.slug}`} className="flex min-h-12 items-center gap-3 rounded-xl px-2 text-lg">
+                            <NavLink to={`/work/${p.slug}`} className="flex min-h-12 items-center gap-3 rounded-xl px-2 text-lg aria-[current=page]:font-semibold aria-[current=page]:text-primary">
                               <span className={cn('size-3 rounded-full', p.theme.band)} aria-hidden />
                               {p.shortName}
-                            </Link>
+                            </NavLink>
                           </SheetClose>
                         </li>
                       ))}
@@ -143,13 +143,8 @@ function MobileLink({ to, label }: { to: string; label: string }) {
   return (
     <li>
       <SheetClose asChild>
-        <NavLink
-          to={to}
-          end
-          className={({ isActive }) =>
-            cn('flex min-h-16 items-center font-display text-2xl font-semibold', isActive && 'text-primary')
-          }
-        >
+        {/* A plain string: SheetClose's Slot would stringify a className function. NavLink marks the current page with aria-current. */}
+        <NavLink to={to} end className="flex min-h-16 items-center font-display text-2xl font-semibold decoration-accent decoration-[3px] underline-offset-[10px] aria-[current=page]:text-primary aria-[current=page]:underline">
           {label}
         </NavLink>
       </SheetClose>
