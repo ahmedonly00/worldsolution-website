@@ -277,7 +277,7 @@ export const defaults = {
   about: {
     seoTitle: 'About us',
     seoDescription: 'WorldSolution is a humanitarian and sustainable development organization improving lives, strengthening communities and creating lasting solutions.',
-    heroImage: images.community,
+    heroImage: images.missionDistribution,
     heroEyebrow: 'About WorldSolution',
     heroTitle: 'Who we are',
     heroSubtitle:
@@ -297,7 +297,7 @@ export const defaults = {
       { title: 'Recover', text: 'Restoring stability: rebuilding households, health and access to essential services.', icon: 'Sprout' },
       { title: 'Thrive', text: 'Skills, livelihoods and education that let communities shape their own futures.', icon: 'TrendingUp' },
     ],
-    commitmentImage: images.farm,
+    commitmentImage: images.agriEarthworks,
     commitmentTitle: 'We don’t leave when the emergency ends',
     commitmentText:
       'We are committed to moving beyond temporary assistance toward lasting transformation. Meaningful development happens when communities are not only supported during difficult times, but also empowered to shape their own futures.',
@@ -323,7 +323,7 @@ export const defaults = {
   getInvolved: {
     seoTitle: 'Get involved — donate, volunteer or partner',
     seoDescription: 'Give monthly or once, volunteer your skills, or partner with WorldSolution to help communities move from crisis to independence.',
-    heroImage: images.relief,
+    heroImage: images.eduTeacherBoard,
     heroEyebrow: 'Get involved',
     heroTitle: 'Give, volunteer or partner with us',
     heroSubtitle: 'However you help, it goes toward getting families through a crisis and back on their feet.',
@@ -339,7 +339,7 @@ export const defaults = {
   getSupport: {
     seoTitle: 'Get support',
     seoDescription: 'Need help? Learn how WorldSolution can support you with emergency relief, health, skills training and education, and how to ask for assistance.',
-    heroImage: images.waterCarry,
+    heroImage: images.reliefDistribution,
     heroEyebrow: 'Get support',
     heroTitle: 'We are here to help',
     heroSubtitle: 'If you or your family need support, you can ask us. It is free, and we will treat you with respect.',
